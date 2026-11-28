@@ -12405,5 +12405,97 @@ window.DAILY_NEWS = {
       ],
       "url": "https://www.ithome.com/1/033/328.htm"
     }
+  ],
+  "2026-11-29": [
+    {
+      "title": "【技術】Liquid AIがd1.3-ultraを公開、分類や振り分けに特化したAIを強化",
+      "intro": "日本時間11月28日、米Liquid AIは、入力の分類や処理先の選択に使うモデルd1.3-ultraを公開し、同社の開発者向けサービスで提供を始めました。",
+      "points": [
+        {
+          "label": "出力の仕組み",
+          "text": "候補ごとの確率を返すため、問い合わせの分類や、AIエージェントが次に使うツールの選択に組み込めます。"
+        },
+        {
+          "label": "外部評価",
+          "text": "評価機関Artificial AnalysisのDecision Index 2.1で、同社発表によるスコアは76.4でした。"
+        }
+      ],
+      "url": "https://x.com/liquidai/status/2126374995399975380"
+    },
+    {
+      "title": "【ビジネス】GoogleがSpaceXの計算能力の追加利用に関心とマスク氏、既存の大型契約に上積みの可能性",
+      "intro": "11月28日、米SpaceXのイーロン・マスク氏は、Googleが同社から計算能力を追加で借りることに関心を示しているとXに投稿しました。",
+      "points": [
+        {
+          "label": "既存契約",
+          "text": "Reutersによると、Googleは既存契約で2029年6月まで月額9億2000万ドルを支払い、約11万基のNVIDIA製GPUなどを利用します。"
+        },
+        {
+          "label": "交渉の状況",
+          "text": "マスク氏は追加分の規模や時期を明らかにしておらず、GoogleはReutersの取材にすぐには回答しませんでした。"
+        }
+      ],
+      "url": "https://new.streetinsider.com/Reuters/Musk%2Bsays%2BGoogle%2Bis%2Binterested%2Bin%2Brenting%2Bmore%2Bcomputing%2Bcapacity%2Bfrom%2BSpaceX/27409530.html"
+    },
+    {
+      "title": "【政策】英下院委員長がAnthropicに未編集の評価報告書を要求、AI開発の加速を検証",
+      "intro": "日本時間11月28日に報じられた英国下院委員会の書簡で、リアム・バーン委員長はAnthropicに、AI研究開発の加速を調べた独立評価機関METRの報告書の完全版を求めました。",
+      "points": [
+        {
+          "label": "要求の背景",
+          "text": "METRは、11月5日に公表された報告書について、最も参考になると考えた証拠の多くを含む相当部分が公表前に削除されたと説明しています。"
+        },
+        {
+          "label": "回答期限",
+          "text": "委員長は削除箇所の開示と削除理由の説明を求め、12月4日までの回答を要請しました。"
+        }
+      ],
+      "url": "https://committees.parliament.uk/publications/56062/standard/pdf"
+    },
+    {
+      "title": "【技術】Sakana AIのCEOが国産モデルSawaraの公開時期を説明、小型版は2027年初頭が目標",
+      "intro": "日本時間11月28日、東京のSakana AIのデイビッド・ハCEOはTechCrunchの取材で、既に開発を公表していた言語モデルSawaraの小型版を2027年初頭に公開する目標を示しました。",
+      "points": [
+        {
+          "label": "提供計画",
+          "text": "小型版は利用組織の設備内で動かせるようにする方針で、その後に大型版を予定しています。"
+        },
+        {
+          "label": "産業向けの狙い",
+          "text": "日本の製造業などでの活用を想定し、機密性が高い用途で求められる監査やカスタマイズにも対応する考えです。"
+        }
+      ],
+      "url": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/"
+    },
+    {
+      "title": "【産業】米AIデータセンター建設で技能者の争奪、テキサスの住宅工事にも波及",
+      "intro": "日本時間11月28日、CNBCは米テキサス州アビリーンでの現地取材をもとに、AIデータセンターの建設が電気工事や配管の技能者の獲得競争を強めていると報じました。",
+      "points": [
+        {
+          "label": "地域への影響",
+          "text": "建設のために数千人が流入する一方、地元の住宅建設業者からは人手を確保しにくくなり、人件費も上がったとの声が出ています。"
+        },
+        {
+          "label": "全米の需給",
+          "text": "米建設業界団体は、業界全体が2026年の需要に応えるには34万9000人の純増が必要だと見積もっています。"
+        }
+      ],
+      "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html"
+    },
+    {
+      "title": "【ガバナンス】インドの元最高裁長官が裁判AIの利用原則を提案、判決と理由は裁判官が担う",
+      "intro": "11月28日、インドのD・Y・チャンドラチュド元最高裁長官は、法廷でのAI利用について、文字起こしや翻訳をAIで補助し、判決とその理由には裁判官が責任を負うべきだと述べました。",
+      "points": [
+        {
+          "label": "当事者の権利",
+          "text": "当事者にAIの利用を知らせ、誤訳などがあれば異議を申し立てられる仕組みを提案しました。"
+        },
+        {
+          "label": "導入の背景",
+          "text": "インド最高裁では既に判決文の翻訳にAIを使っており、同氏によると18の国内言語に翻訳した実績があります。"
+        }
+      ],
+      "url": "https://economictimes.indiatimes.com/news/india/let-ai-do-the-boring-work-decisions-must-belong-to-judges-ex-cji-chandrachud/articleshow/136243656.cms"
+    }
   ]
 };
