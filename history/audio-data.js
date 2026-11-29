@@ -603,5 +603,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-11-29.m4a",
     "label": "2026-11-29のAIニュース音声",
     "title": "AI開発の最大の壁は配管工不足"
+  },
+  "2026-11-30": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-11-30.m4a",
+    "label": "2026-11-30のAIニュース音声",
+    "title": "走り続けるAIロボと宇宙サーバーの熱暴走"
   }
 };
