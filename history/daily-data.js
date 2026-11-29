@@ -12497,5 +12497,97 @@ window.DAILY_NEWS = {
       ],
       "url": "https://economictimes.indiatimes.com/news/india/let-ai-do-the-boring-work-decisions-must-belong-to-judges-ex-cji-chandrachud/articleshow/136243656.cms"
     }
+  ],
+  "2026-11-30": [
+    {
+      "title": "【産業】UBTECHが工場向け人型ロボットWalker S3を公開、電源を入れたまま30秒で電池交換",
+      "intro": "11月29日、中国のUBTECHは工場向けの人型ロボットWalker S3の仕様を公開しました。",
+      "points": [
+        {
+          "label": "電源設計",
+          "text": "2つの電池を搭載し、片方から給電しながらもう片方を30秒で交換できるとしています。"
+        },
+        {
+          "label": "保守性",
+          "text": "腕や先端工具を短時間で交換できる構造で、部品の仕分けや機械への資材供給を想定しています。"
+        }
+      ],
+      "url": "https://tecnologiatoday.com/robotica/ubtech-walker-s3-robot-industrial-bateria-30-segundos-5542/"
+    },
+    {
+      "title": "【ビジネス】Samsung初の人型ロボットをCES 2027で公開へ、専任部門が試作機を実演",
+      "intro": "11月29日、韓国の聯合ニュースは、Samsung Electronicsが初の人型ロボットを2027年1月のラスベガスの技術展示会CESで披露する計画だと、業界関係者の話として報じました。",
+      "points": [
+        {
+          "label": "開発段階",
+          "text": "公開に先立ち、同社はソウルで取締役会に試作機の動きを実演したと報じられています。"
+        },
+        {
+          "label": "事業体制",
+          "text": "7月に設けたロボット専任部門は、共同CEOの盧泰文氏の直属です。"
+        }
+      ],
+      "url": "https://en.yna.co.kr/view/AEN20261129001300320"
+    },
+    {
+      "title": "【政策】トランプ米大統領がAIの呼称変更を民間メディアにも要求、義務化に言及",
+      "intro": "日本時間11月29日、トランプ米大統領はSNSに、Fox Newsの司会者にAIを「Super Intelligence（超知能）」と呼ぶよう求める投稿をしました。",
+      "points": [
+        {
+          "label": "発言の内容",
+          "text": "米証券取引委員会のポール・アトキンス委員長が、この呼称を近く義務化すると述べました。"
+        },
+        {
+          "label": "適用範囲",
+          "text": "9月の大統領令は連邦政府の行政部門を対象としています。民間放送に対する具体的な規則や施行日は投稿で示されていません。"
+        }
+      ],
+      "url": "https://www.thedailybeast.com/confused-trump-tells-fox-host-shannon-bream-the-sec-is-watching-her-use-of-super-intelligence"
+    },
+    {
+      "title": "【実用】ゴムマリが出荷書類のAI点検事例を公開、最大約200ページから確認箇所を抽出",
+      "intro": "11月29日、東京のゴムマリは、企業の機械出荷書類をAIで1台分ずつ点検する事例を公開しました。",
+      "points": [
+        {
+          "label": "照合の仕組み",
+          "text": "AIが書類を読み取り、プログラムが点検ルールに沿って機番や注文番号の不一致、押印欄の空白、ページ抜けを確認します。"
+        },
+        {
+          "label": "人の確認",
+          "text": "同社によると1台分を10分以内で処理し、確認が必要な書類とページを示します。最終判断は担当者が行います。"
+        }
+      ],
+      "url": "https://prtimes.jp/main/html/rd/p/000000131.000185093.html"
+    },
+    {
+      "title": "【研究】数学者が英紙取材でAIの証明ラッシュに懸念、検証と理解の負担が浮上",
+      "intro": "11月29日、英ガーディアンは、AIを使った未解決問題の解法が相次ぐなかで、証明をどう検証し、研究に生かすかを数学者への取材で報じました。",
+      "points": [
+        {
+          "label": "研究者の反応",
+          "text": "米ノースウェスタン大学のブライナ・クラ氏は、相次ぐ成果を把握する負担の大きさを語りました。"
+        },
+        {
+          "label": "理解の壁",
+          "text": "豪シドニー大学のジョーディー・ウィリアムソン氏は、研究者がすぐ理解できた例と、アダマール行列で進展の理由を読み解きにくかった例を挙げました。"
+        }
+      ],
+      "url": "https://www.theguardian.com/science/2026/nov/29/mathematicians-finding-meaning-amid-ai-solutions"
+    },
+    {
+      "title": "【インフラ】宇宙のAIデータセンター構想に専門家が疑問、排熱と放射線が課題に",
+      "intro": "日本時間11月29日、スウェーデン公共放送SVTが公開したインタビューで、天体物理学者アダム・ベッカー氏はSpaceXの軌道上AI計算基盤の実現性に疑問を示しました。",
+      "points": [
+        {
+          "label": "技術上の課題",
+          "text": "ベッカー氏は、大量の計算で発生する熱を真空中で逃がす難しさや、宇宙放射線が機器に与える影響を挙げました。"
+        },
+        {
+          "label": "計画の規模",
+          "text": "構想は最大100万基の衛星でAI計算を行うものです。米連邦通信委員会による承認は11月25日に報じられていました。"
+        }
+      ],
+      "url": "https://www.svt.se/nyheter/utrikes/elon-musks-plan-godkand-en-miljon-datasatelliter-i-rymden"
+    }
   ]
 };
