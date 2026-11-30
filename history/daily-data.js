@@ -12589,5 +12589,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://www.svt.se/nyheter/utrikes/elon-musks-plan-godkand-en-miljon-datasatelliter-i-rymden"
     }
+  ],
+  "2026-12-01": [
+    {
+      "title": "【技術】MistralがClipstralを公開、文章で画像と動画を横断検索",
+      "intro": "日本時間11月30日、フランスのMistral AIは、画像・動画・多言語の文章を比較できる約12億パラメータのモデルClipstralを公開しました。",
+      "points": [
+        {
+          "label": "検索の仕組み",
+          "text": "マルチモーダル埋め込みによって入力を共通の数値表現に変換します。文章で画像や動画を探すほか、画像を手がかりに似た動画を探せます。"
+        },
+        {
+          "label": "利用条件",
+          "text": "モデルの重みと実行用コードをApache 2.0ライセンスで公開しました。検索のほか、大量の画像や動画の分類、重複候補の抽出にも使えます。"
+        }
+      ],
+      "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+    },
+    {
+      "title": "【政策】英国がAI閣僚委員会を新設、人間の介入と独立監督を国際原則に提案",
+      "intro": "11月30日、英国のアンディ・バーナム首相は議会の委員会で、AIの活用と安全を扱う閣僚委員会の新設を発表しました。",
+      "points": [
+        {
+          "label": "国内体制",
+          "text": "首相自身が新委員会の議長を務めます。開発各社には透明性の確保と、英国AI安全保障研究所による基準づくりへの協力を求めました。"
+        },
+        {
+          "label": "国際協調",
+          "text": "人間が介入できることや、独立した専門家による監督などを国際原則に据え、2027年のG20議長国としてAI安全に関する合意を目指します。"
+        }
+      ],
+      "url": "https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai"
+    },
+    {
+      "title": "【規制】NVIDIAが輸出管理を強化、米国外の新興クラウドにGPUの所在確認を義務化へ",
+      "intro": "日本時間11月30日、米NVIDIAは、AI向け半導体の販売先や設置先を確認するため、輸出管理の社内制度を拡充すると発表しました。",
+      "points": [
+        {
+          "label": "所在の確認",
+          "text": "対象となる米国外の新興クラウド事業者に、GPUの識別情報と設置場所を検証するツールの利用を求めます。"
+        },
+        {
+          "label": "監査の規模",
+          "text": "同社によると、2025年に導入した確認ツールは既に10万基超のデータセンター向けGPUを対象としています。出荷後の現地確認も続けます。"
+        }
+      ],
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+    },
+    {
+      "title": "【ビジネス】Sakana AIが専門子会社を発表、防衛・インテリジェンスを主軸事業に",
+      "intro": "11月30日、東京のSakana AIは、防衛・インテリジェンス領域を専門とする子会社Sakana Defenseを11月27日に設立したと公表しました。",
+      "points": [
+        {
+          "label": "経営体制",
+          "text": "Sakana AI共同創業者で社長の伊藤錬氏が新会社の社長に就き、同社で防衛事業を率いてきた佐藤元紀氏が最高執行責任者を務めます。"
+        },
+        {
+          "label": "組織化の狙い",
+          "text": "専門子会社に開発人材と情報管理体制を整え、この領域をグループの主軸事業の一つとして強化する方針です。"
+        }
+      ],
+      "url": "https://sakana.ai/sakana-defense/"
+    },
+    {
+      "title": "【産業】富士ソフトがQualcommの提携網に参画、製造・物流向けロボットAIの開発を推進",
+      "intro": "11月30日、富士ソフトはQualcomm Technologiesの提携制度への参画を発表しました。省電力の計算基盤と自社のロボット制御技術を組み合わせます。",
+      "points": [
+        {
+          "label": "開発対象",
+          "text": "ロボット向けにはDragonwing IQ9シリーズを使い、企業の自社設備で動く生成AI向けにはCloud AI 100 Ultraを使ったサーバーを開発します。"
+        },
+        {
+          "label": "導入支援",
+          "text": "製造・物流を対象に、機器の評価から現場導入、運用・保守までを支援します。国内のQualcommのロボット研究拠点にも参画する予定です。"
+        }
+      ],
+      "url": "https://www.fsi.co.jp/company/news/20261130.html"
+    },
+    {
+      "title": "【実用】SCSKが全工程へのAI導入を発表、要件定義と設計は別のAIで検証",
+      "intro": "11月30日、東京のSCSKは、要件定義から設計・実装・テストまでをAIエージェントで支援する開発・保守手順を10月から導入したと公表しました。",
+      "points": [
+        {
+          "label": "品質管理",
+          "text": "工程を移る際の確認に加え、開発を支援するエージェントとは別のエージェントが、要件定義と設計の成果物を検証します。"
+        },
+        {
+          "label": "展開規模",
+          "text": "2026年度末までにエンジニア約4000人に実践教育を行い、自社の開発・保守基盤にも順次組み込みます。"
+        }
+      ],
+      "url": "https://www.scsk.jp/news/2026/pdf/20261130.pdf#page=1"
+    },
+    {
+      "title": "【実用】シャープがAI文字認識の帳票管理を発表、注文書と請求書を自動照合",
+      "intro": "11月30日、シャープは、注文書や請求書の送受信、確認、保存をまとめて扱うクラウドサービスを12月に提供すると発表しました。",
+      "points": [
+        {
+          "label": "発注側",
+          "text": "AIを使った文字認識（OCR）で帳票の内容をデータ化し、請求内容と注文内容の照合を自動化します。"
+        },
+        {
+          "label": "受注側",
+          "text": "受け取った注文データを請求処理に再利用でき、転記の手間を減らせます。"
+        }
+      ],
+      "url": "https://corporate.jp.sharp/news/261130-a.html"
+    }
   ]
 };
