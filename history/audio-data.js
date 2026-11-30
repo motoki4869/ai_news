@@ -608,5 +608,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-11-30.m4a",
     "label": "2026-11-30のAIニュース音声",
     "title": "走り続けるAIロボと宇宙サーバーの熱暴走"
+  },
+  "2026-12-01": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-01.m4a",
+    "label": "2026-12-01のAIニュース音声",
+    "title": "10万基のGPU追跡と国防AI"
   }
 };
