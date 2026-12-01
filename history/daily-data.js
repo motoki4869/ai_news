@@ -12696,5 +12696,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://corporate.jp.sharp/news/261130-a.html"
     }
+  ],
+  "2026-12-02": [
+    {
+      "title": "【政策】Anthropicが次期モデルの学習を1月に延期、後継AIの開発にも待機期間",
+      "intro": "日本時間12月1日、米Anthropicのダリオ・アモデイCEOは、次期モデルの事前学習を当初の11月から2027年1月に延期したと明らかにしました。",
+      "points": [
+        {
+          "label": "延期の狙い",
+          "text": "モデルに学習させた内容を保持する重みの保護を強化し、人間の意図に沿って動くよう調整する時間を確保します。"
+        },
+        {
+          "label": "開発ルール",
+          "text": "最先端の能力を更新するモデルを学習させた後、そのモデルを後継AIの能力向上に使うまで14日間待つ運用を試します。"
+        }
+      ],
+      "url": "https://www.axios.com/2026/11/30/amodei-new-essay-pacing-ai-delay"
+    },
+    {
+      "title": "【産業】NVIDIAと提携4社がイスラエルでAI計算基盤を拡張、GPU20万基超へ",
+      "intro": "日本時間12月1日、米NVIDIAはイスラエルで、クラウド・インフラ事業者4社がAI向けの計算施設を整備する計画を発表しました。",
+      "points": [
+        {
+          "label": "導入規模",
+          "text": "Crusoe、Highrise AI、Nebius、SDS AIが、BlackwellとRubin世代のGPUを合わせて20万基超導入し、2030年まで段階的に稼働させる計画です。"
+        },
+        {
+          "label": "現地の利用先",
+          "text": "イスラエル国内の企業や研究機関が、モデルを学習・実行するための計算資源を国内で調達できるようにします。"
+        }
+      ],
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Power-Israels-AI-Infrastructure-Buildout/default.aspx"
+    },
+    {
+      "title": "【安全】カナダ政府がAI利用の疑いがある侵入を公表、行政サイトの一時停止も",
+      "intro": "日本時間12月1日、カナダ政府は連邦政府のネットワークで、AIツールを使ったとみられる不正な活動を検知したと公表しました。",
+      "points": [
+        {
+          "label": "検知の経緯",
+          "text": "政府の最高情報責任者室によると、不正な活動は数週間にわたって検知され、カナダ内外の他の組織でも同様の事案が確認されました。"
+        },
+        {
+          "label": "行政サービスへの影響",
+          "text": "政府は修正プログラムの適用中、予防措置として一部のウェブページやサービスを一時停止する可能性があるとしています。"
+        }
+      ],
+      "url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html"
+    },
+    {
+      "title": "【資金調達】Sunrise Roboticsが4000万ドル調達、欧州の工場向けAIロボットを増産へ",
+      "intro": "12月1日、工場向けロボットを手がけるSunrise Roboticsが、Atomico主導のシリーズAで4000万ドルを調達したと発表しました。",
+      "points": [
+        {
+          "label": "稼働実績",
+          "text": "出資者のHeliadによると、ロボットと周辺機器をまとめた作業設備は顧客の工場で18カ月稼働し、1設備で1日1000個を超える部品を処理した事例があります。"
+        },
+        {
+          "label": "資金の用途",
+          "text": "電子機器の製造向けに導入台数を増やし、機械製造や自動車分野にも展開します。欧州の開発・導入チームも拡充します。"
+        }
+      ],
+      "url": "https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe"
+    },
+    {
+      "title": "【技術】Hugging Faceが秋の公開AI調査、ロボット学習データが1年で15倍",
+      "intro": "日本時間12月1日、Hugging Faceが、同社の公開リポジトリを中心にモデルの利用やデータ共有の動向をまとめた秋季調査を公表しました。",
+      "points": [
+        {
+          "label": "実機データの拡大",
+          "text": "ロボット向けデータセットは前年の約15倍となり、用途別の件数ではテキスト生成に次ぐ2位になりました。"
+        },
+        {
+          "label": "公開モデルの支持",
+          "text": "中国のQwen3.8-27Bは公開から1カ月で1万3000件超の「いいね」を獲得し、同サイトでのモデル公開後の伸びとして過去最速を記録しました。"
+        }
+      ],
+      "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+    },
+    {
+      "title": "【技術】IBMが小型の文書変換AIを公開、表や数式を読み順ごと構造化",
+      "intro": "日本時間12月1日、米IBMの開発チームは、画像として入力した文書ページを構造化データに変換するGranite Docling V2を公開しました。",
+      "points": [
+        {
+          "label": "変換の仕組み",
+          "text": "ページ全体を一度に処理し、文章だけでなく表、数式、リストなどの要素と、その読み順を取り出します。"
+        },
+        {
+          "label": "モデルの選択肢",
+          "text": "5億パラメータ版と20億パラメータ版をApache 2.0ライセンスで公開しました。IBMの評価では20億版が10種類の評価で最も高い精度を示し、5億版は従来の2.58億版より速く処理しました。"
+        }
+      ],
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+    },
+    {
+      "title": "【実用】SAPジャパンが基幹業務AIを一般提供、権限管理と人の承認を組み込む",
+      "intro": "12月1日、東京のSAPジャパンは、企業の基幹業務を支援する標準AIエージェントの一般提供を順次開始したと発表しました。",
+      "points": [
+        {
+          "label": "業務フロー",
+          "text": "エージェントが複数のSAPシステムにまたがる処理の手順を計画し、役割ごとのアクセス権限、操作の記録、人による確認・承認のもとで処理を進められます。"
+        },
+        {
+          "label": "利用と開発",
+          "text": "エージェントを操作するJoule Workと、企業が自社向けにエージェントを開発・拡張するJoule Studioも段階的に一般提供します。"
+        }
+      ],
+      "url": "https://news.sap.com/japan/2026/12/1201_sap-japan-launches-ai-agents-for-core-business-operations/"
+    }
   ]
 };
