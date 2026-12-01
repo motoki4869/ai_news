@@ -613,5 +613,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-01.m4a",
     "label": "2026-12-01のAIニュース音声",
     "title": "10万基のGPU追跡と国防AI"
+  },
+  "2026-12-02": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-02.m4a",
+    "label": "2026-12-02のAIニュース音声",
+    "title": "国家インフラを動かすAIの脅威"
   }
 };
