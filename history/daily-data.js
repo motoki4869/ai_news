@@ -12803,5 +12803,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://news.sap.com/japan/2026/12/1201_sap-japan-launches-ai-agents-for-core-business-operations/"
     }
+  ],
+  "2026-12-03": [
+    {
+      "title": "【技術】AWSがAmazon Ergoを公開、開発向けAIを自社設備でも運用可能に",
+      "intro": "日本時間12月2日、AWSは米ラスベガスのre:Inventでソフトウェア開発やAIエージェント向けのAmazon Ergoを発表しました。",
+      "points": [
+        {
+          "label": "モデル設計",
+          "text": "総パラメータ1.1兆のうち、入力や出力の単位であるトークンごとに550億を使います。最大100万トークンの文脈を扱えます。"
+        },
+        {
+          "label": "導入方法",
+          "text": "クラウドのAmazon Bedrockで提供するほか、モデルの重みをHugging Faceで公開し、自社設備でも実行できるようにしました。"
+        }
+      ],
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+    },
+    {
+      "title": "【ビジネス】JioとAccentureが4.8億ドルの合弁、インドで検証した業務AIを米欧へ",
+      "intro": "12月2日、インドのJio PlatformsとAccentureは、企業向けの業務自動化製品を開発する合弁会社の設立で合意しました。",
+      "points": [
+        {
+          "label": "出資と展開",
+          "text": "両社が2億4000万ドルずつ出資します。2027年半ばから後半の稼働を見込み、まず米国と欧州を対象にします。"
+        },
+        {
+          "label": "開発の進め方",
+          "text": "通信、小売・商取引、エネルギーを対象に、Relianceグループの業務で検証します。その成果を顧客の既存システムで使える製品に展開します。"
+        }
+      ],
+      "url": "https://newsroom.accenture.com/news/2026/accenture-and-jio-to-establish-a-new-business-to-bring-autonomy-to-enterprises-worldwide"
+    },
+    {
+      "title": "【産業】NVIDIAとSpaceXが軌道上AI基盤を発表、観測データを衛星の近くで処理へ",
+      "intro": "日本時間12月2日、米ワシントンで開催されたGTCで、NVIDIAはSpaceXと共同設計した軌道上データセンター向け基盤Kyber Galaxyを発表しました。",
+      "points": [
+        {
+          "label": "機器構成",
+          "text": "Rubin GPU 72基とVera CPU 36基を接続するVera Rubin NVL72を、放射線への耐性を考慮した小型設計に収めます。"
+        },
+        {
+          "label": "想定用途",
+          "text": "衛星の観測データを取得場所に近い軌道上で解析し、災害対応や気候監視に活用する構想です。"
+        }
+      ],
+      "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
+    },
+    {
+      "title": "【規制】EUのAI生成物マーキング義務、既存システムの猶予が終了",
+      "intro": "12月2日、EUで、8月2日より前に市場投入された対象の生成AIシステムにも、AI生成・改変コンテンツのマーキングと検出可能性に関する義務が適用されました。",
+      "points": [
+        {
+          "label": "対象となる出力",
+          "text": "AIが生成・改変した音声、画像、動画、テキストが対象です。提供者は対象の出力を機械で読み取れる形式で識別できるようにします。"
+        },
+        {
+          "label": "適用の経緯",
+          "text": "EU AI Act第50条の透明性義務は原則として8月2日に適用が始まり、既存システムの提供者には同条第2項について12月2日まで猶予が設けられていました。"
+        }
+      ],
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+    },
+    {
+      "title": "【社会】米8州の保護者がGoogleを提訴、学校向け製品からGeminiの除外を要求",
+      "intro": "日本時間12月2日、APは、米8州の保護者がテキサス州の連邦裁判所でGoogleを提訴したと報じました。",
+      "points": [
+        {
+          "label": "原告の要求",
+          "text": "学校向け製品からGeminiのAI機能を取り除く命令を求めています。学校がAI利用を有効にしないと生徒がGoogle検索を使えなくなる方針が背景にあります。"
+        },
+        {
+          "label": "Googleの説明",
+          "text": "Googleはアクセス管理などの手段を学校に提供していると説明し、訴状の主張を確認するとしています。"
+        }
+      ],
+      "url": "https://apnews.com/article/google-schools-ai-lawsuit-lausd-a3b8f1b853c318cfc2d34a5c29cb77ae"
+    },
+    {
+      "title": "【実用】OpenAIがDotsの提供を拡大、Plus会員にも常時稼働のAIエージェント",
+      "intro": "12月2日、米OpenAIはChatGPTの常時稼働型AIエージェントDotsの提供対象をPlus会員へ広げると発表しました。英国や欧州経済領域、スイスにも提供を広げます。",
+      "points": [
+        {
+          "label": "できること",
+          "text": "専用のクラウド環境とブラウザーで、接続したツールを使って定期作業を進め、ChatGPTやSlackなどで経過を伝えます。"
+        },
+        {
+          "label": "安全性評価",
+          "text": "Plus向けでは主にGPT-6.2 Solを使います。OpenAIは、委任された作業で利用者が与えた権限の範囲を守るかなどを評価した資料を公開しました。"
+        }
+      ],
+      "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
+    },
+    {
+      "title": "【産業】ソフトバンクロボティクスが出展発表、施設管理から物流まで5分野でフィジカルAI",
+      "intro": "12月2日、ソフトバンクロボティクスは、東京ビッグサイトで9～11日に開催されるSEMICON Japan 2026のフィジカルAI特別展示への出展内容を発表しました。",
+      "points": [
+        {
+          "label": "現場での用途",
+          "text": "既設のカメラ映像から通常と異なる動きを検知するAI警備や、搬送ロボット、高密度自動倉庫などを紹介します。"
+        },
+        {
+          "label": "導入支援",
+          "text": "ロボットを事業化したい企業に向け、実証から市場投入、運用・保守体制の整備までを支援するサービスも紹介します。"
+        }
+      ],
+      "url": "https://www.softbankrobotics.com/jp/news/press/20261202a/"
+    }
   ]
 };
