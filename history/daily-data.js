@@ -12910,5 +12910,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://www.softbankrobotics.com/jp/news/press/20261202a/"
     }
+  ],
+  "2026-12-04": [
+    {
+      "title": "【政策】米政府とテック8社が耐量子暗号への移行を促進、AIの進歩を受け切り替えを急ぐ",
+      "intro": "日本時間12月3日、米政府の呼びかけを受け、OpenAIやGoogleなどテック8社が耐量子暗号への移行加速を支持する共同声明を公表しました。",
+      "points": [
+        {
+          "label": "移行先",
+          "text": "8社は、米国立標準技術研究所（NIST）が標準化した耐量子暗号（PQC）の方式に早期に切り替えるよう求めています。"
+        },
+        {
+          "label": "背景",
+          "text": "AI企業から、一部の暗号方式の安全性に関わる研究上の発見が米政府に報告されました。共同声明は、差し迫った広範な脅威は確認されていないとしています。"
+        }
+      ],
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+    },
+    {
+      "title": "【技術】GoogleがGemini 4 Liveを発表、音声応答は0.39秒で開始",
+      "intro": "日本時間12月3日、米Googleはリアルタイム音声対話向けのGemini 4 Liveと、同時通訳向けのGemini 4 Live Translateを発表しました。",
+      "points": [
+        {
+          "label": "対話の待ち時間",
+          "text": "Googleの測定では、音声が出始めるまで0.39秒で、前世代のGemini 3.8 Liveの3倍超の速さです。"
+        },
+        {
+          "label": "同時通訳",
+          "text": "新しい通訳モデルは70以上の言語に対応し、訳文の音声を出し始めるまでの時間を従来の3秒超から2秒未満に短縮したとしています。"
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    },
+    {
+      "title": "【資金調達】Discovery Loopがシードで12億ドル調達、AIで研究を加速する企業に大型投資",
+      "intro": "日本時間12月3日、元Google主任科学者のジェフ・ディーン氏が共同創業した米Discovery Loopの12億ドルのシード調達が報じられました。",
+      "points": [
+        {
+          "label": "出資者",
+          "text": "Radical VenturesとKhosla Venturesが主導し、AlphabetやLightspeedなども参加しました。"
+        },
+        {
+          "label": "研究の方向性",
+          "text": "Google出身の研究者4人が立ち上げた同社は、AIを使って研究の進行を速めることを目指しています。"
+        }
+      ],
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/"
+    },
+    {
+      "title": "【技術】Ai2がMolmoWeb 2の学習手順を公開、画面を見て複数サイトを操作",
+      "intro": "日本時間12月3日、米Allen Institute for AI（Ai2）は、ブラウザーの画面を見てウェブ上の作業を進めるMolmoWeb 2の技術詳細を発表しました。",
+      "points": [
+        {
+          "label": "公開範囲",
+          "text": "40億、90億、270億パラメータのモデルに加え、学習データ、学習コード、評価用の実行環境も公開し、第三者が学習手順や評価を検証できるようにしました。"
+        },
+        {
+          "label": "実サイトでの評価",
+          "text": "複数サイトをまたぐ作業も学習しました。Ai2の評価では、270億版が実サイトで作業を行うOnline-Mind2Webで75.3％の成功率を記録しました。"
+        }
+      ],
+      "url": "https://allenai.org/blog/molmoweb2"
+    },
+    {
+      "title": "【ビジネス】SalesforceとOpenAIが提携を拡大、ChatGPTで見積もり作成まで",
+      "intro": "日本時間12月3日、米SalesforceとOpenAIは、Salesforceの顧客管理や営業業務をChatGPTから扱えるようにするChatGPTforceを発表しました。",
+      "points": [
+        {
+          "label": "営業への用途",
+          "text": "商談情報の確認や更新、既存の価格設定や承認手順に沿った見積もり作成をChatGPT上で支援します。"
+        },
+        {
+          "label": "提供状況",
+          "text": "機能を拡充したSalesforce連携とTableau連携を提供しています。Salesforce側の権限や業務ルールを使って操作を管理します。"
+        }
+      ],
+      "url": "https://investor.salesforce.com/news/news-details/2026/Salesforce-and-OpenAI-Introduce-ChatGPTforce-Bringing-the-Power-of-the-1-AI-CRM-into-ChatGPT/default.aspx"
+    },
+    {
+      "title": "【実用】LINEカレンダーが写真から予定を提案、チラシや予約画面の転記を減らす",
+      "intro": "12月3日、LINEヤフーは、スマートフォンに保存した画像から予定の候補を見つける「Calendar AI」を発表しました。",
+      "points": [
+        {
+          "label": "読み取り対象",
+          "text": "イベントのチラシ、学校のお知らせ、交通機関の予約画面などから日時や予定に関する情報を読み取ります。"
+        },
+        {
+          "label": "登録と提供時期",
+          "text": "利用者が候補を確認してカレンダーに登録できます。12月中旬から順次提供する予定です。"
+        }
+      ],
+      "url": "https://www.lycorp.co.jp/ja/news/release/021036/"
+    },
+    {
+      "title": "【産業】LINE WORKSの現場用インカムが11言語に対応、無線通話を文字で翻訳",
+      "intro": "12月3日、LINE WORKSは、スマートフォンをインカムとして使う「LINE WORKSラジャー」を更新し、通話内容のテキスト翻訳に対応しました。",
+      "points": [
+        {
+          "label": "翻訳の流れ",
+          "text": "発話を文字起こしし、その結果を英語、中国語、ベトナム語など11言語から選んだ言語で表示します。"
+        },
+        {
+          "label": "現場での用途",
+          "text": "話し手と異なる言語を使う作業者も、画面で連絡内容を確認できます。"
+        }
+      ],
+      "url": "https://line-works.com/roger/blog/roger_20261203/"
+    }
   ]
 };
