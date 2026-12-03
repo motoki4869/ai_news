@@ -623,5 +623,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-03.m4a",
     "label": "2026-12-03のAIニュース音声",
     "title": "宇宙軌道から現実世界までAIが境界を消した日"
+  },
+  "2026-12-04": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-04.m4a",
+    "label": "2026-12-04のAIニュース音声",
+    "title": "自律AIがもたらす摩擦ゼロの未来"
   }
 };
