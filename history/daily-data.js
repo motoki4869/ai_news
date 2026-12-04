@@ -13017,5 +13017,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://line-works.com/roger/blog/roger_20261203/"
     }
+  ],
+  "2026-12-05": [
+    {
+      "title": "【政策】英国でAIの開発原則を公表、人の尊厳と安全を共通課題に",
+      "intro": "日本時間12月4日、英ディッチリー財団はロンドンのバッキンガム宮殿で「ダンフリーズ・ハウス原則」を公表しました。",
+      "points": [
+        {
+          "label": "策定の経緯",
+          "text": "9月にチャールズ国王がスコットランドでAI業界の関係者を招いた会合を起点に、財団が協議を重ねました。"
+        },
+        {
+          "label": "原則の狙い",
+          "text": "AIの開発と利用が人の尊厳や社会の利益につながるよう、開発者の責任を明確にする枠組みです。公表の場にはGoogle DeepMind、NVIDIA、OpenAI、Anthropicなどの関係者が参加しました。"
+        }
+      ],
+      "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai"
+    },
+    {
+      "title": "【技術】AlibabaがQwen4の重みを公開、350億パラメータのうち約30億で各トークンを処理",
+      "intro": "12月4日、中国AlibabaのQwenチームは、画像とテキストを扱うQwen4-35B-A3BをHugging FaceとModelScopeで公開しました。",
+      "points": [
+        {
+          "label": "計算の仕組み",
+          "text": "入力の処理単位であるトークンごとに必要な部分を選ぶモデル構造で、総パラメータ350億のうち約30億を使います。"
+        },
+        {
+          "label": "利用範囲",
+          "text": "最大100万トークンの文脈に対応し、Apache 2.0ライセンスで重みを入手できます。利用者は自ら管理する環境でモデルを動かせます。"
+        }
+      ],
+      "url": "https://github.com/QwenLM/Qwen4"
+    },
+    {
+      "title": "【ビジネス】OpenAIの売上ペースが社内目標を約2割下回ると報道、AI投資の収益化に注目",
+      "intro": "日本時間12月4日、米ウォール・ストリート・ジャーナルは、OpenAIが第4四半期の社内売上目標に対して遅れていると報じました。",
+      "points": [
+        {
+          "label": "売上の指標",
+          "text": "報道によると、11月末時点の売上ペースを年換算すると約500億ドルで、第4四半期の社内見通しを約2割下回りました。"
+        },
+        {
+          "label": "収益化の背景",
+          "text": "同紙は、最新モデルGPT-6.2の反響が想定より弱く、個人と企業の支出の伸びが鈍かったと伝えています。"
+        }
+      ],
+      "url": "https://www.streetinsider.com/Reuters/OpenAI%2Btrails%2Binternal%2Bfourth-quarter%2Brevenue%2Btargets%2C%2BWSJ%2Breports/27436410.html"
+    },
+    {
+      "title": "【実用】Google LabsがPillowfortを公開、ブラウザーで遊べる2D・3Dゲームを制作",
+      "intro": "日本時間12月4日、米Google Labsは、Gemini 4を使ってブラウザー上でゲームを作る実験ツール「Pillowfort」を公開しました。",
+      "points": [
+        {
+          "label": "制作の流れ",
+          "text": "アイデアや下絵をもとにゲームを作り、画面上で試遊しながら修正できます。完成したゲームは書き出せます。"
+        },
+        {
+          "label": "共同制作と提供地域",
+          "text": "同じ作品を複数人で編集でき、公開見本を複製して作り変えることもできます。日本を含む7カ国の18歳以上が提供対象です。"
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
+    },
+    {
+      "title": "【安全】DeepSeekが上位モデルの重み公開に条件、安全性の評価で配布を判断",
+      "intro": "日本時間12月4日、ロイターは、中国のDeepSeekが最先端モデルの重みの公開を見送る条件を示したと報じました。",
+      "points": [
+        {
+          "label": "公開の条件",
+          "text": "特定のリスク領域で他社の最先端の非公開モデルに並ぶか上回る場合、安全性に十分な余裕があると評価で示せることを公開の条件とします。"
+        },
+        {
+          "label": "提供形態ごとの評価",
+          "text": "ダウンロードできる重みの公開と、同社が運用するサービスでの提供を分けて判断します。重みを配布すると利用者側でモデルを改変できるためです。"
+        }
+      ],
+      "url": "https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03/"
+    },
+    {
+      "title": "【産業】Zooxがロボタクシーの拡大方針を説明、安全性と信頼性の基準を優先",
+      "intro": "日本時間12月4日、Axiosは、米サンフランシスコで開いたイベントでZoox共同創業者のジェシー・レビンソン氏がロボタクシー事業の拡大方針を語ったと報じました。",
+      "points": [
+        {
+          "label": "拡大の条件",
+          "text": "安全性、信頼性、乗客の利用体験について自社基準を満たしてから商用運行を拡大する方針です。"
+        },
+        {
+          "label": "当面の計画",
+          "text": "今後数カ月でサンフランシスコの車両を大幅に増やす計画で、工事区間での走行など先行する他社が直面した課題も参考にします。"
+        }
+      ],
+      "url": "https://www.axios.com/2026/12/04/zoox-robotaxi-growing-pains-waymo"
+    },
+    {
+      "title": "【ビジネス】Yellow.aiが米上場に向け登録書類を公開、企業向け業務AIの合併手続きが進展",
+      "intro": "日本時間12月4日、企業向けの顧客対応などを自動化するYellow.aiと、特別買収目的会社のBluerockは、合併に向けた登録書類を米証券取引委員会に提出したと発表しました。",
+      "points": [
+        {
+          "label": "提出内容",
+          "text": "書類には、合併の株主投票に向けた委任状説明書と、合併に伴う株式の発行に関する目論見書が含まれます。"
+        },
+        {
+          "label": "今後の手続き",
+          "text": "登録の効力発生後、Bluerockは議決権を持つ株主に確定版の書類を送り、合併の承認を諮ります。"
+        }
+      ],
+      "url": "https://www.prnewswire.com/news-releases/yellowai-and-bluerock-acquisition-corp-advance-proposed-business-combination-with-public-filing-of-registration-statement-on-form-s-4-302958001.html"
+    }
   ]
 };
