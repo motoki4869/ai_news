@@ -628,5 +628,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-04.m4a",
     "label": "2026-12-04のAIニュース音声",
     "title": "自律AIがもたらす摩擦ゼロの未来"
+  },
+  "2026-12-05": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-05.m4a",
+    "label": "2026-12-05のAIニュース音声",
+    "title": "OpenAI売上未達が語るAIのシビアな現実"
   }
 };
