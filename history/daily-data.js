@@ -13124,5 +13124,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://www.prnewswire.com/news-releases/yellowai-and-bluerock-acquisition-corp-advance-proposed-business-combination-with-public-filing-of-registration-statement-on-form-s-4-302958001.html"
     }
+  ],
+  "2026-12-06": [
+    {
+      "title": "【ビジネス】NVIDIAが四半期報告書の提出を延期、財務報告の内部統制に重大な不備",
+      "intro": "日本時間12月5日、米NVIDIAは10月25日までの四半期の報告書を期限内に提出できないと米証券取引委員会に届け出ました。",
+      "points": [
+        {
+          "label": "内部統制の不備",
+          "text": "経営陣が利益相反につながりうる関係を社内規定に従って報告せず、財務報告の担当者に必要な情報が適時に伝わる仕組みに不備があったと説明しました。"
+        },
+        {
+          "label": "輸出管理の再点検",
+          "text": "台湾での規制対象製品の一部出荷について米国の輸出規則への適合性を再確認しており、報告書は延長期間内に提出する意向です。"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    },
+    {
+      "title": "【産業】鴻海の11月売上高が約49％増、AIサーバー需要で11月の過去最高",
+      "intro": "日本時間12月5日、台湾の鴻海精密工業（Foxconn）が11月の連結売上高を発表し、約1兆2,600億台湾ドルに達しました。",
+      "points": [
+        {
+          "label": "伸びを支えた事業",
+          "text": "AIサーバー需要を背景に、クラウド・ネットワーク製品が前年同月比で大きく伸びました。"
+        },
+        {
+          "label": "月次の動き",
+          "text": "11月として過去最高を更新し、直前の10月との比較では3.4％減でした。"
+        }
+      ],
+      "url": "https://ca.investing.com/news/company-news/foxconn-november-revenue-jumps-49-as-ai-demand-drives-record-sales-4997359"
+    },
+    {
+      "title": "【政策】英MI6長官がAIの公開前検証を要請、G20で国際合意を目指す",
+      "intro": "日本時間12月5日、英秘密情報部（MI6）のブレイズ・メトレウェリ長官はカタールのドーハ・フォーラムで、AIによる広範なサイバー混乱に備えるよう呼びかけました。",
+      "points": [
+        {
+          "label": "開発企業への要請",
+          "text": "AIシステムを公開前に外部が検証できるようにし、重要な判断には人間が関与するよう求めました。"
+        },
+        {
+          "label": "国際協調",
+          "text": "英国はG20議長国として、安全性を確保しながらAIを社会の利益に役立てるための国際合意を目指します。"
+        }
+      ],
+      "url": "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026"
+    },
+    {
+      "title": "【実用】OpenAIが米カリフォルニア州・自治体向け契約を発表、ChatGPT Enterpriseの利用料を半額に",
+      "intro": "日本時間12月5日、OpenAIは米カリフォルニア州と州内の自治体がChatGPT Enterpriseを調達できる州全体の契約を発表しました。",
+      "points": [
+        {
+          "label": "契約条件",
+          "text": "対象機関は利用量に応じた料金が50％割引となり、利用者ごとの月額基本料や最低契約人数・利用額の条件もありません。"
+        },
+        {
+          "label": "想定業務",
+          "text": "OpenAIは複雑な文書の確認、予算管理、定型事務の効率化を想定しています。市や郡は地域の業務に合わせて導入できます。"
+        }
+      ],
+      "url": "https://openai.com/index/expanding-ai-access-california-government/"
+    },
+    {
+      "title": "【産業】Multiverse Computingがロボット向けAshを発表、メモリー8GBの小型機器で行動を予測",
+      "intro": "日本時間12月5日、スペインのMultiverse Computingが、画像と指示文からロボットの動きを予測する小型モデルAshを発表しました。",
+      "points": [
+        {
+          "label": "小型機器での測定",
+          "text": "8GBのNVIDIA Jetson Orin Nano Superで、Ash-DroidとAsh-Liberoの推論時間はそれぞれ約230ミリ秒、約221ミリ秒でした。"
+        },
+        {
+          "label": "検証の範囲",
+          "text": "開発元はシミュレーションで作業の成功率を比較しました。実機で元のモデルと作業成功率を比較する試験を次の課題に挙げています。"
+        }
+      ],
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+    },
+    {
+      "title": "【技術】MagicPathがJuice-1を公開、指示文から写真付きのウェブページを生成",
+      "intro": "日本時間12月5日、MagicPathのピエトロ・スキラーノCEOは、ウェブデザイン向けの270億パラメータモデル「Juice-1」を発表しました。",
+      "points": [
+        {
+          "label": "生成する成果物",
+          "text": "文章でデザインを指定すると、モデルは写真素材を生成し、それを組み込んだHTMLページを出力します。"
+        },
+        {
+          "label": "評価の範囲",
+          "text": "開発元は独自の評価で汎用モデルを上回ったと報告しました。Sulatの試用では、画像の仕上がりや指示の反映が試行によって変わりました。"
+        }
+      ],
+      "url": "https://news.sulat.com/2026/12/05/juice-design-model/"
+    },
+    {
+      "title": "【安全】Binanceが耐量子暗号への移行支援、研究・実証に最低1,000万ドル",
+      "intro": "日本時間12月5日、暗号資産取引所Binanceは、AIと量子計算の進歩による暗号への影響に備え、業界向けの支援計画を発表しました。",
+      "points": [
+        {
+          "label": "資金の使い道",
+          "text": "最低1,000万ドルを拠出し、耐量子暗号の研究、公開移行ツールの開発、ブロックチェーンでの実証を支援します。"
+        },
+        {
+          "label": "参加対象",
+          "text": "Bitcoin CoreやEthereumなどの開発者、暗号研究者らが応募できます。具体的な工程や日程は今後公表する方針です。"
+        }
+      ],
+      "url": "https://www.binance.com/en/support/announcement/detail/b22b2ee7892c40daa7033f7c9298955a"
+    }
   ]
 };
