@@ -633,5 +633,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-05.m4a",
     "label": "2026-12-05のAIニュース音声",
     "title": "OpenAI売上未達が語るAIのシビアな現実"
+  },
+  "2026-12-06": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-06.m4a",
+    "label": "2026-12-06のAIニュース音声",
+    "title": "NVIDIAの書類遅延とAIサイバー兵器化"
   }
 };
