@@ -512,6 +512,12 @@ window.GLOSSARY = [
     "id": "sec4",
     "entries": [
       {
+        "term": "<strong>ASIC</strong>",
+        "sub": "Application-Specific Integrated Circuit（特定用途向け集積回路）",
+        "desc": "目的とする処理に合わせて回路を設計した半導体。GoogleのTPUなど、AIの学習や推論で頻繁に使う計算を効率よく処理するために使われる。DIGITIMESは、2027年にクラウド向けのカスタムASIC出荷台数がGPUを上回ると予測しており、同じ計算にかかる電力や費用が採用を左右する。",
+        "q": "asic application-specific integrated circuit（特定用途向け集積回路） 目的とする処理に合わせて回路を設計した半導体。googleのtpuなど、aiの学習や推論で頻繁に使う計算を効率よく処理するために使われる。digitimesは、2027年にクラウド向けのカスタムasic出荷台数がgpuを上回ると予測しており、同じ計算にかかる電力や費用が採用を左右する。"
+      },
+      {
         "term": "<strong>DLA</strong>",
         "sub": "Deep Learning Accelerator（ディープラーニング・アクセラレーター）",
         "desc": "ニューラルネットワークの推論を担う専用回路。日本時間2026年11月14日までにNVIDIAが公開した実装例では、Jetson AGX Orinの対応演算をPythonからDLAへ渡し、GPUを前処理や別の作業へ回す。使える演算やモデルには条件があり、専用形式へのコンパイルやメモリー管理、処理の同期が必要になる。",
@@ -1275,6 +1281,12 @@ window.GLOSSARY = [
     "theme": "t-industry",
     "id": "sec8",
     "entries": [
+      {
+        "term": "<strong>説明可能AI（XAI）</strong>",
+        "sub": "Explainable Artificial Intelligence（説明可能AI）",
+        "desc": "AIの判定にどの入力や特徴が影響したかを人が確認できるようにする技術。東芝と九州大学の手法では、異常とされた設備のセンサー波形を正常と判定される条件に近づけ、どこが変わると判定が変わるかを示す。保守担当者が原因を調べる手掛かりとして使う。",
+        "q": "説明可能ai（xai） explainable artificial intelligence（説明可能ai） aiの判定にどの入力や特徴が影響したかを人が確認できるようにする技術。東芝と九州大学の手法では、異常とされた設備のセンサー波形を正常と判定される条件に近づけ、どこが変わると判定が変わるかを示す。保守担当者が原因を調べる手掛かりとして使う。"
+      },
       {
         "term": "<strong>SDV</strong>",
         "sub": "Software-Defined Vehicle（ソフトウェア定義車両）",
