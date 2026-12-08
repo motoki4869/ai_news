@@ -643,5 +643,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-07.m4a",
     "label": "2026-12-07のAIニュース音声",
     "title": "20年の直感を180のルールに変えるAI"
+  },
+  "2026-12-08": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-08.m4a",
+    "label": "2026-12-08のAIニュース音声",
+    "title": "NSA暗号規制とデータ浄化が握るAIの主導権"
   }
 };
