@@ -13338,5 +13338,82 @@ window.DAILY_NEWS = {
       ],
       "url": "https://nips.cc/Conferences/2026"
     }
+  ],
+  "2026-12-08": [
+    {
+      "title": "【規制】米NSAがAI暗号研究の制限を検討、Google・OpenAI・Anthropicは研究を一時停止",
+      "intro": "日本時間12月7日、ロイターは、米国家安全保障局（NSA）がAIを使った暗号研究への制限を検討していると、関係者2人の話として報じました。",
+      "points": [
+        {
+          "label": "検討中の措置",
+          "text": "AI業界の研究者に政府のセキュリティクリアランスを求める案や、商用AIの利用者が暗号方式の弱点を探すことを制限する案が含まれます。NSAは案をAI企業に共有したとされますが、規則は確定していません。"
+        },
+        {
+          "label": "各社の対応と批判",
+          "text": "Google、OpenAI、AnthropicはNSAの要請で関連研究を止めており、Googleは11月に研究をほぼ停止したと報じられています。専門家からは、海外のAI企業が研究を続けるため効果は薄いとの批判も出ています。"
+        }
+      ],
+      "url": "https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823"
+    },
+    {
+      "title": "【規制】カリフォルニア州でAssure Act提出、州の監査人をAI企業に置き開発停止権限も",
+      "intro": "12月7日（米国時間）、米カリフォルニア州議会で、大手AI開発企業の内部に州が割り当てる監査人を置くAssure Actが提出されたと、米ウォール・ストリート・ジャーナルなどが報じました。",
+      "points": [
+        {
+          "label": "法案の中身",
+          "text": "監査人がOpenAIやAnthropicなどの安全対策を確認し、州当局が先端モデルの開発・利用・公開を一時停止できる緊急権限を盛り込みます。現行のAI規制の対象を、より小規模な企業やモデルにも広げます。"
+        },
+        {
+          "label": "提出の体制",
+          "text": "ロブ・ボンタ州司法長官が法案を支持し、レベッカ・バウアー＝カハン州下院議員が提出しました。法案の全文はまだ公表されておらず、審議はこれからです。"
+        }
+      ],
+      "url": "https://qz.com/california-assure-act-ai-auditors-model-releases-120726"
+    },
+    {
+      "title": "【資金調達】DatologyAIが1億ドル調達、学習データ選別の新興企業が評価額10億ドルに",
+      "intro": "12月7日、AIの学習データを選別するソフトウェアを手がける米DatologyAIが、評価額10億ドルで1億ドルを調達したとロイターが報じました。",
+      "points": [
+        {
+          "label": "出資者",
+          "text": "Bain Capital VenturesとNew Enterprise Associatesが共同で主導し、Battery VenturesとHRT Venturesが新たに加わりました。Amplify Partners、Felicis、Radical Venturesも追加出資しています。"
+        },
+        {
+          "label": "事業の特徴",
+          "text": "学習データの重複や低品質なものを除くデータキュレーションのソフトを、顧客自身のクラウド環境で動かす形で提供します。CEOによると、2026年初めの経常収益は300万ドル弱でした。"
+        }
+      ],
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation"
+    },
+    {
+      "title": "【産業】中国・珠海の航空ショーが開幕、軍用の人型ロボットを一般に初公開",
+      "intro": "12月7日、中国広東省珠海市で第16回中国国際航空宇宙博覧会が開幕し、国有防衛企業の中国北方工業集団（Norinco）が開発した等身大の軍用人型ロボットが一般に初めて披露されました。",
+      "points": [
+        {
+          "label": "想定する役割",
+          "text": "工兵作業や偵察、化学・生物・放射性物質・核（CBRN）への防護を担う試作機とされます。四足歩行ロボットと通信し、連携して動くこともできます。"
+        },
+        {
+          "label": "操作方法と未確定の点",
+          "text": "モーションキャプチャー用のスーツを着た操作者が遠隔で動かす様子も示されました。中国軍が実際の部隊に配備しているかどうかは明らかになっていません。"
+        }
+      ],
+      "url": "https://www.jiji.com/jc/article?k=2026120700650&g=int"
+    },
+    {
+      "title": "【実用】MetaがAIエージェントMuseをEUで提供開始、CarrefourやAccorと提携",
+      "intro": "12月7日、米Metaは、予約や買い物などを代行する個人向けAIエージェント「Muse」をEUで提供開始しました。18歳以上が対象で、iOS、Android、ウェブで使えます。",
+      "points": [
+        {
+          "label": "提供条件",
+          "text": "多くの機能は無料で、追加機能は有料プランで提供します。欧州ではスーパー大手のCarrefourやホテル大手のAccorと提携し、今後数カ月でMetaのAIメガネにも対応する予定です。"
+        },
+        {
+          "label": "展開の経緯",
+          "text": "米国では9月、英国では11月に提供が始まりました。欧州委員会は11月30日、Metaから提供予定の通知を受けたと確認しており、デジタル市場法（DMA）上の扱いについて検討を続けています。"
+        }
+      ],
+      "url": "https://9to5mac.com/2026/12/07/metas-muse-ai-agent-expands-to-the-eu-following-us-charm-hardware-release/"
+    }
   ]
 };
