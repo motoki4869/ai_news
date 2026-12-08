@@ -648,5 +648,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-08.m4a",
     "label": "2026-12-08のAIニュース音声",
     "title": "NSA暗号規制とデータ浄化が握るAIの主導権"
+  },
+  "2026-12-09": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-09.m4a",
+    "label": "2026-12-09のAIニュース音声",
+    "title": "AIが勝手に買い物する時代の法とインフラ"
   }
 };
