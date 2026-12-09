@@ -653,5 +653,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-09.m4a",
     "label": "2026-12-09のAIニュース音声",
     "title": "AIが勝手に買い物する時代の法とインフラ"
+  },
+  "2026-12-10": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-10.m4a",
+    "label": "2026-12-10のAIニュース音声",
+    "title": "AI進化のボトルネックは冷却水と露光装置"
   }
 };
