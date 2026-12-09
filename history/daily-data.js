@@ -13522,5 +13522,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://ai.watch.impress.co.jp/docs/news/2162916.html"
     }
+  ],
+  "2026-12-10": [
+    {
+      "title": "【技術】GoogleがNano Banana 3を公開、生成画像を物体単位で編集",
+      "intro": "日本時間12月9日、Google DeepMindが画像生成・編集モデル「Nano Banana 3」を発表し、Geminiなどで提供を始めました。",
+      "points": [
+        {
+          "label": "部分編集",
+          "text": "画像内の物体を選び、周囲の構図を保ったまま色や位置を変えられます。背景・物体・文字を別々のレイヤーに分けて編集する機能も備えます。"
+        },
+        {
+          "label": "制作への応用",
+          "text": "背景を透明にして書き出せるため、ロゴや商品画像を別の素材に重ねやすくなります。"
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    },
+    {
+      "title": "【産業】SamsungがModexusを145億ドルで買収へ、AIデータセンターの冷却事業を拡大",
+      "intro": "韓国Samsung Electronicsは12月9日、米国の冷却設備メーカーModexus Solutionsの全株式を約145億ドルで取得する契約を発表しました。",
+      "points": [
+        {
+          "label": "北米の足場",
+          "text": "Modexusを北米の拠点とし、2025年に買収した欧州のFläktGroupと合わせて、AIデータセンター向けの冷却事業を世界で広げます。"
+        },
+        {
+          "label": "完了条件",
+          "text": "取引の完了には、Modexus株主や関係規制当局の承認などが必要です。"
+        }
+      ],
+      "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth"
+    },
+    {
+      "title": "【実用】Googleが法人向けGemini agentを世界展開、Gmailから複数工程の仕事を依頼",
+      "intro": "12月9日、米Googleは法人向けGemini agentの世界展開と、Google Workspaceへの組み込みを発表しました。",
+      "points": [
+        {
+          "label": "メールから作業を開始",
+          "text": "GmailのAI Inboxから、返信の下書き、スプレッドシートへのデータ転記、許可を得た上での日程調整などを依頼できます。"
+        },
+        {
+          "label": "他社の業務ツールと連携",
+          "text": "Microsoft 365、Salesforce、Slack、Jiraなどにも接続し、複数のサービスにまたがる作業を扱います。"
+        }
+      ],
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+    },
+    {
+      "title": "【資金調達】LatentWorldsが3100万ドル調達、ロボットの実世界データを学習に活用",
+      "intro": "12月9日、フィジカルAI向けデータ基盤を開発するLatentWorldsが、Northzone主導で3100万ドルのシード資金を調達したと発表しました。",
+      "points": [
+        {
+          "label": "基盤の役割",
+          "text": "ロボットや自動運転車などのセンサーデータを収集・保存・処理し、モデルの学習や評価に使えるようにします。"
+        },
+        {
+          "label": "現場で遭遇した例を再利用",
+          "text": "稼働中に記録されたまれな状況も学習用に戻し、現実の環境に対応できるモデルの開発を支援します。"
+        }
+      ],
+      "url": "https://www.sttinfo.fi/tiedote/72578139/latentworlds-raises-dollar31m-seed-to-build-the-modern-data-infrastructure-stack-for-physical-ai?lang=en&publisherId=58763726"
+    },
+    {
+      "title": "【事業】Anthropicが米Punctuaに出資、Claudeの大企業での本番導入を支援",
+      "intro": "12月9日、米サンフランシスコのPunctuaが事業を立ち上げ、Lightspeed主導の資金調達にAnthropicが参加しました。",
+      "points": [
+        {
+          "label": "創業者",
+          "text": "Accentureの元副会長アレックス・ホルト氏が設立しました。"
+        },
+        {
+          "label": "事業の狙い",
+          "text": "大企業がClaudeを既存の業務に組み込み、試験利用から本番稼働に移って成果を測れるよう、技術面を支援します。"
+        }
+      ],
+      "url": "https://www.axios.com/2026/12/09/anthropic-lightspeed-punctua-ai-startup"
+    },
+    {
+      "title": "【技術】MetaがMuse Ember 1.1を公開、開発向け小型モデルの単価を30％引き下げ",
+      "intro": "日本時間12月9日、米Metaは小型モデル「Muse Ember 1.1」を開発ツールMuse CodeとMeta Model APIで公開しました。",
+      "points": [
+        {
+          "label": "提供価格",
+          "text": "12月15日まで無料で、その後は100万トークン当たり入力0.07ドル、出力0.35ドルです。従来版から約30％下がります。"
+        },
+        {
+          "label": "長い入力への対応",
+          "text": "一度に最大100万トークンを扱えます。長いコードや文書を入力した際の割増料金もなくなります。"
+        }
+      ],
+      "url": "https://research.meta.ai/blog/muse-ember-1-1"
+    },
+    {
+      "title": "【規制】オランダ貿易相が訪米、AI半導体の製造装置を巡る対中輸出規制案に働きかけ",
+      "intro": "12月9日、オランダのシュールト・シューアズマ貿易相が、対中輸出規制の強化に反対するため米ワシントンを訪れました。",
+      "points": [
+        {
+          "label": "法案の対象",
+          "text": "米議会のMATCH Actは、中国向けの半導体製造装置に対する輸出規制を同盟国にもそろえるよう求める法案です。"
+        },
+        {
+          "label": "供給網への影響",
+          "text": "成立すれば、オランダのASMLが中国向けに販売できる露光装置がさらに制限される可能性があります。露光装置はAI向けを含む半導体の製造に使われます。"
+        }
+      ],
+      "url": "https://apnews.com/article/d0054b543e6cc7ce79021e20a7278af8"
+    }
   ]
 };

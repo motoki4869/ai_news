@@ -978,6 +978,12 @@ window.GLOSSARY = [
         "q": "eu ai act eu人工知能法 リスクに応じてaiシステムを分類し義務を課すeuの包括規制。第50条の透明性義務（ai生成物への電子透かし等）は2026年8月2日から原則として適用されている。8月2日より前に市場投入された対象システムでは、生成・改変した音声、画像、動画、テキストを機械で識別できるようにする第50条第2項の義務が12月2日に適用された。2026年6月にはai act簡素化パッケージがeu理事会で最終承認され、高リスクai義務の適用延期が盛り込まれた。"
       },
       {
+        "term": "<strong>MATCH Act</strong>",
+        "sub": "Multilateral Alignment of Technology Controls on Hardware Act",
+        "desc": "中国向けの半導体製造装置の輸出規制を、米国と同盟国の間でそろえることを目指す米国の法案。成立すれば、オランダの装置メーカーASMLによる対中販売がさらに制限される可能性がある。オランダの貿易相は2026年12月9日にワシントンを訪ね、法案への反対を伝えた。",
+        "q": "match act multilateral alignment of technology controls on hardware act 中国向けの半導体製造装置の輸出規制を、米国と同盟国の間でそろえることを目指す米国の法案。成立すれば、オランダの装置メーカーasmlによる対中販売がさらに制限される可能性がある。オランダの貿易相は2026年12月9日にワシントンを訪ね、法案への反対を伝えた。"
+      },
+      {
         "term": "<strong>AIに関するデジタル・オムニバス</strong>",
         "sub": "Digital Omnibus on AI",
         "desc": "EU AI Actなどの運用を簡素化する改正規則。2026年7月27日に発効し、高リスクAIの主要義務を附属書III対象では2027年12月、附属書I対象では2028年8月からとした。第50条の透明性義務は原則として2026年8月から適用されている。",
@@ -1416,10 +1422,10 @@ window.GLOSSARY = [
         "q": "openai gpt-6 / gpt-6.2 / gpt-live / gpt-image gpt-5.6 の sol / terra / luna の3系統を2026年7月9日に一般公開。2026年9月にはgpt-6世代として旗艦 astra に続き、9月22日に sol（コーディング等の複雑なタスク向け）と luna（要約・抽出など大量処理向け）、9月29日に改良版 gpt-6.1 sol を公開し、api価格をgpt-5.6世代の約半額に下げた。astra は公開前、preparedness framework の最高危険水準「critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはgpt-6.2 astraとsolを公開。astraは複雑な業務向け、solは日常業務向けで、frontiercode 2.0ではsolがastraに0.5ポイント差まで迫り、費用は約5分の1だった。gpt-live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にchatgptデスクトップアプリの音声モードとして実装された。米国11月4日付発表のimages 2.6は画像生成・編集とgif制作を扱い、apiでは速度重視のgpt-image-2.6 flareと、品質や編集の一貫性を重視するsunburstを提供する。なお codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。"
       },
       {
-        "term": "Gemini 4 / Genie 4",
+        "term": "Gemini 4 / Genie 4 / Nano Banana 3",
         "sub": "<strong>Google / DeepMind</strong>",
-        "desc": "Gemini系列や世界モデルのGenieを開発する企業・研究組織。日本時間2026年11月19日から提供するGemini 4 Neonは複雑な開発や分析を担い、難しい長期課題向けのCarbonと日常作業を高速にこなすHydrogenの間に位置する。Neonは有料API、企業向けGemini、個人向けのGoogle AI ProとUltraに順次展開する。",
-        "q": "google / deepmind gemini 4 / genie 4 gemini系列や世界モデルのgenieを開発する企業・研究組織。日本時間2026年11月19日から提供するgemini 4 neonは複雑な開発や分析を担い、難しい長期課題向けのcarbonと日常作業を高速にこなすhydrogenの間に位置する。neonは有料api、企業向けgemini、個人向けのgoogle ai proとultraに順次展開する。"
+        "desc": "Gemini系列や世界モデルのGenieを開発する企業・研究組織。日本時間2026年11月19日から提供するGemini 4 Neonは複雑な開発や分析を担い、難しい長期課題向けのCarbonと日常作業を高速にこなすHydrogenの間に位置する。Neonは有料API、企業向けGemini、個人向けのGoogle AI ProとUltraに順次展開する。日本時間12月9日発表のNano Banana 3（ナノバナナ3）は画像生成・編集モデルで、背景や構図を保ったまま物体を個別に編集でき、透明な背景での書き出しにも対応する。",
+        "q": "google / deepmind gemini 4 / genie 4 / nano banana 3 gemini系列や世界モデルのgenieを開発する企業・研究組織。日本時間2026年11月19日から提供するgemini 4 neonは複雑な開発や分析を担い、難しい長期課題向けのcarbonと日常作業を高速にこなすhydrogenの間に位置する。neonは有料api、企業向けgemini、個人向けのgoogle ai proとultraに順次展開する。日本時間12月9日発表のnano banana 3（ナノバナナ3）は画像生成・編集モデルで、背景や構図を保ったまま物体を個別に編集でき、透明な背景での書き出しにも対応する。"
       },
       {
         "term": "LFM3 / d1 / d1.3-ultra",
@@ -1440,10 +1446,10 @@ window.GLOSSARY = [
         "q": "spacexai grok 4.5 / 4.7 xai系のgrokシリーズを擁する陣営。grok 4.5 は汎用チャットとリアルタイム情報の取り込みを強みとし、他社と比べて出力の制約が緩い方針を取ることが議論の対象になる。2026年9月21日公開のgrok 4.7はパラメータ数が前モデル比40%増の2.1兆に達し、大型モデル投入のペースを緩めない姿勢を示した。"
       },
       {
-        "term": "Muse Spark / Spark Open / Ember",
+        "term": "Muse Spark / Spark Open / Ember 1.1",
         "sub": "<strong>Meta</strong>",
-        "desc": "個人向けAIエージェントMuseなどを支えるモデルを開発する企業。2026年10月に公開したMuse Spark Openに続き、日本時間11月10日にMuse Emberを発表した。Emberはツール呼び出しやコード修正など反復作業向けの小型モデルで、入力20万トークン以下では100万トークン当たり入力0.10ドル、出力0.50ドルとなる。最大100万トークンの文脈に対応するが、長い入力では単価が上がる。",
-        "q": "meta muse spark / spark open / ember 個人向けaiエージェントmuseなどを支えるモデルを開発する企業。2026年10月に公開したmuse spark openに続き、日本時間11月10日にmuse emberを発表した。emberはツール呼び出しやコード修正など反復作業向けの小型モデルで、入力20万トークン以下では100万トークン当たり入力0.10ドル、出力0.50ドルとなる。最大100万トークンの文脈に対応するが、長い入力では単価が上がる。"
+        "desc": "個人向けAIエージェントMuseなどを支えるモデルを開発する企業。2026年10月にMuse Spark Openを公開し、日本時間11月10日にツール呼び出しやコード修正などの反復作業向けの小型モデルMuse Emberを発表した。日本時間12月9日公開のMuse Ember 1.1は、最大100万トークンの文脈に対応し、100万トークン当たり入力0.07ドル、出力0.35ドルで、長い入力にも同じ単価が適用される。",
+        "q": "meta muse spark / spark open / ember 1.1 個人向けaiエージェントmuseなどを支えるモデルを開発する企業。2026年10月にmuse spark openを公開し、日本時間11月10日にツール呼び出しやコード修正などの反復作業向けの小型モデルmuse emberを発表した。日本時間12月9日公開のmuse ember 1.1は、最大100万トークンの文脈に対応し、100万トークン当たり入力0.07ドル、出力0.35ドルで、長い入力にも同じ単価が適用される。"
       },
       {
         "term": "GLM-5.3 等",
