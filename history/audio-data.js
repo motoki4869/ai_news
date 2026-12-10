@@ -658,5 +658,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-10.m4a",
     "label": "2026-12-10のAIニュース音声",
     "title": "AI進化のボトルネックは冷却水と露光装置"
+  },
+  "2026-12-11": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-11.m4a",
+    "label": "2026-12-11のAIニュース音声",
+    "title": "物理世界へ進出したAIを止められるか"
   }
 };
