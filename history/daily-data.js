@@ -13629,5 +13629,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://apnews.com/article/d0054b543e6cc7ce79021e20a7278af8"
     }
+  ],
+  "2026-12-11": [
+    {
+      "title": "【産業】Black Forest Labsがmimicを買収、画像生成から工場ロボットへ",
+      "intro": "12月10日、ドイツのBlack Forest Labsは、スイスのロボット開発企業mimic roboticsを買収したと発表しました。",
+      "points": [
+        {
+          "label": "技術の統合",
+          "text": "mimicは、映像からロボットの動作を学ぶVideo-Action Modelに加え、多関節のロボットハンドや装着型のデータ収集機器を開発してきました。"
+        },
+        {
+          "label": "製造業への展開",
+          "text": "60人超が新設のロボット部門に加わり、メーカー向けに機器から現場導入まで提供します。両社が共同開発したモデルはAudiでの試験・導入実績があります。"
+        }
+      ],
+      "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+    },
+    {
+      "title": "【資金調達】Exaが5億ドル調達、AIエージェント向け検索で評価額70億ドル",
+      "intro": "日本時間12月10日、米Exa LabsがMenlo Ventures主導のシリーズDで5億ドルを調達したとTechCrunchが同社発表に基づき報じました。",
+      "points": [
+        {
+          "label": "評価額",
+          "text": "今回の評価額は70億ドルで、約7カ月前のシリーズCでの22億ドルから約3倍になりました。"
+        },
+        {
+          "label": "検索の対象",
+          "text": "AIエージェントにウェブ検索を提供するほか、運航情報や金融文書などもAPI経由で取得できるようにしています。"
+        }
+      ],
+      "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/"
+    },
+    {
+      "title": "【産業】日立がAIデータセンターを6MW単位で標準化、需要に応じて段階増設",
+      "intro": "日立製作所は12月10日、NVIDIAの最新世代ラックに対応するモジュール型AIデータセンターの標準モデルを発表しました。",
+      "points": [
+        {
+          "label": "増設の仕組み",
+          "text": "6メガワット単位で設備を標準化し、設計・調達・建設を効率化します。需要が増えた段階で容量を追加できます。"
+        },
+        {
+          "label": "電源の選択肢",
+          "text": "燃料電池と蓄電池による現地電源を併設できる設計で、電力網への接続条件に応じた構成を選べます。"
+        }
+      ],
+      "url": "https://www.hitachi.com/ja-jp/press/articles/2026/12/1210/"
+    },
+    {
+      "title": "【規制】英当局がMetaを調査、WhatsAppで競合AIの利用を制限した疑い",
+      "intro": "英国の競争・市場庁は現地12月9日にMetaへの競争法調査を開始し、APが日本時間12月10日未明に報じました。",
+      "points": [
+        {
+          "label": "調査の焦点",
+          "text": "自社のAIエージェントMuseをWhatsApp上で提供する一方で、競合するAIサービスの利用を制限した行為が、支配的地位の乱用に当たるかを調べます。"
+        },
+        {
+          "label": "暫定措置",
+          "text": "調査中も競合サービスがWhatsAppを利用できるよう、Metaに制限の停止を求める措置を検討しています。"
+        }
+      ],
+      "url": "https://apnews.com/article/b3d5b051e1e6bf8b2bc9a96da98e96a0"
+    },
+    {
+      "title": "【実用】ClaudeがExploreを試験公開、同僚が作ったAIツールを再利用",
+      "intro": "日本時間12月10日、米AnthropicはClaudeのウェブ版とデスクトップ版でExploreのベータ提供を始めました。",
+      "points": [
+        {
+          "label": "共有の仕組み",
+          "text": "TeamとEnterpriseでは、メンバーが公開したArtifactsを組織内の一覧から探せます。管理者は役立つ成果物を目立たせることができます。"
+        },
+        {
+          "label": "再利用",
+          "text": "共有された計算ツールやダッシュボードを見つけ、Claudeに頼んで自分の業務に合わせた版を作れます。"
+        }
+      ],
+      "url": "https://claude.com/changelog/explore-is-now-in-beta"
+    },
+    {
+      "title": "【安全性】OpenAIがChatGPTの安全対策を追加、警告から一時停止まで段階介入",
+      "intro": "日本時間12月10日、米OpenAIは暴力による危害を防ぐため、非営利団体Moonshotと連携したChatGPTの新たな安全対策を公表しました。",
+      "points": [
+        {
+          "label": "会話中の対応",
+          "text": "懸念のあるやりとりに対してチャット内で警告を表示し、状況に応じて会話を終了します。"
+        },
+        {
+          "label": "アカウントへの対応",
+          "text": "懸念のある利用が複数の会話にわたって続く場合は、アカウントへのアクセスを24時間停止することがあります。"
+        }
+      ],
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt/"
+    },
+    {
+      "title": "【社会】TIMEがアモデイ氏を「今年の人」に選出、AI開発の速度と安全性を特集",
+      "intro": "12月10日、米TIMEはAnthropicの共同創業者兼CEO、ダリオ・アモデイ氏を2026年の「パーソン・オブ・ザ・イヤー」に選びました。",
+      "points": [
+        {
+          "label": "特集の焦点",
+          "text": "Claudeを使って社内のAI研究を加速する取り組みと、高性能化に伴う安全性の課題を取り上げました。"
+        },
+        {
+          "label": "規制を巡る議論",
+          "text": "特集は、一部の高性能AIについて政府が学習や提供を止められる制度をアモデイ氏が求めていることも紹介しました。"
+        }
+      ],
+      "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+    }
   ]
 };
