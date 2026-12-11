@@ -13736,5 +13736,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
     }
+  ],
+  "2026-12-12": [
+    {
+      "title": "【産業】日立とSakana AIが提携、産業設備を守る国産AI基盤へ",
+      "intro": "12月11日、日立製作所とSakana AIは、国内の社会インフラや産業設備へのAI導入に向けて戦略提携を発表しました。",
+      "points": [
+        {
+          "label": "設備防御",
+          "text": "日立のOT（設備の監視・制御技術）とSakana AIの研究を組み合わせ、設備や事業への影響分析と復旧支援に取り組みます。修復を適用するかは専門家が判断します。"
+        },
+        {
+          "label": "国内運用",
+          "text": "国内で開発・維持するモデルを採用する方針で、2027年春に小規模版の公開を予定するSakana Sawaraも活用します。"
+        }
+      ],
+      "url": "https://www.hitachi.com/ja-jp/press/articles/2026/12/1211a/"
+    },
+    {
+      "title": "【実用】Googleが文字起こしAIを2種公開、雑音のある通話から8時間の録音まで",
+      "intro": "米Googleは現地12月10日、日本時間11日に音声文字起こしモデルGemini Transcribe Live 1とGemini Transcribe 1を発表しました。",
+      "points": [
+        {
+          "label": "リアルタイム",
+          "text": "Live 1は88言語に対応し、雑音が混じる電話の音声をその場で文字に起こします。両モデルとも専門用語を最大1,000語指定できます。"
+        },
+        {
+          "label": "録音処理",
+          "text": "Transcribe 1は最長8時間の録音に対応し、単語ごとの時刻を返します。両モデルをGoogle AI StudioやGemini APIで利用できます。"
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+      "title": "【技術】Ai2が次期Olmoの学習結果を公開、従来比約7割少ない計算量で同等以上",
+      "intro": "米アトランタのNeurIPSで現地12月10日午前（日本時間11日未明）、Ai2はGoogle Cloudと進める次期言語モデルOlmoの事前学習結果を披露しました。",
+      "points": [
+        {
+          "label": "学習規模",
+          "text": "GoogleのAI向け半導体Cloud TPU v4を3,072基使い、14兆トークンを17.8日で学習しました。"
+        },
+        {
+          "label": "暫定評価",
+          "text": "入力ごとに一部の計算回路を使うMoE方式で、726億パラメータのうちトークン当たり41億を有効化します。暫定評価ではOlmo 3 32Bと同等以上の性能を、約7割少ない学習計算量で達成しました。"
+        }
+      ],
+      "url": "https://allenai.org/blog/google-cloud-neurips"
+    },
+    {
+      "title": "【安全性】Anthropicがリスク評価を改定、AIによる後継モデル開発の危険度は「不確実」",
+      "intro": "米Anthropicは現地12月10日、日本時間11日に、最新の社内モデルを踏まえた安全性評価を公表しました。",
+      "points": [
+        {
+          "label": "再評価",
+          "text": "AIが後継モデルの研究開発を担うことで生じる壊滅的なリスクを「低い」から「不確実」に変更しました。学習済みモデルの重み（内部のパラメータ）を盗難から守る対策などに課題があると説明しています。"
+        },
+        {
+          "label": "開発ペース",
+          "text": "一部の改良はAIが最初から最後まで行い、本番に採用できたといいます。新しい最先端モデルを性能向上の研究に使う前に14日間待つ運用も試しています。"
+        }
+      ],
+      "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
+      "title": "【規制】米バージニア州がAI規制案、非常時に危険なモデルの計算資源を制限",
+      "intro": "米バージニア州のアビゲイル・スパンバーガー知事は現地12月10日午前（日本時間11日未明）、2027年の州議会に向けたAI規制案を発表しました。",
+      "points": [
+        {
+          "label": "非常時の権限",
+          "text": "非常事態宣言時に危険と判断されたAIモデルの計算資源を制限し、従わない企業には1日100万ドルの罰金を科す案です。"
+        },
+        {
+          "label": "暮らしへの影響",
+          "text": "監視データを使って労働者の賃金を引き下げたり、消費者向け価格を引き上げたりする行為を禁止する案も示しました。"
+        }
+      ],
+      "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131019-en.html"
+    },
+    {
+      "title": "【実用】Claude Duetが一般提供へ、常駐AIを150超の国・地域で利用可能に",
+      "intro": "米Anthropicは現地12月10日、日本時間11日に常駐型の業務支援ツールClaude Duetの研究プレビュー終了と順番待ちの撤廃を発表しました。",
+      "points": [
+        {
+          "label": "対象",
+          "text": "日本を含む150超の国・地域で有料プランに展開します。ウェブ版とiOS、Android、Mac向けアプリから利用できます。"
+        },
+        {
+          "label": "先回り支援",
+          "text": "連携したカレンダーやチャットから会議前の資料や急ぎの連絡を拾い、依頼を受ける前に要点や下書きを提示できます。"
+        }
+      ],
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+    },
+    {
+      "title": "【政策】米当局とAI大手が政府監督の強化を協議、機密資格が人材確保の壁に",
+      "intro": "日本時間12月11日、米Axiosは米政府の安全保障当局と大手AI企業が最先端AIの監督強化を非公開で協議していると報じました。",
+      "points": [
+        {
+          "label": "検討案",
+          "text": "企業に政府の安全保障担当者を置く案や、高性能モデルの提供前に連邦政府の承認を求める案が挙がっています。"
+        },
+        {
+          "label": "人材への影響",
+          "text": "米国の標準的な機密取扱資格は外国籍の人には原則として付与されず、対象を広げれば有力な研究者が研究に関われなくなる可能性があります。"
+        }
+      ],
+      "url": "https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance"
+    }
   ]
 };
