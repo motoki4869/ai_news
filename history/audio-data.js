@@ -668,5 +668,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-12.m4a",
     "label": "2026-12-12のAIニュース音声",
     "title": "自らをプログラミングするAIと電源を抜く国家"
+  },
+  "2026-12-13": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-13.m4a",
+    "label": "2026-12-13のAIニュース音声",
+    "title": "数時間自律稼働するGPT6.3の衝撃"
   }
 };
