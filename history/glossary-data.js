@@ -70,8 +70,8 @@ window.GLOSSARY = [
       {
         "term": "<strong>RSI</strong>",
         "sub": "Recursive Self-Improvement（再帰型自己改善）",
-        "desc": "システムが環境との相互作用を通じて自分自身の構成要素を改変し続けること。単一出力を推敲する従来の自己修復（Self-Refinement）と異なり、基盤モデルの重み更新から推論時のハーネス書き換えまでを射程に入れる。",
-        "q": "rsi recursive self-improvement（再帰型自己改善） システムが環境との相互作用を通じて自分自身の構成要素を改変し続けること。単一出力を推敲する従来の自己修復（self-refinement）と異なり、基盤モデルの重み更新から推論時のハーネス書き換えまでを射程に入れる。"
+        "desc": "システムが環境との相互作用を通じて自分自身の構成要素を改変し続けること。単一出力を推敲する従来の自己修復（Self-Refinement）と異なり、基盤モデルの重み更新から推論時のハーネス書き換えまでを射程に入れる。日本時間2026年12月12日、米カリフォルニア州は、高性能AIが次のモデルの研究開発を加速させる動きを測定し、上限や報告の仕組みを検討するよう州機関に指示した。",
+        "q": "rsi recursive self-improvement（再帰型自己改善） システムが環境との相互作用を通じて自分自身の構成要素を改変し続けること。単一出力を推敲する従来の自己修復（self-refinement）と異なり、基盤モデルの重み更新から推論時のハーネス書き換えまでを射程に入れる。日本時間2026年12月12日、米カリフォルニア州は、高性能aiが次のモデルの研究開発を加速させる動きを測定し、上限や報告の仕組みを検討するよう州機関に指示した。"
       },
       {
         "term": "<strong>DGM</strong>",
@@ -1428,10 +1428,10 @@ window.GLOSSARY = [
         "q": "anthropic claude opus / sonnet / fable / mythos claude系列を開発する企業。日本時間2026年11月10日発表のfable 5.2とmythos 5.2は同じ基盤モデルを使い、開発・推論・画像理解と長時間の技術作業を強化した。fableはサイバー・生物分野の悪用防止措置を施して一般提供し、mythosは検証プログラムや企業向けclaude securityなどを通じて限定提供する。旧mythos previewの提供条件とは区別が必要になる。"
       },
       {
-        "term": "GPT-6 / GPT-6.2 / GPT-Live / GPT-Image",
+        "term": "GPT-6 / GPT-6.3 / GPT-Live / GPT-Image",
         "sub": "<strong>OpenAI</strong>",
-        "desc": "GPT-5.6 の Sol / Terra / Luna の3系統を2026年7月9日に一般公開。2026年9月にはGPT-6世代として旗艦 Astra に続き、9月22日に Sol（コーディング等の複雑なタスク向け）と Luna（要約・抽出など大量処理向け）、9月29日に改良版 GPT-6.1 Sol を公開し、API価格をGPT-5.6世代の約半額に下げた。Astra は公開前、Preparedness Framework の最高危険水準「Critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはGPT-6.2 AstraとSolを公開。Astraは複雑な業務向け、Solは日常業務向けで、FrontierCode 2.0ではSolがAstraに0.5ポイント差まで迫り、費用は約5分の1だった。GPT-Live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にChatGPTデスクトップアプリの音声モードとして実装された。米国11月4日付発表のImages 2.6は画像生成・編集とGIF制作を扱い、APIでは速度重視のGPT-Image-2.6 Flareと、品質や編集の一貫性を重視するSunburstを提供する。なお Codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。",
-        "q": "openai gpt-6 / gpt-6.2 / gpt-live / gpt-image gpt-5.6 の sol / terra / luna の3系統を2026年7月9日に一般公開。2026年9月にはgpt-6世代として旗艦 astra に続き、9月22日に sol（コーディング等の複雑なタスク向け）と luna（要約・抽出など大量処理向け）、9月29日に改良版 gpt-6.1 sol を公開し、api価格をgpt-5.6世代の約半額に下げた。astra は公開前、preparedness framework の最高危険水準「critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはgpt-6.2 astraとsolを公開。astraは複雑な業務向け、solは日常業務向けで、frontiercode 2.0ではsolがastraに0.5ポイント差まで迫り、費用は約5分の1だった。gpt-live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にchatgptデスクトップアプリの音声モードとして実装された。米国11月4日付発表のimages 2.6は画像生成・編集とgif制作を扱い、apiでは速度重視のgpt-image-2.6 flareと、品質や編集の一貫性を重視するsunburstを提供する。なお codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。"
+        "desc": "GPT-5.6 の Sol / Terra / Luna の3系統を2026年7月9日に一般公開。2026年9月にはGPT-6世代として旗艦 Astra に続き、9月22日に Sol（コーディング等の複雑なタスク向け）と Luna（要約・抽出など大量処理向け）、9月29日に改良版 GPT-6.1 Sol を公開し、API価格をGPT-5.6世代の約半額に下げた。Astra は公開前、Preparedness Framework の最高危険水準「Critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはGPT-6.2 AstraとSolを公開。Astraは複雑な業務向け、Solは日常業務向けで、FrontierCode 2.0ではSolがAstraに0.5ポイント差まで迫り、費用は約5分の1だった。日本時間2026年12月12日にはGPT-6.3 Astraを公開し、動画と音声を直接処理できるようにした。CodexとAPIでは、調査などの課題に数時間取り組むPersistentモードも提供する。GPT-Live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にChatGPTデスクトップアプリの音声モードとして実装された。米国11月4日付発表のImages 2.6は画像生成・編集とGIF制作を扱い、APIでは速度重視のGPT-Image-2.6 Flareと、品質や編集の一貫性を重視するSunburstを提供する。なお Codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。",
+        "q": "openai gpt-6 / gpt-6.3 / gpt-live / gpt-image gpt-5.6 の sol / terra / luna の3系統を2026年7月9日に一般公開。2026年9月にはgpt-6世代として旗艦 astra に続き、9月22日に sol（コーディング等の複雑なタスク向け）と luna（要約・抽出など大量処理向け）、9月29日に改良版 gpt-6.1 sol を公開し、api価格をgpt-5.6世代の約半額に下げた。astra は公開前、preparedness framework の最高危険水準「critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはgpt-6.2 astraとsolを公開。astraは複雑な業務向け、solは日常業務向けで、frontiercode 2.0ではsolがastraに0.5ポイント差まで迫り、費用は約5分の1だった。日本時間2026年12月12日にはgpt-6.3 astraを公開し、動画と音声を直接処理できるようにした。codexとapiでは、調査などの課題に数時間取り組むpersistentモードも提供する。gpt-live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にchatgptデスクトップアプリの音声モードとして実装された。米国11月4日付発表のimages 2.6は画像生成・編集とgif制作を扱い、apiでは速度重視のgpt-image-2.6 flareと、品質や編集の一貫性を重視するsunburstを提供する。なお codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。"
       },
       {
         "term": "Gemini 4 / Genie 4 / Nano Banana 3",

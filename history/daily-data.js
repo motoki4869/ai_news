@@ -13843,5 +13843,97 @@ window.DAILY_NEWS = {
       ],
       "url": "https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance"
     }
+  ],
+  "2026-12-13": [
+    {
+      "title": "【技術】GPT-6.3 Astraを公開、動画・音声の直接処理と長時間作業に対応",
+      "intro": "日本時間12月12日、米OpenAIは新しい最上位モデルGPT-6.3 Astraの提供をChatGPT、Codex、APIで始めました。",
+      "points": [
+        {
+          "label": "映像と音声",
+          "text": "映像を静止画に切り出したり、音声を文字に起こしたりする前処理を挟まず、動画や音声を入力として扱えます。"
+        },
+        {
+          "label": "作業時間と利用枠",
+          "text": "CodexとAPIには、調査などの課題に数時間取り組めるPersistentモードを用意しました。ChatGPTのPlus、Pro、Businessでは旧版Astraの3倍の利用枠を設定しています。"
+        }
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "title": "【規制】米カリフォルニア州がAI緊急停止の手順整備へ、自己改善の上限も検討",
+      "intro": "日本時間12月12日、米カリフォルニア州のギャビン・ニューサム知事が、高性能AIの安全対策を準備するよう州機関に指示したことが公表されました。",
+      "points": [
+        {
+          "label": "緊急対応",
+          "text": "危険なAIを非常時に停止するための手順や、独立した監督の仕組みを検討します。"
+        },
+        {
+          "label": "開発への監督",
+          "text": "AIが次世代モデルの研究開発を加速させる再帰型自己改善（RSI）について、測定や報告の方法、上限の設け方を検討し、立法に向けた材料を整えます。"
+        }
+      ],
+      "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
+    },
+    {
+      "title": "【政策】米政府がAI時代のサイバー防御を見直し、連邦機関に30日で公開設備の棚卸し",
+      "intro": "日本時間12月12日、米ホワイトハウスが、連邦機関のサイバー防御を強化する大統領覚書を公表したとAPが報じました。",
+      "points": [
+        {
+          "label": "点検の期限",
+          "text": "民生部門の連邦機関は30日以内にインターネットに接続するシステムを一覧化し、90日以内にリスク評価を行います。"
+        },
+        {
+          "label": "防御へのAI活用",
+          "text": "各機関は許可されたAIツールを防御に使い、評価に応じて修正や不要な接続の解消を進めます。"
+        }
+      ],
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+    },
+    {
+      "title": "【市場】CoreWeaveがNasdaq-100の除外対象に、AI計算基盤企業を含む年次入れ替え",
+      "intro": "日本時間12月12日、米NasdaqがNasdaq-100の年次銘柄入れ替えを発表し、AI向けクラウドを手がけるCoreWeaveを除外対象に挙げました。",
+      "points": [
+        {
+          "label": "反映日",
+          "text": "入れ替えは12月21日の米市場の取引開始前に反映され、CoreWeaveを含む5社が外れます。"
+        },
+        {
+          "label": "指数への影響",
+          "text": "指数に連動する運用商品では、今回の変更に合わせて組み入れ銘柄の調整が生じます。"
+        }
+      ],
+      "url": "https://www.globenewswire.com/news-release/2026/12/12/3420290/6948/en/nasdaq-announces-annual-reconstitution-of-the-nasdaq-100-index.html"
+    },
+    {
+      "title": "【産業】OpenAIの初の消費者向け端末、ジョニー・アイブ氏との共同開発品の公開は2027年に",
+      "intro": "日本時間12月12日、米Fortuneは、OpenAIが元Appleのデザイナー、ジョニー・アイブ氏と開発する端末の公開を2027年に移すと報じました。",
+      "points": [
+        {
+          "label": "従来計画",
+          "text": "OpenAIはアイブ氏のデザイン企業ioを2025年に買収した際、2026年に成果を披露する方針を示していました。"
+        },
+        {
+          "label": "開発の位置づけ",
+          "text": "OpenAIにとって初の消費者向け端末で、同社は将来的に複数の機器を展開する構想を持っています。"
+        }
+      ],
+      "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/"
+    },
+    {
+      "title": "【社会】Anthropic共同創業者夫妻が自社株寄付へ、米国の子ども約2,000万人に1株ずつ",
+      "intro": "日本時間12月12日、米Anthropic共同創業者のトム・ブラウン氏と妻のミシェル・バレンタイン氏が、保有する同社株の一部を寄付する計画を発表しました。",
+      "points": [
+        {
+          "label": "対象",
+          "text": "2022〜2026年生まれの対象児童に、米国の子ども向け投資口座を通じて1人1株を贈る計画です。"
+        },
+        {
+          "label": "保有条件",
+          "text": "寄付株には原則として、5年または受取人が17歳になる年のいずれか早い時点まで保有する条件があります。"
+        }
+      ],
+      "url": "https://techcrunch.com/2026/12/11/anthropic-co-founder-tom-brown-is-giving-kids-a-piece-of-the-ai-boom/"
+    }
   ]
 };
