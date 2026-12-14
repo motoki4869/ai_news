@@ -678,5 +678,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-14.m4a",
     "label": "2026-12-14のAIニュース音声",
     "title": "数学の難問証明からパソコン高騰まで波及するAI覇権争い"
+  },
+  "2026-12-15": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-15.m4a",
+    "label": "2026-12-15のAIニュース音声",
+    "title": "画面を飛び出したAIの制御不能リスク"
   }
 };
