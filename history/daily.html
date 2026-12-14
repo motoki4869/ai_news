@@ -410,7 +410,10 @@ nav {
   width: 15px; height: 15px; margin: 0; accent-color: var(--green); cursor: pointer;
 }
 .audio-heard-label input:disabled { cursor: default; }
-.audio-copy h3 { grid-area: title; font-size: 0.98rem; margin-top: 3px; }
+.audio-copy h3 {
+  grid-area: title; min-width: 0; font-size: 0.98rem; margin-top: 3px;
+  overflow-wrap: anywhere;
+}
 .audio-speed {
   grid-area: speed; justify-self: end; margin-top: 2px;
   display: flex; gap: 4px;
@@ -641,11 +644,6 @@ footer .logo {
     min-width: 44px;
     padding: 2px 6px;
     font-size: 0.58rem;
-  }
-  .audio-copy h3 {
-    min-width: 0;
-    white-space: nowrap;
-    overflow: visible;
   }
   .audio-heard-label { transform: none; }
   .audio-heard-label span { display: none; }

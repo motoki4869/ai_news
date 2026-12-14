@@ -34,19 +34,24 @@ test('スマホ幅ではListen Toとタイトルの間隔を変えず、操作�
   );
 });
 
-test('スマホ幅では視聴済みの文言を隠し、タイトルをチェックボックスの手前まで1行で表示する', () => {
+test('スマホ幅では視聴済みの文言を隠し、速度ボタンを小さく表示する', () => {
   assert.match(
     DAILY_HTML,
     /@media\s*\(max-width:\s*768px\)[\s\S]*?\.audio-heard-label span\s*\{\s*display:\s*none;\s*\}/s,
   );
   assert.match(
     DAILY_HTML,
-    /@media\s*\(max-width:\s*768px\)[\s\S]*?\.audio-copy h3\s*\{[^}]*min-width:\s*0;[^}]*white-space:\s*nowrap;[^}]*overflow:\s*visible;/s,
-  );
-  assert.match(
-    DAILY_HTML,
     /@media\s*\(max-width:\s*768px\)[\s\S]*?\.audio-speed button\s*\{[^}]*min-width:\s*44px;[^}]*font-size:\s*0\.58rem;/s,
   );
+});
+
+test('長い音声タイトルはカードの幅に合わせて折り返す', () => {
+  const titleRules = [...DAILY_HTML.matchAll(/\.audio-copy h3\s*\{([^}]*)\}/g)]
+    .map(([, declarations]) => declarations)
+    .join('\n');
+  assert.match(titleRules, /min-width:\s*0;/);
+  assert.match(titleRules, /overflow-wrap:\s*anywhere;/);
+  assert.doesNotMatch(titleRules, /white-space:\s*nowrap/);
 });
 
 test('スマホ幅では操作列とタイトルの縦間隔を保ち、視聴済みを操作列に揃える', () => {
