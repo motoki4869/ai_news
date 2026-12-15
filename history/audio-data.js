@@ -683,5 +683,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-15.m4a",
     "label": "2026-12-15のAIニュース音声",
     "title": "画面を飛び出したAIの制御不能リスク"
+  },
+  "2026-12-16": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-16.m4a",
+    "label": "2026-12-16のAIニュース音声",
+    "title": "AIが直接マウスを握る衝撃"
   }
 };
