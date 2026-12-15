@@ -14134,5 +14134,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic"
     }
+  ],
+  "2026-12-16": [
+    {
+      "title": "【実用】OpenAIがSkydiveを提供、話しながらMacを操作できるChatGPTに",
+      "intro": "日本時間12月15日、OpenAIはmacOS版ChatGPTで、音声や文字の指示からアプリを操作するSkydiveの提供を始めました。",
+      "points": [
+        {
+          "label": "操作の仕組み",
+          "text": "画面を見ながらクリックや文字入力を行い、利用者は途中で指示を変えたり、自分で操作を引き継いだりできます。"
+        },
+        {
+          "label": "処理時間",
+          "text": "同社のデスクトップ操作テストでは、1課題の所要時間が従来の約11分から約2分になりました。"
+        }
+      ],
+      "url": "https://openai.com/index/meet-skydive/"
+    },
+    {
+      "title": "【資金調達】Perplexityが企業評価額350億ドルで調達、NVIDIAが出資",
+      "intro": "日本時間12月15日、米TechCrunchは、AI検索を手掛けるPerplexityが企業評価額350億ドルで資金調達を完了したと報じました。",
+      "points": [
+        {
+          "label": "出資",
+          "text": "アラビンド・スリニバスCEOはNVIDIAから大きな支援を得たと説明しました。"
+        },
+        {
+          "label": "数字の読み方",
+          "text": "350億ドルは今回の取引における企業評価額です。記事では調達総額を明らかにしていません。"
+        }
+      ],
+      "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/"
+    },
+    {
+      "title": "【産業】Oracleが米テキサスのギガワット級AI拠点を前倒しで完成",
+      "intro": "日本時間12月15日、米Oracleは決算発表で、テキサス州アビリーンのギガワット級AIデータセンターが予定より早く完成したと明らかにしました。",
+      "points": [
+        {
+          "label": "クラウドの伸び",
+          "text": "クラウド基盤の四半期売上高は前年同期比146％増の100億ドルでした。"
+        },
+        {
+          "label": "新規契約",
+          "text": "同じ四半期にGoogleやMetaなどと計420億ドルのクラウド基盤契約を結びました。"
+        }
+      ],
+      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/"
+    },
+    {
+      "title": "【規制】英国がMetaに暫定命令、競合AIもWhatsAppで提供可能に",
+      "intro": "日本時間12月15日、英国の競争・市場庁は、競合AIエージェントが英国のWhatsApp利用者にサービスを提供できるようMetaに暫定措置を命じました。",
+      "points": [
+        {
+          "label": "適用条件",
+          "text": "料金などの取引条件は、調査開始前日の12月8日に他の事業者へ適用されていた条件と同等以上とします。"
+        },
+        {
+          "label": "調査の焦点",
+          "text": "当局はMetaが自社のAIエージェントMuseを目立つ位置に置く一方、他社サービスの利用を制限した疑いを調べています。"
+        }
+      ],
+      "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp"
+    },
+    {
+      "title": "【産業】ソウルでレベル4自動運転タクシーが運行開始、まず1台を配備",
+      "intro": "12月15日、韓国ソウルの上岩地区で、レベル4の自動運転タクシーが運行を始めました。",
+      "points": [
+        {
+          "label": "運行体制",
+          "text": "Ridefluxが自動運転システムを開発し、現代自動車と起亜のShuckleが配車と運行の監視を担います。安全要員は助手席に同乗します。"
+        },
+        {
+          "label": "展開計画",
+          "text": "当初は1台で始め、12月中にもう1台を追加する予定です。"
+        }
+      ],
+      "url": "https://www.ajupress.com/view/20261215180470395"
+    },
+    {
+      "title": "【半導体】NVIDIAが輸出規制に適合するAI半導体も中国向け出荷を停止と報道",
+      "intro": "12月15日、ロイターは、NVIDIAが米国の輸出規制に適合する複数のAI半導体について中国向け出荷を停止すると顧客に通知したと報じました。",
+      "points": [
+        {
+          "label": "対象製品",
+          "text": "関係者によると、停止対象はL20、RTX Pro 5000、RTX Pro 6000Dなど4製品です。"
+        },
+        {
+          "label": "別の出荷計画",
+          "text": "新型RTX Pro 5500についても、12月に予定していた少量出荷を取りやめたと伝えています。"
+        }
+      ],
+      "url": "https://sa.marketscreener.com/news/nvidia-suspends-china-deliveries-of-more-ai-chips-sources-ce7850dfd888f520"
+    },
+    {
+      "title": "【政策】米大統領がAIの安全協議に意欲、G20で包括的な国際規制には慎重",
+      "intro": "日本時間12月15日、AP通信は、米マイアミ近郊のG20首脳会議でトランプ大統領がAIの安全策に関する各国との協議に意欲を示したと報じました。",
+      "points": [
+        {
+          "label": "協議相手",
+          "text": "トランプ氏は安全策について中国や他国と話し合う考えを示しました。"
+        },
+        {
+          "label": "規制の範囲",
+          "text": "各国首脳が安全対策を求める中、トランプ氏は幅広い国際規制には慎重な姿勢を示しました。"
+        }
+      ],
+      "url": "https://apnews.com/article/352bf4ae9f84a5f7ffdd1d71f727cd84"
+    }
   ]
 };
