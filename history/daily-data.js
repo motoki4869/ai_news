@@ -14241,5 +14241,112 @@ window.DAILY_NEWS = {
       ],
       "url": "https://apnews.com/article/352bf4ae9f84a5f7ffdd1d71f727cd84"
     }
+  ],
+  "2026-12-17": [
+    {
+      "title": "【技術】GoogleがLyria 4を公開、曲の一部分だけ生成し直せる音楽AI",
+      "intro": "日本時間12月16日、Googleは音楽生成モデルLyria 4を公開しました。",
+      "points": [
+        {
+          "label": "部分編集",
+          "text": "自分の録音を起点に曲を作り、特定の区間を書き直したり、楽器ごとの音声トラックを差し替えたりできます。"
+        },
+        {
+          "label": "提供先",
+          "text": "音楽制作ツールFlow MusicやGoogle AI Studio、Gemini APIなどで利用できます。"
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+    },
+    {
+      "title": "【規制】米4州がAI企業を提訴、高リスクモデルに独立した安全審査を要求",
+      "intro": "日本時間12月16日、ロードアイランド州など米4州が、AI開発企業を同州の連邦地裁に提訴したと公表しました。",
+      "points": [
+        {
+          "label": "対象企業",
+          "text": "OpenAI、Anthropic、Google、Metaなど米国企業に加え、DeepSeekやAlibabaなど中国企業も対象です。"
+        },
+        {
+          "label": "州側の要求",
+          "text": "独立した第三者が安全性を確認する仕組みを設け、それまでは高リスクとするモデルの開発・公開を停止するよう裁判所に求めています。"
+        }
+      ],
+      "url": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
+    },
+    {
+      "title": "【半導体】STマイクロがAWSと数十億ドル規模の契約、AI拠点に光通信用レーザー",
+      "intro": "12月16日、スイスのジュネーブでSTマイクロエレクトロニクスは、AWSとの光通信用レーザーの供給契約を発表しました。",
+      "points": [
+        {
+          "label": "契約規模",
+          "text": "両社の光接続分野における複数年・数十億ドル規模の契約は、今回で2件目です。"
+        },
+        {
+          "label": "用途",
+          "text": "AWSはAIデータセンターで、大量のデータを光でやり取りする接続設備にレーザーを使います。"
+        }
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/932787/000094787126001106/ss7174419_6k-2.htm"
+    },
+    {
+      "title": "【産業】四足ロボットSpotが玄関先まで荷物を運ぶ、ボストン近郊で宅配実証",
+      "intro": "日本時間12月16日、米Boston Dynamicsと宅配事業者Vehoの提携と、ボストン近郊の住宅街での実証が報じられました。",
+      "points": [
+        {
+          "label": "作業分担",
+          "text": "四足ロボットSpotが配達車から玄関まで自律的に荷物を運び、配達員と作業を分担します。"
+        },
+        {
+          "label": "展開計画",
+          "text": "両社は実際の配達環境で運用を試し、2027年の展開拡大を見込んでいます。"
+        }
+      ],
+      "url": "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/"
+    },
+    {
+      "title": "【資金調達】Goodfireが2億ドル調達、AIの内部を調べる解釈可能性研究に投資",
+      "intro": "日本時間12月16日、米GoodfireがシリーズCで2億ドルを調達したと報じられました。",
+      "points": [
+        {
+          "label": "投資家",
+          "text": "米ベンチャーキャピタルのNEAが主導しました。"
+        },
+        {
+          "label": "研究の狙い",
+          "text": "モデルの内部信号を調べ、どういう内部の働きが出力や振る舞いにつながるかを理解する研究を進めます。"
+        }
+      ],
+      "url": "https://www.goodfire.com/blog/our-series-c"
+    },
+    {
+      "title": "【研究】Anthropicが社内調査を公開、約4万3000のAIエージェントが同時稼働",
+      "intro": "日本時間12月16日、米Anthropicが社内でのAIエージェント利用を分析した調査が報じられました。",
+      "points": [
+        {
+          "label": "稼働規模",
+          "text": "10月時点で最も利用の多い社内基盤では、従業員約5300人に対し、エージェント約4万3000が同時に稼働していました。"
+        },
+        {
+          "label": "協働の形",
+          "text": "エージェントの約4分の3は10以上のエージェントで構成するチームで動いていたといいます。"
+        }
+      ],
+      "url": "https://www.anthropic.com/institute/scaling-agents"
+    },
+    {
+      "title": "【資金調達】Cyeraが10億ドル調達、AIエージェント時代の企業データ保護を強化",
+      "intro": "日本時間12月16日、米Cyeraは企業データを保護する製品の拡充に向け、シリーズHで10億ドルを調達したと発表しました。",
+      "points": [
+        {
+          "label": "評価額",
+          "text": "Cyberstartsが調達を主導し、企業評価額は前回の120億ドルから200億ドルに上がりました。"
+        },
+        {
+          "label": "用途",
+          "text": "企業内の機密データを把握し、AIエージェントなどによるアクセスや利用を管理する基盤に投資します。"
+        }
+      ],
+      "url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise"
+    }
   ]
 };
