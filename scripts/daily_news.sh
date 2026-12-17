@@ -25,6 +25,8 @@ fi
 cd "$REPO_DIR"
 AI_NEWS_DATE="$(date +%Y-%m-%d)"
 AI_NEWS_MIN_ITEMS=5
+# 各記事の本文（導入文と箇条書き、空白と太字記号を除く）の最低文字数。目安は350〜450字。
+AI_NEWS_MIN_BODY_CHARS=250
 NEWS_FILE="everyday_news/${AI_NEWS_DATE:0:4}${AI_NEWS_DATE:5:2}.md"
 NEWS_ALREADY_PUBLISHED=0
 HEAD_HAS_NEWS_DATE=0
@@ -289,8 +291,9 @@ else
     if ! AI_NEWS_GENERATION_ROOT="$AGENT_REPO_DIR" "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/generate_daily_data.py" \
        || ! AI_NEWS_GENERATION_ROOT="$AGENT_REPO_DIR" "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/generate_glossary_data.py" \
        || ! "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/validate_daily_news.py" \
-            --repo "$AGENT_REPO_DIR" --date "$AI_NEWS_DATE" --min-items "$AI_NEWS_MIN_ITEMS"; then
-      OUTPUT+=$'\nSUMMARY: ERROR: 作業用コピーの生成または最低5件の検査に失敗しました'
+            --repo "$AGENT_REPO_DIR" --date "$AI_NEWS_DATE" --min-items "$AI_NEWS_MIN_ITEMS" \
+            --min-body-chars "$AI_NEWS_MIN_BODY_CHARS"; then
+      OUTPUT+=$'\nSUMMARY: ERROR: 作業用コピーの生成、最低5件の検査、または本文の長さの検査に失敗しました'
       STATUS=1
     elif ! line_notification_has_current_message "$AGENT_REPO_DIR/everyday_news/line_message.txt"; then
       OUTPUT+=$'\nSUMMARY: ERROR: 当日の日付を含むLINE通知本文がないため、ニュースを公開しません'
@@ -368,8 +371,9 @@ commit_and_push_daily_news() {
   fi
 
   if ! "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/validate_daily_news.py" \
-    --repo "$REPO_DIR" --date "$AI_NEWS_DATE" --min-items "$AI_NEWS_MIN_ITEMS" --revision HEAD; then
-    echo "commit済みの日次ニュース件数が最低5件に届きません" >&2
+    --repo "$REPO_DIR" --date "$AI_NEWS_DATE" --min-items "$AI_NEWS_MIN_ITEMS" --revision HEAD \
+    --min-body-chars "$AI_NEWS_MIN_BODY_CHARS"; then
+    echo "commit済みの日次ニュースが最低5件に届かないか、本文が短すぎる記事があります" >&2
     return 1
   fi
   if ! git_with_daily_news_hooks -C "$REPO_DIR" push origin main; then

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""当日の日次ニュース件数を検査する。"""
+"""当日の日次ニュースの件数と、各記事の本文の長さを検査する。"""
 
 from __future__ import annotations
 
@@ -57,11 +57,49 @@ def count_news_items(markdown: str, target_date: str) -> int:
     return len({find(item) for item in parents})
 
 
+def _load_daily_parser():
+    """サイト用データの生成と同じ規則で記事を読むため、generate_daily_data.py の解析処理を使う。"""
+    import importlib.util
+
+    path = Path(__file__).resolve().with_name("generate_daily_data.py")
+    spec = importlib.util.spec_from_file_location("generate_daily_data", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def body_length(item: dict) -> int:
+    """本文（導入文と箇条書きのラベル・説明）の文字数。空白と強調の記号・タグは数えない。"""
+    parts = [item.get("intro") or ""]
+    for point in item.get("points", []):
+        parts.append(point["label"])
+        parts.append(point["text"])
+    text = re.sub(r"</?strong>", "", "".join(parts)).replace("**", "")
+    return len(re.sub(r"\s", "", text))
+
+
+def short_news_items(markdown: str, target_date: str, min_chars: int) -> list[tuple[str, int]]:
+    """本文がmin_chars文字に届かない当日の記事を、(見出し, 文字数)で返す。
+
+    同じ日付の見出しが複数あっても、サイトと同じく1日分にまとめて全記事を検査する。
+    """
+    parser = _load_daily_parser()
+    parsed = parser.parse_daily_markdown(markdown, "everyday_news")
+    return [
+        (item["title"], length)
+        for item in parsed.get(target_date, [])
+        if (length := body_length(item)) < min_chars
+    ]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd(), help="リポジトリのルート")
     parser.add_argument("--date", required=True, help="検査対象の日付 (YYYY-MM-DD)")
     parser.add_argument("--min-items", type=int, default=5, help="必要な最低ニュース件数")
+    parser.add_argument("--min-body-chars", type=int, default=0,
+                        help="各記事の本文（導入文と箇条書き）に必要な最低文字数。0なら検査しない")
     parser.add_argument("--revision", help="作業ツリーの代わりに検査するGit revision")
     args = parser.parse_args()
 
@@ -95,6 +133,20 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
+
+    if args.min_body_chars > 0:
+        try:
+            short = short_news_items(markdown, args.date, args.min_body_chars)
+        except Exception as error:  # 生成スクリプトのParseErrorなど
+            print(f"本文の長さを検査できません: {error}", file=sys.stderr)
+            return 1
+        if short:
+            detail = "\n".join(f"  - {title}（{length}字）" for title, length in short)
+            print(
+                f"本文が短すぎる記事があります: {args.date} の記事は本文{args.min_body_chars}字以上が必要です。commit・pushを中止します。\n{detail}",
+                file=sys.stderr,
+            )
+            return 1
 
     revision = f" @ {args.revision}" if args.revision else ""
     print(f"当日分のニュース件数を確認しました: {args.date}{revision} は{count}件 (最低{args.min_items}件)")
