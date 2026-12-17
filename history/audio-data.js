@@ -693,5 +693,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-17.m4a",
     "label": "2026-12-17のAIニュース音声",
     "title": "自律化するAIエージェントと法規制の攻防"
+  },
+  "2026-12-18": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-18.m4a",
+    "label": "2026-12-18のAIニュース音声",
+    "title": "画面を飛び出したAIと電力の限界"
   }
 };
