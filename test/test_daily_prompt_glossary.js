@@ -170,3 +170,13 @@ test('Codex版の日次プロンプトはCodexに存在するツールで作業�
   assert.match(codexPrompt, /web_searchツール/);
   assert.doesNotMatch(codexPrompt, /browser_use/);
 });
+
+test('日次ニュース更新プロンプトは追加用語を本文か箇条書きに含めさせる', () => {
+  for (const promptPath of PROMPTS) {
+    const prompt = fs.readFileSync(promptPath, 'utf8');
+    assert.match(prompt, /追加する用語は、当日分ニュースの本文か箇条書きに用語列と同じ表記で必ず含める/,
+      `${path.basename(promptPath)} が追加用語を本文に含めるよう指示していません`);
+  }
+  assert.match(GLOSSARY_SOURCE, /追加する用語は、ニュースの本文か箇条書きに用語列と同じ表記で必ず含める/,
+    '用語集の更新方針に追加用語を本文に含める基準がありません');
+});
