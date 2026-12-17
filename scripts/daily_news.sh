@@ -25,7 +25,8 @@ fi
 cd "$REPO_DIR"
 AI_NEWS_DATE="$(date +%Y-%m-%d)"
 AI_NEWS_MIN_ITEMS=5
-# 各記事の本文（導入文と箇条書き、空白と太字記号を除く）の最低文字数。目安は350〜450字。
+# 各記事の本文（導入文と箇条書き、空白と太字記号を除く）の下限。目安は350〜450字。
+# 下回っても公開は止めず、LINE通知に短い記事として書き足す。
 AI_NEWS_MIN_BODY_CHARS=250
 NEWS_FILE="everyday_news/${AI_NEWS_DATE:0:4}${AI_NEWS_DATE:5:2}.md"
 NEWS_ALREADY_PUBLISHED=0
@@ -291,9 +292,8 @@ else
     if ! AI_NEWS_GENERATION_ROOT="$AGENT_REPO_DIR" "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/generate_daily_data.py" \
        || ! AI_NEWS_GENERATION_ROOT="$AGENT_REPO_DIR" "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/generate_glossary_data.py" \
        || ! "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/validate_daily_news.py" \
-            --repo "$AGENT_REPO_DIR" --date "$AI_NEWS_DATE" --min-items "$AI_NEWS_MIN_ITEMS" \
-            --min-body-chars "$AI_NEWS_MIN_BODY_CHARS"; then
-      OUTPUT+=$'\nSUMMARY: ERROR: 作業用コピーの生成、最低5件の検査、または本文の長さの検査に失敗しました'
+            --repo "$AGENT_REPO_DIR" --date "$AI_NEWS_DATE" --min-items "$AI_NEWS_MIN_ITEMS"; then
+      OUTPUT+=$'\nSUMMARY: ERROR: 作業用コピーの生成または最低5件の検査に失敗しました'
       STATUS=1
     elif ! line_notification_has_current_message "$AGENT_REPO_DIR/everyday_news/line_message.txt"; then
       OUTPUT+=$'\nSUMMARY: ERROR: 当日の日付を含むLINE通知本文がないため、ニュースを公開しません'
@@ -371,9 +371,8 @@ commit_and_push_daily_news() {
   fi
 
   if ! "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/validate_daily_news.py" \
-    --repo "$REPO_DIR" --date "$AI_NEWS_DATE" --min-items "$AI_NEWS_MIN_ITEMS" --revision HEAD \
-    --min-body-chars "$AI_NEWS_MIN_BODY_CHARS"; then
-    echo "commit済みの日次ニュースが最低5件に届かないか、本文が短すぎる記事があります" >&2
+    --repo "$REPO_DIR" --date "$AI_NEWS_DATE" --min-items "$AI_NEWS_MIN_ITEMS" --revision HEAD; then
+    echo "commit済みの日次ニュース件数が最低5件に届きません" >&2
     return 1
   fi
   if ! git_with_daily_news_hooks -C "$REPO_DIR" push origin main; then
@@ -411,6 +410,21 @@ notify() {  # $1=本文 $2=タイトル $3=サウンド名
 	if (count of body) > 200 then set body to (text 1 thru 200 of body) & "…"
 	display notification body with title (item 2 of argv) sound name (item 3 of argv)
 end run' "$1" "$2" "$3" || true
+}
+
+# 本文が下限に届かないまま公開した記事があれば、LINE通知の末尾にその一覧を書き足す。
+# 一覧の組み立てとLINEの上限（UTF-16で5,000）の判定は validate_daily_news.py が行う。
+# 何かで失敗したら、元の本文のまま送る。
+append_short_body_note() {  # $1=通知本文
+  local updated
+  if updated="$(printf '%s' "$1" | "$PYTHON_BIN" "$SCRIPT_ROOT/scripts/validate_daily_news.py" \
+       --repo "$REPO_DIR" --date "$AI_NEWS_DATE" --revision HEAD \
+       --append-short-body-note "$AI_NEWS_MIN_BODY_CHARS")" && [ -n "$updated" ]; then
+    printf '%s' "$updated"
+  else
+    echo "本文が短い記事を確かめられなかったため、LINE通知への付記を省きます" >&2
+    printf '%s' "$1"
+  fi
 }
 
 mark_as_claude_fallback() {
@@ -465,6 +479,10 @@ if [ "$STATUS" -eq 0 ] && [ "$NEWS_SECTION_COMMITTED" -eq 1 ] \
   else
     if [ "$DAILY_NEWS_SOURCE" = "claude" ]; then
       LINE_MESSAGE="$(mark_as_claude_fallback "$LINE_MESSAGE")"
+    fi
+    if LINE_MESSAGE_WITH_NOTE="$(append_short_body_note "$LINE_MESSAGE")" \
+       && [ -n "$LINE_MESSAGE_WITH_NOTE" ]; then
+      LINE_MESSAGE="$LINE_MESSAGE_WITH_NOTE"
     fi
     if ! send_line_broadcast "$REPO_DIR/.claude/settings.local.json" "$LINE_MESSAGE"; then
       echo "LINE通知の送信に失敗したため、次回実行で再送します" >&2

@@ -63,6 +63,47 @@ class ValidateDailyNewsTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("あとから足した短い記事", result.stderr)
 
+    def run_note(self, content: str, message: str) -> subprocess.CompletedProcess:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            repo = Path(temp_dir)
+            (repo / "everyday_news").mkdir()
+            (repo / "everyday_news" / "202610.md").write_text(content, encoding="utf-8")
+            return subprocess.run(
+                ["python3", str(VALIDATOR), "--repo", str(repo), "--date", "2026-10-06",
+                 "--append-short-body-note", "250"],
+                input=message, text=True, capture_output=True, check=False,
+                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
+            )
+
+    def test_note_lists_first_five_and_counts_rest(self):
+        result = self.run_note(news_section(7), "おはようございます")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("本文が目安より短い記事が7件あります", result.stdout)
+        self.assertIn("・【技術】テストニュース4（5字）", result.stdout)
+        self.assertNotIn("テストニュース5（", result.stdout)
+        self.assertIn("ほか2件", result.stdout)
+
+    def test_note_shrinks_to_count_then_disappears_by_utf16_length(self):
+        # 絵文字はLINEでは2文字。コードポイントで数えると見逃す長さにする。
+        near_limit = "🤖" * 2330
+        result = self.run_note(news_section(7), near_limit)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("7件あります", result.stdout)
+        self.assertNotIn("ほか2件", result.stdout)
+        over = "🤖" * 2395
+        result = self.run_note(news_section(7), over)
+        self.assertEqual(result.stdout, over)
+
+    def test_note_keeps_message_when_nothing_is_short(self):
+        content = news_section(5).replace("  概要です。", "  導入文です。" + "あ" * 300)
+        result = self.run_note(content, "おはようございます")
+        self.assertEqual(result.stdout, "おはようございます")
+
+    def test_note_keeps_message_when_markdown_is_broken(self):
+        result = self.run_note("## 2026-10-06\n\n- **見出しだけ**（[出典](https://example.com/x)）\n", "本文")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "本文")
+
     def test_body_length_check_is_off_by_default(self):
         result = self.validate(news_section(5))
         self.assertEqual(result.returncode, 0, result.stderr)

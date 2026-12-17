@@ -68,7 +68,7 @@ case "$FAKE_CODEX_MODE" in
     cat >> "$REPO_DIR/everyday_news/$month.md" <<NEWS
 
 - **【産業】親スクリプトcommitテスト**（[出典](https://example.com/parent-commit)）
-  日次スクリプトがモデル終了後にcommit・pushすることを確認します。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。本文の長さの検査を通すための説明文です。
+  日次スクリプトがモデル終了後にcommit・pushすることを確認します。
 NEWS
     printf 'おはようございます☀️ %s月%s日、テストです。\n' "$TODAY_MONTH" "$TODAY_DAY" > "$REPO_DIR/everyday_news/line_message.txt"
     printf '%s\n' 'SUMMARY: OK: 6件目を追加しました'
@@ -518,6 +518,13 @@ if [ ! -s "$TMP_DIR/agent-context.log" ] \
    || grep -q 'AI_NEWS_REAL_GIT' "$TMP_DIR/agent-context.log"; then
   echo "AIプロセスに本体リポジトリまたは実git経路を渡しました" >&2
   cat "$TMP_DIR/agent-context.log" >&2
+  exit 1
+fi
+# 本文が短い記事があっても公開は止めず、LINE通知の末尾に一覧を書き足す
+if ! grep -q '本文が目安より短い記事が1件あります' "$TMP_DIR/curl-body.log" \
+   || ! grep -q '親スクリプトcommitテスト（' "$TMP_DIR/curl-body.log"; then
+  echo "本文が短い記事をLINE通知に書き足していません" >&2
+  cat "$TMP_DIR/curl-body.log" >&2
   exit 1
 fi
 

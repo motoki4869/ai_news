@@ -181,15 +181,17 @@ test('日次ニュース更新プロンプトは追加用語を本文か箇条�
     '用語集の更新方針に追加用語を本文に含める基準がありません');
 });
 
-test('日次ニュースは本文の長さの目安を指示し、公開前に機械検査する', () => {
+test('日次ニュースは本文の長さの目安を指示し、短い記事はLINE通知で知らせる', () => {
   for (const promptPath of PROMPTS) {
     const prompt = fs.readFileSync(promptPath, 'utf8');
     assert.match(prompt, /350〜450字/, `${path.basename(promptPath)} が本文の長さの目安を指示していません`);
     assert.match(prompt, /箇条書き解説は原則3個、各2文/, `${path.basename(promptPath)} が箇条書きの数を指示していません`);
-    assert.match(prompt, /--min-body-chars 250/, `${path.basename(promptPath)} が長さの検査を説明していません`);
+    assert.match(prompt, /250字未満の記事は公開はされるが、LINE通知の末尾に/, `${path.basename(promptPath)} が短い記事の扱いを説明していません`);
   }
   const script = fs.readFileSync(path.join(ROOT, 'scripts', 'daily_news.sh'), 'utf8');
   assert.match(script, /AI_NEWS_MIN_BODY_CHARS=250/);
-  assert.match(script, /--min-body-chars "\$AI_NEWS_MIN_BODY_CHARS"/,
-    '日次スクリプトが公開前に本文の長さを検査していません');
+  assert.match(script, /--append-short-body-note "\$AI_NEWS_MIN_BODY_CHARS"/,
+    '日次スクリプトが短い記事をLINE通知に書き足していません');
+  assert.doesNotMatch(script, /--min-body-chars/,
+    '本文の長さで公開を止めないはずが、止める検査が残っています');
 });
