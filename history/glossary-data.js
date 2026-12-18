@@ -474,6 +474,12 @@ window.GLOSSARY = [
         "q": "フィジカルai / エンボディドai physical ai / embodied ai aiを現実世界の物理システムに組み込み、センサーフュージョンによる環境知覚 → 自律的なリアルタイム判断 → 物理的な動作実行（アクチュエーション）までを一貫して行う形態。製造業向けヒューマノイド市場は2026年に74.3億ドル、2035年に2,713億ドル（cagr 49.15%）と予測される。"
       },
       {
+        "term": "<strong>FRONTia</strong>",
+        "sub": "Foundation for Real-world Omni-Native Trustworthy Intelligence and Alignment（フロンティア）",
+        "desc": "経済産業省とNEDOが推進する、ロボットに応用できる国産AI基盤の研究開発事業。2026年12月18日にNoetraが1100億と2260億パラメーターの言語モデルを初成果として発表し、国内の法人・団体から利用申請を受け付け始めた。今後は画像や動画、音声も統合して扱う基盤の開発を進める。",
+        "q": "frontia foundation for real-world omni-native trustworthy intelligence and alignment（フロンティア） 経済産業省とnedoが推進する、ロボットに応用できる国産ai基盤の研究開発事業。2026年12月18日にnoetraが1100億と2260億パラメーターの言語モデルを初成果として発表し、国内の法人・団体から利用申請を受け付け始めた。今後は画像や動画、音声も統合して扱う基盤の開発を進める。"
+      },
+      {
         "term": "<strong>VLA</strong>",
         "sub": "Vision-Language-Action（視覚・言語・行動モデル）",
         "desc": "カメラの画像と言葉による指示を受け取り、ロボットの手や腕などの動きを出力するモデル。日本時間2026年11月11日発表のGemini Robotics 2.5は、Mercedes-Benz工場でApollo 2による部品仕分けを実証し、成功率96%と報告した。現場では推論の遅延や環境変化への対応も必要で、実証の成功率だけで無人運用の安全性は判断できない。",
@@ -1458,10 +1464,10 @@ window.GLOSSARY = [
     "id": "sec9",
     "entries": [
       {
-        "term": "Inkling / Inkling 2 Small / Inkling 2 Mini",
+        "term": "Inkling 2 Small / 2 Mini / Interaction",
         "sub": "<strong>Thinking Machines Lab</strong>",
-        "desc": "画像と文章を扱うInkling系列を開発する企業。Inkling 2 Smallは総パラメータ5940億のモデルで、自社基盤Tinkerを通じて推論と追加学習を提供する。日本時間2026年11月21日に重みを公開したInkling 2 Miniは総パラメータ264億で、一部の層を繰り返し使う設計を採り、ノートパソコンなど手元の機器での実行を想定する。",
-        "q": "thinking machines lab inkling / inkling 2 small / inkling 2 mini 画像と文章を扱うinkling系列を開発する企業。inkling 2 smallは総パラメータ5940億のモデルで、自社基盤tinkerを通じて推論と追加学習を提供する。日本時間2026年11月21日に重みを公開したinkling 2 miniは総パラメータ264億で、一部の層を繰り返し使う設計を採り、ノートパソコンなど手元の機器での実行を想定する。"
+        "desc": "画像と文章を扱うInkling系列を開発する企業。Inkling 2 Smallは総パラメータ5940億のモデルで、自社基盤Tinkerを通じて推論と追加学習を提供する。日本時間2026年11月21日に重みを公開したInkling 2 Miniは総パラメータ264億で、手元の機器での実行を想定する。日本時間12月18日に米国で試験公開したInkling Interactionは、音声・映像を追いながら対話し、検索や資料作成を並行して進める。",
+        "q": "thinking machines lab inkling 2 small / 2 mini / interaction 画像と文章を扱うinkling系列を開発する企業。inkling 2 smallは総パラメータ5940億のモデルで、自社基盤tinkerを通じて推論と追加学習を提供する。日本時間2026年11月21日に重みを公開したinkling 2 miniは総パラメータ264億で、手元の機器での実行を想定する。日本時間12月18日に米国で試験公開したinkling interactionは、音声・映像を追いながら対話し、検索や資料作成を並行して進める。"
       },
       {
         "term": "Claude Opus / Sonnet / Fable / Mythos",
@@ -1542,10 +1548,10 @@ window.GLOSSARY = [
         "q": "その他中国勢 minimax / stepfun 米当局が「蒸留」攻撃を指摘した6社（deepseek、moonshot ai、alibaba、minimax、stepfun、z.ai）に含まれる。"
       },
       {
-        "term": "Mistral Large 4",
+        "term": "Large 4 / 5 Nano / 5 Flash",
         "sub": "<strong>Mistral AI</strong>",
-        "desc": "フランス拠点のモデル開発企業で、自社設備や地域内のクラウドで運用できるオープンウェイト型AIを推進する。2026年10月6日に画像と文章を扱うMistral Large 4を試験公開し、約1兆の総パラメータのうち490億を入力ごとに動かすと説明した。APIの公開プレビューと重みの公開は別で、重みは同月末の公開予定。企業がデータと計算環境を管理する主権AIの選択肢となる。",
-        "q": "mistral ai mistral large 4 フランス拠点のモデル開発企業で、自社設備や地域内のクラウドで運用できるオープンウェイト型aiを推進する。2026年10月6日に画像と文章を扱うmistral large 4を試験公開し、約1兆の総パラメータのうち490億を入力ごとに動かすと説明した。apiの公開プレビューと重みの公開は別で、重みは同月末の公開予定。企業がデータと計算環境を管理する主権aiの選択肢となる。"
+        "desc": "フランス拠点のモデル開発企業で、自社設備や地域内のクラウドで運用できるオープンウェイト型AIを推進する。2026年10月6日に画像と文章を扱うMistral Large 4を試験公開し、約1兆の総パラメータのうち490億を入力ごとに動かすと説明した。日本時間12月18日にはNVIDIAと共同開発したMistral 5 NanoとFlashの重みを試験公開した。NanoはNVIDIAのHopper世代のGPU1基で実行できる。",
+        "q": "mistral ai large 4 / 5 nano / 5 flash フランス拠点のモデル開発企業で、自社設備や地域内のクラウドで運用できるオープンウェイト型aiを推進する。2026年10月6日に画像と文章を扱うmistral large 4を試験公開し、約1兆の総パラメータのうち490億を入力ごとに動かすと説明した。日本時間12月18日にはnvidiaと共同開発したmistral 5 nanoとflashの重みを試験公開した。nanoはnvidiaのhopper世代のgpu1基で実行できる。"
       },
       {
         "term": "Beam",
