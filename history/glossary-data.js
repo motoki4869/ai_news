@@ -184,6 +184,12 @@ window.GLOSSARY = [
         "q": "全二重 full duplex（フルデュプレックス） 双方向の情報を同時にやり取りする方式。2026年12月17日発表のgemini live duplex 1では、aiが話している間も利用者の音声やカメラ映像を受け取り続ける。相づちで発話を途切れさせず、描き足された絵などの変化を応答に反映できる。"
       },
       {
+        "term": "<strong>TinkerBench</strong>",
+        "sub": "TinkerBench（ティンカーベンチ）",
+        "desc": "AIエージェントが用途に合わせて別のモデルを追加学習させる能力を測る、Thinking Machines Labの評価セット。全20課題でモデル選び、データの準備、学習を任せ、提出モデルの性能と推論費用を採点する。うち10課題は一般公開されている。",
+        "q": "tinkerbench tinkerbench（ティンカーベンチ） aiエージェントが用途に合わせて別のモデルを追加学習させる能力を測る、thinking machines labの評価セット。全20課題でモデル選び、データの準備、学習を任せ、提出モデルの性能と推論費用を採点する。うち10課題は一般公開されている。"
+      },
+      {
         "term": "<strong>解釈可能性</strong>",
         "sub": "Interpretability（かいしゃくかのうせい）",
         "desc": "AIモデルがどのような内部の働きで回答や行動を生むのかを、人が調べて理解できる度合い。日本時間2026年12月16日に2億ドルの調達が報じられたGoodfireは、モデル内部の信号を手がかりに振る舞いの理由を調べる研究を進めている。出力の採点に加え、問題のある振る舞いが生まれる過程を調べる際にも使われる。",
@@ -807,6 +813,12 @@ window.GLOSSARY = [
     "theme": "t-biz",
     "id": "sec5",
     "entries": [
+      {
+        "term": "<strong>LookML</strong>",
+        "sub": "Looker Modeling Language（ルッカー・エムエル）",
+        "desc": "Google Cloudの分析サービスLookerで、純売上高や解約率などの計算式や集計軸を定義する言語。日本時間2026年12月19日発表のChatGPT Work連携でも同じ定義を使うため、既存レポートと会話での分析で計算方法をそろえられる。",
+        "q": "lookml looker modeling language（ルッカー・エムエル） google cloudの分析サービスlookerで、純売上高や解約率などの計算式や集計軸を定義する言語。日本時間2026年12月19日発表のchatgpt work連携でも同じ定義を使うため、既存レポートと会話での分析で計算方法をそろえられる。"
+      },
       {
         "term": "<strong>CAGR</strong>",
         "sub": "Compound Annual Growth Rate（年平均成長率）",
@@ -1478,14 +1490,14 @@ window.GLOSSARY = [
       {
         "term": "GPT-6 / GPT-6.3 / GPT-Live / GPT-Image",
         "sub": "<strong>OpenAI</strong>",
-        "desc": "GPT-5.6 の Sol / Terra / Luna の3系統を2026年7月9日に一般公開。2026年9月にはGPT-6世代として旗艦 Astra に続き、9月22日に Sol（コーディング等の複雑なタスク向け）と Luna（要約・抽出など大量処理向け）、9月29日に改良版 GPT-6.1 Sol を公開し、API価格をGPT-5.6世代の約半額に下げた。Astra は公開前、Preparedness Framework の最高危険水準「Critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはGPT-6.2 AstraとSolを公開。Astraは複雑な業務向け、Solは日常業務向けで、FrontierCode 2.0ではSolがAstraに0.5ポイント差まで迫り、費用は約5分の1だった。日本時間2026年12月12日にはGPT-6.3 Astraを公開し、動画と音声を直接処理できるようにした。CodexとAPIでは、調査などの課題に数時間取り組むPersistentモードも提供する。GPT-Live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にChatGPTデスクトップアプリの音声モードとして実装された。米国11月4日付発表のImages 2.6は画像生成・編集とGIF制作を扱い、APIでは速度重視のGPT-Image-2.6 Flareと、品質や編集の一貫性を重視するSunburstを提供する。なお Codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。",
-        "q": "openai gpt-6 / gpt-6.3 / gpt-live / gpt-image gpt-5.6 の sol / terra / luna の3系統を2026年7月9日に一般公開。2026年9月にはgpt-6世代として旗艦 astra に続き、9月22日に sol（コーディング等の複雑なタスク向け）と luna（要約・抽出など大量処理向け）、9月29日に改良版 gpt-6.1 sol を公開し、api価格をgpt-5.6世代の約半額に下げた。astra は公開前、preparedness framework の最高危険水準「critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはgpt-6.2 astraとsolを公開。astraは複雑な業務向け、solは日常業務向けで、frontiercode 2.0ではsolがastraに0.5ポイント差まで迫り、費用は約5分の1だった。日本時間2026年12月12日にはgpt-6.3 astraを公開し、動画と音声を直接処理できるようにした。codexとapiでは、調査などの課題に数時間取り組むpersistentモードも提供する。gpt-live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にchatgptデスクトップアプリの音声モードとして実装された。米国11月4日付発表のimages 2.6は画像生成・編集とgif制作を扱い、apiでは速度重視のgpt-image-2.6 flareと、品質や編集の一貫性を重視するsunburstを提供する。なお codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。"
+        "desc": "GPT-5.6 の Sol / Terra / Luna の3系統を2026年7月9日に一般公開。2026年9月にはGPT-6世代として旗艦 Astra に続き、9月22日に Sol（コーディング等の複雑なタスク向け）と Luna（要約・抽出など大量処理向け）、9月29日に改良版 GPT-6.1 Sol を公開し、API価格をGPT-5.6世代の約半額に下げた。Astra は公開前、Preparedness Framework の最高危険水準「Critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはGPT-6.2 AstraとSolを公開。Astraは複雑な業務向け、Solは日常業務向けで、FrontierCode 2.0ではSolがAstraに0.5ポイント差まで迫り、費用は約5分の1だった。日本時間2026年12月12日にはGPT-6.3 Astraを公開し、動画と音声を直接処理できるようにした。CodexとAPIでは、調査などの課題に数時間取り組むPersistentモードも提供する。GPT-Live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にChatGPTデスクトップアプリの音声モードとして実装された。日本時間2026年12月19日公開のGPT-Live-1.2は、音声会話と並行してスマートフォンのカメラ映像や共有画面を処理する。米国11月4日付発表のImages 2.6は画像生成・編集とGIF制作を扱い、APIでは速度重視のGPT-Image-2.6 Flareと、品質や編集の一貫性を重視するSunburstを提供する。なお Codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。",
+        "q": "openai gpt-6 / gpt-6.3 / gpt-live / gpt-image gpt-5.6 の sol / terra / luna の3系統を2026年7月9日に一般公開。2026年9月にはgpt-6世代として旗艦 astra に続き、9月22日に sol（コーディング等の複雑なタスク向け）と luna（要約・抽出など大量処理向け）、9月29日に改良版 gpt-6.1 sol を公開し、api価格をgpt-5.6世代の約半額に下げた。astra は公開前、preparedness framework の最高危険水準「critical」到達の可能性から開発の一部が停止された経緯を持つ。日本時間2026年11月18日にはgpt-6.2 astraとsolを公開。astraは複雑な業務向け、solは日常業務向けで、frontiercode 2.0ではsolがastraに0.5ポイント差まで迫り、費用は約5分の1だった。日本時間2026年12月12日にはgpt-6.3 astraを公開し、動画と音声を直接処理できるようにした。codexとapiでは、調査などの課題に数時間取り組むpersistentモードも提供する。gpt-live は聞き取りと発話を同時に行えるリアルタイム音声モデルで、7月にchatgptデスクトップアプリの音声モードとして実装された。日本時間2026年12月19日公開のgpt-live-1.2は、音声会話と並行してスマートフォンのカメラ映像や共有画面を処理する。米国11月4日付発表のimages 2.6は画像生成・編集とgif制作を扱い、apiでは速度重視のgpt-image-2.6 flareと、品質や編集の一貫性を重視するsunburstを提供する。なお codex はモデル名ではなく、これらのモデルを動かすコーディングエージェント製品の名称。"
       },
       {
         "term": "Gemini 4 / Genie 4 / Nano Banana 3",
         "sub": "<strong>Google / DeepMind</strong>",
-        "desc": "Gemini系列や世界モデルのGenieを開発する企業・研究組織。日本時間2026年11月19日から提供するGemini 4 Neonは複雑な開発や分析を担い、難しい長期課題向けのCarbonと日常作業を高速にこなすHydrogenの間に位置する。Neonは有料API、企業向けGemini、個人向けのGoogle AI ProとUltraに順次展開する。日本時間12月9日発表のNano Banana 3（ナノバナナ3）は画像生成・編集モデルで、背景や構図を保ったまま物体を個別に編集でき、透明な背景での書き出しにも対応する。",
-        "q": "google / deepmind gemini 4 / genie 4 / nano banana 3 gemini系列や世界モデルのgenieを開発する企業・研究組織。日本時間2026年11月19日から提供するgemini 4 neonは複雑な開発や分析を担い、難しい長期課題向けのcarbonと日常作業を高速にこなすhydrogenの間に位置する。neonは有料api、企業向けgemini、個人向けのgoogle ai proとultraに順次展開する。日本時間12月9日発表のnano banana 3（ナノバナナ3）は画像生成・編集モデルで、背景や構図を保ったまま物体を個別に編集でき、透明な背景での書き出しにも対応する。"
+        "desc": "Gemini系列や世界モデルのGenieを開発する企業・研究組織。日本時間2026年11月19日から提供するGemini 4 Neonは複雑な開発や分析を担い、難しい長期課題向けのCarbonと日常作業を高速にこなすHydrogenの間に位置する。Neonは有料API、企業向けGemini、個人向けのGoogle AI ProとUltraに順次展開する。日本時間12月19日公開のGemini Heliumは大量処理向けで、既定の推論設定でHydrogenの最高スコアに並び、出力トークンを40％超減らした。日本時間12月9日発表のNano Banana 3（ナノバナナ3）は画像生成・編集モデルで、背景や構図を保ったまま物体を個別に編集でき、透明な背景での書き出しにも対応する。",
+        "q": "google / deepmind gemini 4 / genie 4 / nano banana 3 gemini系列や世界モデルのgenieを開発する企業・研究組織。日本時間2026年11月19日から提供するgemini 4 neonは複雑な開発や分析を担い、難しい長期課題向けのcarbonと日常作業を高速にこなすhydrogenの間に位置する。neonは有料api、企業向けgemini、個人向けのgoogle ai proとultraに順次展開する。日本時間12月19日公開のgemini heliumは大量処理向けで、既定の推論設定でhydrogenの最高スコアに並び、出力トークンを40％超減らした。日本時間12月9日発表のnano banana 3（ナノバナナ3）は画像生成・編集モデルで、背景や構図を保ったまま物体を個別に編集でき、透明な背景での書き出しにも対応する。"
       },
       {
         "term": "LFM3 / d1 / d1.3-ultra",
@@ -1506,10 +1518,10 @@ window.GLOSSARY = [
         "q": "spacexai grok 4.5 / 4.7 xai系のgrokシリーズを擁する陣営。grok 4.5 は汎用チャットとリアルタイム情報の取り込みを強みとし、他社と比べて出力の制約が緩い方針を取ることが議論の対象になる。2026年9月21日公開のgrok 4.7はパラメータ数が前モデル比40%増の2.1兆に達し、大型モデル投入のペースを緩めない姿勢を示した。"
       },
       {
-        "term": "Muse Spark / Spark Open / Ember 1.1",
+        "term": "Muse Spark / Ember 1.1 / Glimmer 1.5",
         "sub": "<strong>Meta</strong>",
-        "desc": "個人向けAIエージェントMuseなどを支えるモデルを開発する企業。2026年10月にMuse Spark Openを公開し、日本時間11月10日にツール呼び出しやコード修正などの反復作業向けの小型モデルMuse Emberを発表した。日本時間12月9日公開のMuse Ember 1.1は、最大100万トークンの文脈に対応し、100万トークン当たり入力0.07ドル、出力0.35ドルで、長い入力にも同じ単価が適用される。",
-        "q": "meta muse spark / spark open / ember 1.1 個人向けaiエージェントmuseなどを支えるモデルを開発する企業。2026年10月にmuse spark openを公開し、日本時間11月10日にツール呼び出しやコード修正などの反復作業向けの小型モデルmuse emberを発表した。日本時間12月9日公開のmuse ember 1.1は、最大100万トークンの文脈に対応し、100万トークン当たり入力0.07ドル、出力0.35ドルで、長い入力にも同じ単価が適用される。"
+        "desc": "個人向けAIエージェントMuseなどを支えるモデルを開発する企業。2026年10月にMuse Spark Openを公開し、日本時間11月10日にツール呼び出しやコード修正などの反復作業向けの小型モデルMuse Emberを発表した。日本時間12月19日公開のMuse Glimmer 1.5は、画像と動画に対応する300億パラメータのモデルで、PCなどでの実行を想定して重みを公開した。日本時間12月9日公開のMuse Ember 1.1は、最大100万トークンの文脈に対応し、100万トークン当たり入力0.07ドル、出力0.35ドルで、長い入力にも同じ単価が適用される。",
+        "q": "meta muse spark / ember 1.1 / glimmer 1.5 個人向けaiエージェントmuseなどを支えるモデルを開発する企業。2026年10月にmuse spark openを公開し、日本時間11月10日にツール呼び出しやコード修正などの反復作業向けの小型モデルmuse emberを発表した。日本時間12月19日公開のmuse glimmer 1.5は、画像と動画に対応する300億パラメータのモデルで、pcなどでの実行を想定して重みを公開した。日本時間12月9日公開のmuse ember 1.1は、最大100万トークンの文脈に対応し、100万トークン当たり入力0.07ドル、出力0.35ドルで、長い入力にも同じ単価が適用される。"
       },
       {
         "term": "GLM-5.3 等",

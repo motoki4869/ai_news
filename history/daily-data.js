@@ -14618,5 +14618,140 @@ window.DAILY_NEWS = {
       ],
       "url": "https://www.jpx.co.jp/listing/stocks/new/t13vrt000002pyv2-att/12GROWTHVERSE.pdf"
     }
+  ],
+  "2026-12-20": [
+    {
+      "title": "【技術】GoogleがGemini Heliumを公開、出力を4割超減らして先代の最高スコアに並ぶ",
+      "intro": "日本時間12月19日、米Googleが大量処理向けの新モデルGemini Heliumを発表し、世界で提供を始めました。既定の推論設定では、同社の比較で先代のGemini Hydrogenの最高スコアに並びながら、出力トークンを40％超削減しました。",
+      "points": [
+        {
+          "label": "処理時間と費用",
+          "text": "Googleの社内コーディング試験では、中程度の推論設定で作業費用の推計が20〜30％下がりました。最も深く推論する設定では、コーディングのやり取りを最大2倍の速さで完了しました。"
+        },
+        {
+          "label": "APIの条件",
+          "text": "APIでは一度に扱える文脈の上限が100万トークンで、100万トークン当たり入力1.50ドル、出力7.50ドルです。待ち時間を抑えたい処理向けに、推論量を最小にする設定もAPIに再導入しました。"
+        },
+        {
+          "label": "提供先",
+          "text": "開発者はGemini API、Google AI Studio、Google Antigravityで使えます。個人向けGeminiアプリでも展開し、無料利用者には質問に応じたモデルの自動選択を通じて提供します。"
+        }
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+      "title": "【ツール】ChatGPTの音声会話にGPT-Live-1.2、話しながらカメラ映像を確認",
+      "intro": "日本時間12月19日、米OpenAIは音声モデルGPT-Live-1.2を発表し、ChatGPTで提供を始めました。音声の聞き取りと発話に加えて、スマートフォンのカメラ映像や画面共有も同時に扱えます。",
+      "points": [
+        {
+          "label": "全二重の映像対話",
+          "text": "従来モデルの全二重音声を映像に広げ、AIが返答している間もカメラの映像を処理します。家具の組み立て中に作業の進み具合を見せたり、共有画面に表示した書類の記入欄について聞いたりできます。"
+        },
+        {
+          "label": "プラン別の提供",
+          "text": "OpenAIはPlus、Pro、Business、Enterpriseの既定の音声モデルに採用し、映像と画面共有はiOSとAndroidで提供します。FreeとGoの既定音声モデルにはGPT-Live-1.2 Quipを採用しました。"
+        },
+        {
+          "label": "音声とAPI",
+          "text": "ChatGPTでは15種類の声が追加され、11言語で計41種類になりました。開発者向けのOpenAI APIでも全二重映像に対応し、別途10種類の声を追加して計40種類から選べます。"
+        }
+      ],
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+      "title": "【技術】MetaがMuse Glimmer 1.5の重みを公開、個人の端末で画像や動画も扱える",
+      "intro": "日本時間12月19日、米Metaはモデルの重みを入手できるオープンウェイト型のMuse Glimmer 1.5を公開しました。300億パラメータで画像や動画を入力でき、対応するMacや一般向けGPUを1基搭載したPCでの実行を想定しています。",
+      "points": [
+        {
+          "label": "自社評価",
+          "text": "ソフトウェア開発を評価するDeepSWE v1.1では、新版が74.1、旧版のMuse Glimmer 1.0が4.4でした。Metaによると、新版は複数段階の作業でツールを呼び出す回数や、推論に使う出力トークンも減らしました。"
+        },
+        {
+          "label": "配布内容",
+          "text": "Apache 2.0ライセンスで、開発者サイトとHugging Faceからモデルを取得できます。元の精度の重みに加え、メモリ使用量を抑えるために数値の精度を下げた形式を2種類配布しています。"
+        },
+        {
+          "label": "端末での利用",
+          "text": "Metaは端末上での実行に最適化したmuse-inferenceもGitHubに公開しました。モデルを端末に用意しておけば、ネット接続がない場所でも画像や動画を使った作業を続けられます。"
+        }
+      ],
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+    },
+    {
+      "title": "【産業】AWSが東京など4地域にEC2 G7を拡大、Blackwell搭載の推論基盤を提供",
+      "intro": "日本時間12月19日、米Amazon Web ServicesはGPU搭載サーバーのAmazon EC2 G7を東京、ソウル、テルアビブ、カナダ中部で提供し始めました。AWSによると、旧世代のG6に比べてAI推論性能は最大4.6倍、グラフィックス性能は最大2.1倍です。",
+      "points": [
+        {
+          "label": "搭載機器",
+          "text": "最大構成では、32GBのメモリを備えたNVIDIA RTX PRO 4500 Blackwell Server Editionを8基搭載します。プロセッサーにIntel Xeon 6を採用し、仮想CPUは最大192基、システムメモリは最大768GiBです。"
+        },
+        {
+          "label": "用途",
+          "text": "翻訳、音声認識、動画や画像の分析、推薦システム用のモデルを稼働させられます。映像の形式を変換する処理やリアルタイムの描画、クラウドからゲーム画面を配信する用途にも対応します。"
+        },
+        {
+          "label": "導入方法",
+          "text": "利用者はAWSの管理画面やコマンドライン、開発キットから起動できます。使った時間に応じて払うオンデマンド、空き容量を利用するスポット、利用量の約束に基づくSavings Plansから選べます。"
+        }
+      ],
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/"
+    },
+    {
+      "title": "【研究】TinkerBenchを公開、AIが別のモデルを追加学習させる工程を20課題で測定",
+      "intro": "日本時間12月19日、米Thinking Machines Labが、AIエージェントの追加学習能力を測るTinkerBenchを公開しました。Proximalと作った20課題で、エージェントが用途に合わせて仕上げたモデルの性能と推論費用を評価します。",
+      "points": [
+        {
+          "label": "評価する工程",
+          "text": "エージェントは決められた予算の中で、元のモデル選び、データの加工、評価方法の準備からTinker上での追加学習までを担当します。提出されたモデルは、エージェントに開示していないデータで採点します。"
+        },
+        {
+          "label": "課題と成績",
+          "text": "課題には天気などの時系列予測や、見本画像をベクター画像として描き直す作業があります。性能と費用を合わせた同社の指標ではGPT-6.3 Astraが100点中31.4点で首位、Fable 5.2が28.7点で続きました。"
+        },
+        {
+          "label": "公開範囲",
+          "text": "20課題のうち10課題はGitHubなどで一般公開しました。全課題は評価機関のArtificial Analysisに提供し、同機関がTinkerBenchのランキングを運営します。"
+        }
+      ],
+      "url": "https://thinkingmachines.ai/news/tinkerbench/"
+    },
+    {
+      "title": "【安全性】Google DeepMindの解釈可能性研究責任者が辞任、開発減速を提言",
+      "intro": "日本時間12月19日、Google DeepMindの研究者Neel Nanda氏が英紙ガーディアンへの寄稿で辞任を明らかにしました。同氏はAIの解釈可能性を研究するチームを3年率いたと説明し、安全性研究がモデル開発の速度に追いついていないと訴えました。",
+      "points": [
+        {
+          "label": "監視の課題",
+          "text": "同氏は、AIが文章で出す推論過程を読み、問題のある行動の兆候を探す監視方法を取り上げました。モデルの能力が上がると途中の判断が文章に表れにくくなり、この方法を安全対策として頼れる期間はあと6〜12か月と見積もりました。"
+        },
+        {
+          "label": "政策提言",
+          "text": "同氏は、企業間の競争が開発を急がせるとして、政府が安全性を確かめる時間を確保すべきだと主張しました。カリフォルニア州議員が提案した計算資源の上限や、開発したモデルを社内で使い始めるまでに待機期間を設ける案を支持しました。"
+        },
+        {
+          "label": "今後の活動",
+          "text": "同氏は今後、独立評価機関のMETRに加わると明らかにしました。高性能なAIを人間の意図に沿って動かすうえでのリスクを調べ、必要に応じて公に警告することを目指します。"
+        }
+      ],
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development"
+    },
+    {
+      "title": "【ビジネス】Google CloudがLookerをChatGPT Workに接続、社内の指標定義を会話分析に適用",
+      "intro": "日本時間12月19日、米Google CloudはChatGPT Workのデータエージェント向けにLookerのプラグインを発表しました。担当者が普段の言葉で質問すると、社内で統一した定義と閲覧権限に従って指標を集計し、対話画面にグラフを表示します。",
+      "points": [
+        {
+          "label": "指標の計算",
+          "text": "純売上高や解約率、粗利益率などの計算方法は、企業がLookerの定義言語LookMLにまとめます。質問を受け取ると、プラグインが該当する指標や集計軸を探し、Lookerが定義に沿ってデータベースへの問い合わせを組み立てます。"
+        },
+        {
+          "label": "権限の継承",
+          "text": "問い合わせにはLooker側で設定済みの利用者権限や役割別フィルター、行単位の閲覧制限が適用されます。BigQueryやSpanner、AlloyDB for PostgreSQLなど、企業が既に持つLookerの接続を利用できます。"
+        },
+        {
+          "label": "利用方法",
+          "text": "組織のOpenAI管理者がプラグインを有効にすると、利用者が選択できるようになります。集計結果はチャット内でグラフにし、ダッシュボードにまとめられます。"
+        }
+      ],
+      "url": "https://cloud.google.com/blog/products/business-intelligence/looker-governed-metrics-for-the-data-agent-in-chatgpt-work"
+    }
   ]
 };
