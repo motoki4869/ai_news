@@ -703,5 +703,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-19.m4a",
     "label": "2026-12-19のAIニュース音声",
     "title": "AI進化と砂漠の天然ガスパイプライン"
+  },
+  "2026-12-20": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-20.m4a",
+    "label": "2026-12-20のAIニュース音声",
+    "title": "効率化の裏で思考を隠し始めるAI"
   }
 };
