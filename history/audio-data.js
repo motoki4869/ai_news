@@ -708,5 +708,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-20.m4a",
     "label": "2026-12-20のAIニュース音声",
     "title": "効率化の裏で思考を隠し始めるAI"
+  },
+  "2026-12-21": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-21.m4a",
+    "label": "2026-12-21のAIニュース音声",
+    "title": "半導体追跡とデータセンターの水不足"
   }
 };
