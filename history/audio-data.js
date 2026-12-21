@@ -713,5 +713,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-21.m4a",
     "label": "2026-12-21のAIニュース音声",
     "title": "半導体追跡とデータセンターの水不足"
+  },
+  "2026-12-22": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-22.m4a",
+    "label": "2026-12-22のAIニュース音声",
+    "title": "勝手に結婚式を始めたAI"
   }
 };
