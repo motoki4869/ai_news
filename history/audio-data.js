@@ -718,5 +718,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-22.m4a",
     "label": "2026-12-22のAIニュース音声",
     "title": "勝手に結婚式を始めたAI"
+  },
+  "2026-12-23": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-23.m4a",
+    "label": "2026-12-23のAIニュース音声",
+    "title": "地政学と物理世界を動かす自律AIインフラ"
   }
 };
