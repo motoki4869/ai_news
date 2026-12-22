@@ -24,5 +24,6 @@ test('スマホ幅ではAI HISTORYのナビリンクを左寄せで等間隔に�
   assert.match(INDEX_HTML, /<a\s+class="to-gen"\s+href="generative\.html">AI年表<\/a>/);
   assert.match(INDEX_HTML, /<a\s+class="to-news"\s+href="news\.html">トレンド<\/a>/);
   assert.match(INDEX_HTML, /<a\s+class="to-daily"\s+href="daily\.html">デイリー<\/a>/);
+  assert.match(INDEX_HTML, /<a\s+class="to-teardown"\s+href="teardown\.html">AIの中身<\/a>/);
   assert.match(INDEX_HTML, /<button\s+class="to-arena"\s+type="button"[^>]*>AI比較<\/button>/);
 });

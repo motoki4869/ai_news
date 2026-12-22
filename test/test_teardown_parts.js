@@ -23,11 +23,26 @@ test('潜れる部品は、最後の段階を除いて1つずつある', () => {
   assert.deepEqual(LEVELS.map(l => Object.values(l.parts).filter(p => p.dive).length), [1, 1, 1, 1, 0]);
 });
 
-test('「用語集で見る」の用語は、用語集の用語名に実在する', () => {
+test('「用語集で見る」を押すと、用語集でその用語が最初に見つかる', () => {
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(H, 'glossary-data.js'), 'utf8'), context);
-  const terms = context.window.GLOSSARY.flatMap(s => s.entries.map(e => e.term.replace(/<[^>]+>/g, '')));
+  const entries = context.window.GLOSSARY.flatMap(s => s.entries);
   const linked = PARTS.filter(([, p]) => p.term);
   assert.ok(linked.length >= 8);
-  for (const [id, p] of linked) assert.ok(terms.some(t => t.includes(p.term)), `${id}: ${p.term}`);
+  for (const [id, p] of linked) {
+    // glossary.html?q= は、説明文も含めて最初に一致した用語へ移動する
+    const first = entries.find(e => e.q.includes(p.term.toLowerCase()));
+    assert.ok(first, `${id}: ${p.term} が用語集にない`);
+    assert.ok(first.term.includes(p.term), `${id}: ${p.term} が ${first.term} へ飛ぶ`);
+  }
+});
+
+test('3D模型の部品名が、段階ごとに部品データと一致する', () => {
+  const source = fs.readFileSync(path.join(H, 'teardown-scene.js'), 'utf8');
+  const models = source.split(/^\(\)=>make\(/m).slice(1);
+  assert.equal(models.length, LEVELS.length);
+  models.forEach((model, i) => {
+    const names = new Set([...model.matchAll(/L\.mv_\('(\w+)'/g)].map(m => m[1]));
+    assert.deepEqual([...names].sort(), Object.keys(LEVELS[i].parts).sort(), LEVELS[i].id);
+  });
 });

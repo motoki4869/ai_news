@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIの中身を分解 — 3Dで見るデータセンターとGPU</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00e5ff">
+<meta name="description" content="データセンターの建物からサーバー棚、GPU、メモリまで、拡大しながら潜って部品を外せる3Dの図解。部品を押すと、役割の説明と関連する最新ニュースが開きます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<script src="analytics.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#05060f;--bg2:#0a0d1f;--cyan:#00e5ff;--amber:#ffb547;--violet:#8b5cf6;--text:#e6ecff;--dim:#a3acca;--line:rgba(139,92,246,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{height:100dvh}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:16px/1.7 'Noto Sans JP',sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{display:flex;align-items:center;gap:6px 20px;padding:8px 16px;border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+h1{font-size:18px;line-height:1.3;margin:0;white-space:nowrap}
+#links{display:flex;gap:4px 14px;font-size:14px}
+#links a{color:var(--cyan);text-decoration:none;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+#links a:hover{text-decoration:underline}
+#steps{display:flex;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+#steps li{flex:none;display:flex;align-items:center}
+#steps li+li::before{content:"";width:12px;height:1px;background:var(--dim)}
+#steps button{min-height:44px;padding:0 9px;font-size:14px;color:var(--dim);border-radius:8px;white-space:nowrap}
+#steps button[aria-current]{color:var(--bg);background:var(--cyan);font-weight:700;min-height:32px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+#view{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1b2444,#0a0d1f 60%,#05060f);touch-action:none;user-select:none;-webkit-user-select:none}
+#view canvas{position:absolute;inset:0;display:block}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires line{stroke:#9fb4e8;stroke-width:1;opacity:.7}#wires circle{fill:var(--cyan)}
+#tags button{position:absolute;left:0;top:0;min-height:32px;padding:2px 11px;font-size:14px;white-space:nowrap;border-radius:16px;background:rgba(5,6,15,.86);border:1px solid #6d7cab}
+#tags button::after{content:"";position:absolute;inset:-6px 0}
+#tags button.dive{border-color:var(--amber);color:var(--amber)}
+#tags button.on{background:var(--cyan);border-color:var(--cyan);color:var(--bg);font-weight:700}
+#fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+#bar{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:12px;pointer-events:none}
+#bar label{display:flex;align-items:center;gap:10px;font-size:14px;background:rgba(5,6,15,.86);border:1px solid var(--line);border-radius:22px;padding:0 16px;height:44px;pointer-events:auto}
+#bar input{width:clamp(90px,22vw,200px);-webkit-appearance:none;appearance:none;height:44px;background:linear-gradient(#5d6b9a,#5d6b9a) center/100% 4px no-repeat}
+#bar input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cyan)}
+#bar input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--cyan)}
+#home{pointer-events:auto;height:44px;padding:0 14px;font-size:14px;border-radius:22px;background:rgba(5,6,15,.86);border:1px solid var(--line);white-space:nowrap}
+#hint{position:absolute;left:16px;top:10px;margin:0;font-size:13px;color:var(--dim);pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center}
+aside{background:var(--bg2);border-left:1px solid var(--line);overflow-y:auto;padding:20px}
+aside h2{font-size:24px;line-height:1.3;margin:0 0 8px}
+.gloss{color:var(--cyan);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.gloss:hover{text-decoration:underline}
+aside h2:focus{outline:none}
+aside h3{font-size:15px;margin:22px 0 4px;color:var(--dim)}
+aside p{margin:0 0 10px}
+#back{color:var(--cyan);min-height:44px;padding:0;margin-top:-10px}
+.go{display:block;width:100%;min-height:48px;border-radius:10px;background:var(--amber);color:#1a1000;font-weight:700;margin:14px 0}
+.news,.parts{list-style:none;margin:0;padding:0}
+.news a{display:block;color:var(--text);text-decoration:none;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.news a:hover{color:var(--cyan)}.news time{display:block;font-size:13px;color:var(--dim)}
+.parts button{width:100%;text-align:left;min-height:48px;border-top:1px solid var(--line);padding:8px 0}
+.parts button:hover{color:var(--cyan)}
+.news small{color:var(--dim);margin-left:8px;font-size:13px}
+.note{font-size:13px;color:var(--dim);margin-top:20px}
+/* 3Dを使えない端末では、説明欄だけを全面に出す */
+.no3d main{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.no3d #view{display:none}
+.no3d aside{border:0;width:100%;max-width:720px;margin:0 auto}
+@media(max-width:860px){
+ h1{font-size:16px}#links{margin-left:auto;font-size:13px;gap:4px 12px}#links a{min-height:36px}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58fr) minmax(0,42fr)}
+ aside{border-left:0;border-top:1px solid var(--line);padding:16px}
+ aside h2{font-size:21px}
+ #steps{margin:0;width:100%}#steps button{padding:0 8px;font-size:13px}#steps li+li::before{width:4px}
+ #tags button{font-size:13px;padding:2px 9px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>AIの中身を分解</h1>
+ <nav id="links" aria-label="ほかのページ"><a href="index.html">← AI HISTORY</a><a href="glossary.html">用語集</a></nav>
+ <ol id="steps" aria-label="深さ"></ol>
+</header>
+<main>
+ <section id="view" aria-label="3D模型">
+  <p id="load">立体模型を組み立てています…</p>
+  <svg id="wires" aria-hidden="true"></svg><div id="tags"></div>
+  <p id="hint"></p>
+  <div id="bar"><label for="ex">分解<input id="ex" type="range" min="0" max="100" value="0"></label><button id="home">向きを戻す</button></div>
+  <div id="fade"></div>
+ </section>
+ <aside id="info" aria-live="polite"></aside>
+</main>
+<script src="teardown-parts.js"></script>
+<script src="teardown-news.js"></script>
+<script src="vendor/three.r128.min.js"></script>
+<script src="teardown-scene.js"></script>
+<script>
+{
+const LEVELS = window.TEARDOWN_LEVELS;
+const { pickNews, parseHash, toHash } = window.TeardownNews;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+let { lv, sel } = parseHash(location.hash, LEVELS);
+let scene = null;             // 3Dを使えない端末では null のまま
+let newsState = 'loading';    // loading → ready / error
+
+/* ===== 説明欄 ===== */
+function newsHtml(part) {
+  if (newsState === 'loading') return '<p>ニュースを読み込んでいます…</p>';
+  if (newsState === 'error') return '<p>ニュースを読み込めませんでした。</p>';
+  const items = pickNews(window.DAILY_NEWS, part);
+  if (!items.length) return '<p>まだ、この部品のニュースはありません。</p>';
+  return '<ul class="news">' + items.map(n =>
+    `<li><a href="daily.html#${esc(n.date)}"><time datetime="${esc(n.date)}">${esc(n.date.replace(/-0?/g, '/'))}${n.inBody ? '<small>本文で言及</small>' : ''}</time>${esc(n.title)}</a></li>`
+  ).join('') + '</ul>';
+}
+
+function partHtml(level, p) {
+  return `<button id="back">← ${esc(level.title)}の全体</button><h2 tabindex="-1">${esc(p.n)}</h2><p>${esc(p.d)}</p>`
+    + (p.dive ? `<button class="go">${esc(LEVELS[lv + 1].title)}へ潜る</button>` : '')
+    + `<h3>もし、これがなかったら</h3><p>${esc(p.x)}</p>`
+    + (p.term ? `<a class="gloss" href="glossary.html?q=${encodeURIComponent(p.term)}">用語集で「${esc(p.term)}」を見る</a>` : '')
+    + `<h3>この部品のニュース</h3><div id="news">${newsHtml(p)}</div>`;
+}
+
+function levelHtml(level) {
+  return `<h2 tabindex="-1">${esc(level.title)}</h2><p>${esc(level.lead)}</p><ul class="parts">`
+    + Object.entries(level.parts).map(([k, p]) =>
+      `<li><button data-p="${k}">${esc(p.n)}${p.dive ? '（中に入れます）' : ''}</button></li>`).join('')
+    + '</ul><p class="note">形は実物を参考に簡略化しています。ニュースは、デイリーの全記事から言葉をもとに自動で選んでいます。</p>'
+    + (scene || !document.body.classList.contains('no3d') ? '' : '<p class="note">この端末では立体模型を表示できないため、文字だけで表示しています。</p>');
+}
+
+function render() {
+  const level = LEVELS[lv];
+  const box = $('info');
+  const hadFocus = box.contains(document.activeElement);
+  const stepFocus = $('steps').contains(document.activeElement);
+  $('steps').innerHTML = LEVELS.map((l, i) =>
+    `<li><button data-lv="${i}"${i === lv ? ' aria-current="step"' : ''}>${esc(l.name)}</button></li>`).join('');
+  box.innerHTML = sel ? partHtml(level, level.parts[sel]) : levelHtml(level);
+  box.scrollTop = 0;
+  // 押したボタンごと書き換わるので、キーボードの位置を見失わないように移す
+  if (hadFocus) box.querySelector('h2').focus({ preventScroll: true });
+  if (stepFocus) $('steps').querySelector('[aria-current]').focus();
+}
+
+/* ===== 段階と部品の切り替え。場所はURLの#以降に残す ===== */
+function show(nextLv, nextSel, { push = true } = {}) {
+  const moved = nextLv !== lv;
+  const reset = !moved && !nextSel && !sel;   // 今いる段階をもう一度押したら、向きを戻す
+  lv = nextLv; sel = nextSel;
+  if (push) history[moved ? 'pushState' : 'replaceState'](null, '', toHash(lv, sel, LEVELS));
+  render();
+  if (!scene) return;
+  if (moved) scene.go(lv, sel).catch(textOnly);
+  else if (reset) scene.home();
+  else scene.select(sel);
+}
+
+window.addEventListener('popstate', () => {
+  const at = parseHash(location.hash, LEVELS);
+  show(at.lv, at.sel, { push: false });
+});
+$('steps').addEventListener('click', e => {
+  const b = e.target.closest('[data-lv]');
+  if (b) show(+b.dataset.lv, null);
+});
+$('info').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.p) show(lv, b.dataset.p);
+  else if (b.id === 'back') show(lv, null);
+  else if (b.className === 'go') show(lv + 1, null);
+});
+$('home').addEventListener('click', () => scene && scene.home());
+
+/* ===== ニュース。1MBを超えるので、模型を出したあとに読む ===== */
+function loadNews() {
+  const s = document.createElement('script');
+  const done = () => {
+    newsState = window.DAILY_NEWS ? 'ready' : 'error';
+    if (sel && $('news')) $('news').innerHTML = newsHtml(LEVELS[lv].parts[sel]);
+  };
+  s.src = 'daily-data.js';
+  s.onload = s.onerror = done;
+  document.body.appendChild(s);
+}
+
+// 3Dを出せない・続けられないときは、説明欄だけで使えるようにする
+function textOnly(error) {
+  console.error('立体模型を表示できません', error);
+  scene = null;
+  document.body.classList.add('no3d');
+  render();
+}
+
+/* ===== 初期化 ===== */
+render();
+// 模型に書く文字の書体を待つ。届かなくても1.5秒で始める
+const fonts = document.fonts
+  ? Promise.race([document.fonts.load('600 58px Orbitron'), new Promise(r => setTimeout(r, 1500))]).catch(() => {})
+  : Promise.resolve();
+fonts.then(async () => {
+  try {
+    scene = createTeardownScene({
+      els: { view: $('view'), tags: $('tags'), wires: $('wires'), hint: $('hint'), fade: $('fade'), ex: $('ex') },
+      levels: LEVELS,
+      onPick: k => show(lv, k),
+      onLost: () => textOnly('描画が打ち切られました'),
+    });
+    await scene.go(lv, sel);
+    $('load').remove();
+  } catch (error) {
+    textOnly(error);
+  }
+  loadNews();
+});
+}
+</script>
+
+</body>
+</html>

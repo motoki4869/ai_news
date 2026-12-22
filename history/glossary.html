@@ -126,6 +126,7 @@ nav {
 .to-daily    { --pill: 255, 181, 71; }
 .to-archive  { --pill: 138, 148, 184; }
 .to-glossary { --pill: 139, 92, 246; }
+.to-teardown { --pill: 255, 138, 76; }
 
 .nav-search {
   font-family: 'JetBrains Mono', monospace;
@@ -408,9 +409,10 @@ footer .logo {
 
 @media (max-width: 768px) {
   nav { flex-wrap: wrap; row-gap: 8px; padding: 10px 14px; }
-  .nav-logo { order: 1; flex: 1 1 0; min-width: 0; }
-  .nav-links { order: 2; flex: 0 0 auto; flex-wrap: wrap; gap: 6px; }
-  .nav-links a { font-size: 0.72rem; padding: 4px 10px; }
+  /* 3つのリンクと題名を1段に収める。折り返すと固定ヘッダーが高くなる */
+  .nav-logo { order: 1; flex: 1 1 0; min-width: 0; white-space: nowrap; font-size: 0.82rem; letter-spacing: 0.04em; }
+  .nav-links { order: 2; flex: 0 0 auto; gap: 4px; }
+  .nav-links a { font-size: 0.7rem; padding: 4px 7px; letter-spacing: 0; }
   .nav-search { width: 100%; font-size: 0.7rem; order: 3; }
   .hero { padding-top: 150px; }
   #search-count { right: 14px; }
@@ -444,6 +446,7 @@ footer .logo {
   <div class="nav-links">
     <a class="to-news" href="news.html">トレンド</a>
     <a class="to-daily" href="daily.html">デイリー</a>
+    <a class="to-teardown" href="teardown.html">AIの中身</a>
   </div>
   <input id="site-search" class="nav-search" type="search" placeholder="🔍 用語を検索: RHI / MoE / GLM ...">
 </nav>

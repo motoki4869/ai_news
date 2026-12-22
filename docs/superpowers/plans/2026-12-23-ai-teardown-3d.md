@@ -37,12 +37,12 @@
 - `TeardownNews.pickNews(data, part, max=3): Array<{date,title,inBody:boolean}>`
 - `TeardownNews.parseHash(hash, levels): {lv:number, sel:string|null}`、`TeardownNews.toHash(lv, sel, levels): string`
 
-- [ ] テストを書く：見出し優先と新しい順、最大3件、`not`で除外、0件は空配列、`inBody`の値、`parseHash('#gpu/hbm')`→`{lv:3,sel:'hbm'}`、壊れたURL（`''`、`#xxx`、`#gpu/constructor`、`#%E0`）、`toHash`との往復
-- [ ] テストを書く：20部品すべてに説明と`hit`がある、`hit`に`g`フラグがない、`term`が`glossary-data.js`の用語に実在する、潜れる部品は最後以外の各段階に1つ
-- [ ] 失敗を確かめる：`node --test test/test_teardown_*.js`
-- [ ] 実装し、通ることを確かめる
-- [ ] 実データで20部品の結果を一覧にして目で確かめ、`hit`・`not`を直す
-- [ ] commit・push
+- [x] テストを書く：見出し優先と新しい順、最大3件、`not`で除外、0件は空配列、`inBody`の値、`parseHash('#gpu/hbm')`→`{lv:3,sel:'hbm'}`、壊れたURL（`''`、`#xxx`、`#gpu/constructor`、`#%E0`）、`toHash`との往復
+- [x] テストを書く：20部品すべてに説明と`hit`がある、`hit`に`g`フラグがない、`term`が`glossary-data.js`の用語に実在する、潜れる部品は最後以外の各段階に1つ
+- [x] 失敗を確かめる：`node --test test/test_teardown_*.js`
+- [x] 実装し、通ることを確かめる
+- [x] 実データで20部品の結果を一覧にして目で確かめ、`hit`・`not`を直す
+- [x] commit・push
 
 ### Task 2: 3D模型と操作
 
@@ -50,9 +50,9 @@
 
 **Interfaces（Produces）:** `createTeardownScene({els, levels, onPick(key|null)}): {go(lv, sel), select(sel), home()}`。WebGLが使えなければ例外を投げる。`els`は`view,tags,wires,hint,fade,ex`。
 
-- [ ] テストを足す：各段階の模型にある部品名と、`TEARDOWN_LEVELS`の部品名が一致する
-- [ ] モックの模型・カメラ・指の操作・名札を移す。`go`は割り込み可。移動中は名札と模型を押しても`onPick`を呼ばない
-- [ ] テストが通ることを確かめ、commit・push
+- [x] テストを足す：各段階の模型にある部品名と、`TEARDOWN_LEVELS`の部品名が一致する
+- [x] モックの模型・カメラ・指の操作・名札を移す。`go`は割り込み可。移動中は名札と模型を押しても`onPick`を呼ばない
+- [x] テストが通ることを確かめ、commit・push
 
 ### Task 3: ページ
 
@@ -60,17 +60,17 @@
 
 **Interfaces（Consumes）:** Task 1・2のすべて。`daily-data.js`は模型の表示後に`<script>`を足して読む。
 
-- [ ] 共通の`head`（アイコン、`analytics.js`、書体）、戻るリンク、段階、3D、説明欄を作る
-- [ ] 段階の移動は`pushState`、部品の選択は`replaceState`、`popstate`で復元する
-- [ ] 3Dを作れなければ文字の一覧だけにする。WebGLの復帰時は読み直す
-- [ ] cmux browserで確認：5段階、幅1280と390、部品、潜る、戻る、直リンク、壊れたURL、ニュースのデータなし、WebGLなし、エラーなし
-- [ ] commit・push
+- [x] 共通の`head`（アイコン、`analytics.js`、書体）、戻るリンク、段階、3D、説明欄を作る
+- [x] 段階の移動は`pushState`、部品の選択は`replaceState`、`popstate`で復元する
+- [x] 3Dを作れなければ文字の一覧だけにする。WebGLの復帰時は読み直す
+- [x] cmux browserで確認：5段階、幅1280と390、部品、潜る、戻る、直リンク、壊れたURL、ニュースのデータなし、WebGLなし、エラーなし
+- [x] commit・push
 
 ### Task 4: 入口と記録
 
 **Files:** Modify `history/index.html`, `history/glossary.html`, `test/test_index_navigation_layout.js`, `test/test_glossary_navigation.js`, `README.md`, `docs/CHANGELOG.md`
 
-- [ ] テストを足す：両ページに`<a class="to-teardown" href="teardown.html">AIの中身</a>`がある
-- [ ] リンクと色（`.to-teardown`）を足し、幅390で上部メニューの高さと横はみ出しを前後で比べる
-- [ ] 全テストを流し、クロスレビューを通す
-- [ ] READMEとCHANGELOGを書き、commit・pushし、公開サイトで開けることを確かめる
+- [x] テストを足す：両ページに`<a class="to-teardown" href="teardown.html">AIの中身</a>`がある
+- [x] リンクと色（`.to-teardown`）を足し、幅390で上部メニューの高さと横はみ出しを前後で比べる
+- [x] 全テストを流し、クロスレビューを通す
+- [x] READMEとCHANGELOGを書き、commit・pushし、公開サイトで開けることを確かめる
