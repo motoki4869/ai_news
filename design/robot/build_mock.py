@@ -22,6 +22,9 @@ node = '''global.window={};require(process.argv[1]+"/daily-data.js");require(pro
 const {pickNews}=require(process.argv[1]+"/teardown-news.js"),L=[...require(process.argv[1]+"/teardown-parts.js"),...window.ROBOT_LEVELS],o={};
 for(const l of L)for(const k in l.parts)o[l.id+"/"+k]=pickNews(window.DAILY_NEWS,l.parts[k]);console.log(JSON.stringify(o))'''
 news = subprocess.run(['node', '-e', node, str(H), str(D)], check=True, capture_output=True, text=True).stdout.strip()
+# 見出しに </script> などがあっても、HTMLとして解釈されないようにする
+for c in '<>&\u2028\u2029':
+    news = news.replace(c, '\\u%04x' % ord(c))
 SITE = 'https://ai-news-sandy-seven.vercel.app/'
 html = sub(html, [
     ('<script src="analytics.js"></script>\n', ''),
