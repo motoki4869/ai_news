@@ -70,6 +70,7 @@ run_codex "$test_dir" "$test_dir/prompt.txt" "$test_dir/real-repo" >/dev/null 2>
 assert_true "環境変数で指定したCodexモデルを利用する" grep -q -- '-m gpt-6.1-sol' "$test_dir/args.log"
 assert_true "Codexのコマンドを専用の権限プロファイルで実行する" grep -q -- '-c default_permissions="ai_news_agent"' "$test_dir/args.log"
 assert_false "Codexのsandboxを無効にしない" grep -q -- 'danger-full-access' "$test_dir/args.log"
+assert_false "指示文がなければ起動しない" run_codex "$test_dir" "$test_dir/none.txt"
 assert_true "最新ニュース用のWeb検索を有効にする" grep -q -- 'web_search=live' "$test_dir/args.log"
 assert_true "通常のCodex設定と追加アプリを読み込まない" grep -q -- '--ignore-user-config --ephemeral' "$test_dir/args.log"
 assert_false "モデルを明示指定した場合は一覧取得を省略する" grep -Eq 'app-server|model/list' "$test_dir/args.log"
@@ -78,21 +79,6 @@ CODEX_ARGS_LOG="$test_dir/args.log" CODEX_HOME="$test_dir/codex-home" AI_NEWS_CO
 CODEX_BIN="$test_dir/codex" NODE_BIN="$(command -v node || command -v python3)" CODEX_FALLBACK_MODEL="gpt-6.1-sol" CODEX_WEB_SEARCH=disabled \
 run_codex "$test_dir" "$test_dir/prompt.txt" >/dev/null 2>&1
 assert_true "CODEX_WEB_SEARCHでWeb検索を止められる" grep -q -- 'web_search=disabled' "$test_dir/args.log"
-
-: > "$test_dir/args.log"
-CODEX_ARGS_LOG="$test_dir/args.log" CODEX_BIN="$test_dir/codex" NODE_BIN="$(command -v node || command -v python3)" \
-CODEX_FALLBACK_MODEL="gpt-6.1-sol" run_codex_in_repo "$test_dir" "$test_dir/prompt.txt" >/dev/null 2>&1
-assert_true "run_codex_in_repoは対象リポジトリへの書き込みとネットワークだけを許す" \
-  grep -q -- "-m gpt-6.1-sol -s workspace-write -c sandbox_workspace_write.network_access=true -C $test_dir test prompt" "$test_dir/args.log"
-assert_false "run_codex_in_repoもsandboxを無効にしない" grep -q -- 'danger-full-access' "$test_dir/args.log"
-cat > "$test_dir/codex-fail" <<'SH'
-#!/bin/bash
-exit 7
-SH
-chmod +x "$test_dir/codex-fail"
-CODEX_BIN="$test_dir/codex-fail" NODE_BIN="$(command -v node || command -v python3)" \
-CODEX_FALLBACK_MODEL="gpt-6.1-sol" run_codex_in_repo "$test_dir" "$test_dir/prompt.txt" >/dev/null 2>&1
-assert_eq "run_codex_in_repoはCodexの終了コードを返す" "7" "$?"
 
 cat > "$test_dir/claude" <<'SH'
 #!/bin/bash
@@ -142,6 +128,7 @@ cat > "$test_dir/codex-refresh" <<'SH'
 #!/bin/bash
 case "$FAKE_AUTH_MODE" in
   refresh) printf '{"token":"refreshed"}\n' > "$CODEX_HOME/auth.json" ;;
+  both-changed) printf '{"token":"refreshed"}\n' > "$CODEX_HOME/auth.json"; printf '{"token":"user-login"}\n' > "$FAKE_AUTH_SOURCE" ;;
   source-changed) printf '{"token":"user-login"}\n' > "$FAKE_AUTH_SOURCE" ;;
 esac
 SH
@@ -161,6 +148,8 @@ run_auth_case refresh
 assert_true "Codexが更新したトークンを元の認証情報へ戻す" grep -q refreshed "$test_dir/codex-home/auth.json"
 run_auth_case source-changed
 assert_true "実行中に元側だけ更新された認証情報を古いコピーで上書きしない" grep -q user-login "$test_dir/codex-home/auth.json"
+run_auth_case both-changed
+assert_true "両方が更新されたら、元側の新しい認証情報を残す" grep -q user-login "$test_dir/codex-home/auth.json"
 assert_eq "実行後に認証情報の一時コピーを残さない" "" "$(find "$test_dir/codex-runtime" -name auth.json -print)"
 assert_eq "作業用コピー内に認証情報を置かない" "" "$(find "$test_dir" -path "$test_dir/codex-home" -prune -o -path "$test_dir/codex-runtime" -prune -o -name auth.json -print)"
 printf '{}\n' > "$test_dir/codex-home/auth.json"

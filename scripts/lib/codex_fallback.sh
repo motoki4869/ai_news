@@ -3,8 +3,7 @@
 # 正本は ai_news の scripts/lib/。恋活ログ（koikatu_log）と投資（investment）には
 # ai_news の scripts/sync_codex_fallback.sh で同じ内容を配る。複製は直接直さない（次に配ると上書きされる）。
 #
-# - run_codex          … 作業用コピーの中だけを読み書きできる実行（ai_news・恋活ログ）
-# - run_codex_in_repo  … リポジトリを直接触り、ネットワークも使う実行（投資。J-Quants APIとgit pushが要るため）
+# - run_codex          … 作業用コピーの中だけを読み書きできる実行
 # - CODEX_WEB_SEARCH・CLAUDE_TOOLS … Web検索と道具を絞る（恋活ログの sync_aoi_nightly.sh）
 CODEX_FALLBACK_LIB_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -93,6 +92,7 @@ run_codex() {
   local repo_dir="$1"
   local prompt_file="$2"
   local codex_bin node_bin fallback_model
+  [ -s "$prompt_file" ] || { echo "指示文を読めません: $prompt_file" >&2; return 1; }
   resolve_codex_runtime || return $?
 
   # Codex本体は認証情報を読む必要があるが、Codexが起動するコマンドからは読ませない。
@@ -135,16 +135,17 @@ run_codex() {
     -c approval_policy=never \
     -c agents.enabled=false \
     -c apps._default.enabled=false \
-    -c "web_search=${CODEX_WEB_SEARCH:-live}" \
+    -c "web_search=${CODEX_WEB_SEARCH-live}" \
     -c allow_login_shell=false \
     -c shell_environment_policy.inherit=none \
     -C "$repo_dir" \
     "$(cat "$prompt_file")"$'\n'"実行日: ${AI_NEWS_DATE:-$(date +%Y-%m-%d)}" < /dev/null 2>&1 | tee "$attempt_log"
   local status=${PIPESTATUS[0]}
   # 実行中にこのCodexがトークンを更新した場合だけ元へ戻す。古いrefresh tokenのままだと
-  # 通常のCodexがログアウト状態になることがある（元側だけが更新された場合は触らない）。
+  # 通常のCodexがログアウト状態になることがある。元側も実行中に変わっていたら、新しいログインを消さないよう触らない。
   if [ -s "$runtime_codex_home/auth.json" ] \
      && [ "$(cksum < "$runtime_codex_home/auth.json")" != "$initial_auth_sum" ] \
+     && [ "$(cksum < "$auth_source")" = "$initial_auth_sum" ] \
      && "${PYTHON_BIN:-/usr/bin/python3}" -c 'import json,sys; json.load(open(sys.argv[1]))' "$runtime_codex_home/auth.json" 2>/dev/null; then
     (umask 077 && cp "$runtime_codex_home/auth.json" "$auth_source.ai-news.$$" \
       && mv -f "$auth_source.ai-news.$$" "$auth_source") \
@@ -156,22 +157,6 @@ run_codex() {
   fi
   rm -f "$attempt_log"
   return "$status"
-}
-
-# リポジトリを直接触る実行。コマンドからネットワークを使え、本人のCodex設定も読み込む。
-# 隔離が弱い（HOMEも読める）。新しい処理では run_codex を使い、これはgit pushとAPIが要る投資だけに使う。
-run_codex_in_repo() {
-  local repo_dir="$1"
-  local prompt_file="$2"
-  local codex_bin node_bin fallback_model
-  resolve_codex_runtime || return $?
-  echo "Codex実行モデル: $fallback_model" >&2
-  PATH="$(dirname "$node_bin"):$PATH" "$codex_bin" exec --skip-git-repo-check \
-    -m "$fallback_model" \
-    -s workspace-write \
-    -c sandbox_workspace_write.network_access=true \
-    -C "$repo_dir" \
-    "$(cat "$prompt_file")" < /dev/null 2>&1
 }
 
 mark_as_codex_fallback() {
