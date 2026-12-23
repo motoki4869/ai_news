@@ -159,7 +159,7 @@ run_codex() {
 }
 
 # リポジトリを直接触る実行。コマンドからネットワークを使え、本人のCodex設定も読み込む。
-# 他人の書いた文を読ませる処理には使わない（run_codex を使う）。
+# 隔離が弱い（HOMEも読める）。新しい処理では run_codex を使い、これはgit pushとAPIが要る投資だけに使う。
 run_codex_in_repo() {
   local repo_dir="$1"
   local prompt_file="$2"

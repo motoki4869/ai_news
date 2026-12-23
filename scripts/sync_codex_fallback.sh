@@ -13,8 +13,11 @@ TARGETS=(
 )
 FILES=(codex_fallback.sh resolve_codex_models.py test_codex_fallback.sh)
 
-check=0
-[ "${1:-}" = "--check" ] && check=1
+case "$#:${1:-}" in
+  0:) check=0;;
+  1:--check) check=1;;
+  *) echo "使い方: bash scripts/sync_codex_fallback.sh [--check]" >&2; exit 2;;
+esac
 off=0
 for dir in "${TARGETS[@]}"; do
   [ -d "$dir" ] || { echo "配る先がありません: $dir" >&2; exit 1; }
