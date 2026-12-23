@@ -723,5 +723,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-23.m4a",
     "label": "2026-12-23のAIニュース音声",
     "title": "地政学と物理世界を動かす自律AIインフラ"
+  },
+  "2026-12-24": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-24.m4a",
+    "label": "2026-12-24のAIニュース音声",
+    "title": "400台の食器洗いロボとインフラを直すAI"
   }
 };
