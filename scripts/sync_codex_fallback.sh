@@ -11,7 +11,7 @@ TARGETS=(
   "$ROOT/03_自動化・定期実行/investment/scripts/lib"
   "$ROOT/07_ライフログ・自己理解/koikatu/koikatu_log/scripts/lib"
 )
-FILES=(codex_fallback.sh resolve_codex_models.py test_codex_fallback.sh)
+FILES=(codex_fallback.sh test_codex_fallback.sh)
 
 case "$#:${1:-}" in
   0:) check=0;;

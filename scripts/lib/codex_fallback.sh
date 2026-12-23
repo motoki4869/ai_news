@@ -29,7 +29,7 @@ is_codex_limit_reached() {
     <<< "$output"
 }
 
-# codex・node・モデルを決める。結果は呼び出し元が local で宣言した codex_bin・node_bin・fallback_model に入れる。
+# codex・node・モデルを決める。結果は呼び出し元が local で宣言した codex_bin・node_bin・codex_args に入れる。
 resolve_codex_runtime() {
   local candidate
   # launchdは.zshrcを読まずPATHが/usr/bin:/bin:/usr/sbin:/sbinに限られるため、
@@ -61,37 +61,28 @@ resolve_codex_runtime() {
     return 127
   fi
 
-  # model/listから利用可能なSolモデルを確認し、数値バージョンが最新のものを選ぶ。
-  # app-server照会に失敗した場合も日次処理を止めないよう、現アプリで確認済みのモデルへ戻す。
-  fallback_model="${CODEX_FALLBACK_MODEL:-gpt-6-sol}"
-  if [ -z "${CODEX_FALLBACK_MODEL:-}" ]; then
-    local model_list
-    local python_bin="${PYTHON_BIN:-$(command -v python3 || true)}"
-    if [ ! -x "$python_bin" ]; then
-      for candidate in /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
-        [ -x "$candidate" ] && python_bin="$candidate" && break
-      done
-    fi
-    if [ ! -x "$python_bin" ]; then
-      echo "python3コマンドが見つからないため、Codexのモデル一覧を取得できません。$fallback_model を使用します" >&2
-    elif model_list=$(PATH="$(dirname "$node_bin"):$PATH" \
-      CODEX_MODEL_LIST_TIMEOUT_SECONDS="${CODEX_MODEL_LIST_TIMEOUT_SECONDS:-5}" \
-      "$python_bin" "$CODEX_FALLBACK_LIB_DIR/resolve_codex_models.py" "$codex_bin" "latest-sol" 2>&1); then
-      if [[ "$model_list" =~ ^gpt-[0-9]+(\.[0-9]+)*-sol$ ]]; then
-        fallback_model="$model_list"
-      else
-        echo "CodexのSolモデル一覧から有効なモデルIDを選べないため、$fallback_model を使用します: $model_list" >&2
-      fi
-    else
-      echo "CodexのSolモデル一覧を取得できないため、$fallback_model を使用します: $model_list" >&2
-    fi
+  # モデルと速さは、クロスレビューなどと同じ codex_client.py で決める（正本は ~/.codex/config.toml の model）。
+  # ここにモデル名を書かない。読めないときは名前を渡さず、Codexの既定に任せて処理を続ける。
+  local python_bin="${PYTHON_BIN:-$(command -v python3 || true)}" line
+  codex_args=()
+  while IFS= read -r line; do
+    [ -z "$line" ] || codex_args+=("$line")
+  done < <(PATH="$(dirname "$codex_bin"):$(dirname "$node_bin"):$PATH" \
+    "${python_bin:-/usr/bin/python3}" "${CODEX_CLIENT:-$HOME/.agents/lib/codex_client.py}" args)
+  if [ "${codex_args[0]:-}" != -m ]; then
+    echo "~/.codex/config.toml のモデルを読めないため、Codexの既定のモデルを使います" >&2
+    codex_args=(-c service_tier=default)
+  fi
+  if [ -n "${CODEX_FALLBACK_MODEL:-}" ]; then
+    codex_args=(-m "$CODEX_FALLBACK_MODEL" -c service_tier=default)
   fi
 }
 
 run_codex() {
   local repo_dir="$1"
   local prompt_file="$2"
-  local codex_bin node_bin fallback_model
+  local codex_bin node_bin
+  local -a codex_args
   [ -s "$prompt_file" ] || { echo "指示文を読めません: $prompt_file" >&2; return 1; }
   resolve_codex_runtime || return $?
 
@@ -123,14 +114,14 @@ run_codex() {
   local initial_auth_sum
   initial_auth_sum="$(cksum < "$runtime_codex_home/auth.json")"
   local agent_bin_dir="$repo_dir/scripts/agent-bin"
-  echo "Codex実行モデル: $fallback_model" >&2
+  echo "Codexの引数: ${codex_args[*]}" >&2
   /usr/bin/env -u SSH_AUTH_SOCK -u GIT_ASKPASS -u GIT_SSH_COMMAND \
       -u GIT_CONFIG_GLOBAL -u GIT_CONFIG_SYSTEM -u GIT_CREDENTIAL_HELPER \
       -u NODE_OPTIONS \
       HOME="$runtime_home" CODEX_HOME="$runtime_codex_home" TMPDIR="$runtime_tmp" \
       PATH="$agent_bin_dir:$(dirname "$node_bin"):$PATH" REPO_DIR="$repo_dir" \
     "$codex_bin" exec --skip-git-repo-check --ignore-user-config --ephemeral \
-    -m "$fallback_model" \
+    "${codex_args[@]}" \
     "${CODEX_COMMAND_PERMISSIONS[@]}" \
     -c approval_policy=never \
     -c agents.enabled=false \

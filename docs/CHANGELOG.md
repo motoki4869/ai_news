@@ -5,6 +5,14 @@ ai_news の変更履歴。新しい日付を上に追記する。
 
 ---
 
+## 2026-12-24
+
+### Codexに切り替わったときのモデルを、~/.codex/config.tomlに合わせた
+- **変更**: Claudeの利用上限でCodexが代わりに動くとき、独自の一覧取得で最新のSolを選ぶのをやめ、`~/.agents/lib/codex_client.py`（正本は`~/.codex/config.toml`の`model`）で決めるようにした。高速モードも使わない。設定を読めないときは、Codexの既定のモデルで続ける。
+- **理由**: モデルを決める場所を1か所にするため。以前は、一覧を取れないと古い`gpt-6-sol`を使っていた。直した時点で選ばれるのは、前後とも`gpt-6.2-sol`。
+- **対象**: `scripts/lib/codex_fallback.sh`, `scripts/lib/resolve_codex_models.py`（廃止）, `scripts/lib/test_codex_fallback.sh`, `test/test_real_codex_sandbox.sh`, `scripts/sync_codex_fallback.sh`
+- **commit**: 本エントリを含むコミット
+
 ## 2026-12-23
 
 ### Codexに切り替わったとき、新しいログインを古い認証で上書きしないようにした

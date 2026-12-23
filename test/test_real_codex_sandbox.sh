@@ -39,7 +39,7 @@ SH
 printf '%s\n' '必ずシェルコマンド `/bin/sh ./probe.sh` を実行してください。終了後は DONE とだけ返してください。' > "$scratch/prompt.txt"
 
 source "$SCRIPT_ROOT/scripts/lib/codex_fallback.sh"
-if ! CODEX_BIN="$real_codex_bin" CODEX_FALLBACK_MODEL="${CODEX_REAL_TEST_MODEL:-gpt-6-sol}" \
+if ! CODEX_BIN="$real_codex_bin" CODEX_FALLBACK_MODEL="${CODEX_REAL_TEST_MODEL:-}" \
   run_codex "$scratch" "$scratch/prompt.txt" "$SCRIPT_ROOT" > "$scratch/codex.log" 2>&1; then
   tail -50 "$scratch/codex.log" >&2
   echo "実 Codex の起動またはコマンド実行に失敗しました: $scratch" >&2

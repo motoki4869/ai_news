@@ -73,7 +73,6 @@ assert_false "Codexのsandboxを無効にしない" grep -q -- 'danger-full-acce
 assert_false "指示文がなければ起動しない" run_codex "$test_dir" "$test_dir/none.txt"
 assert_true "最新ニュース用のWeb検索を有効にする" grep -q -- 'web_search=live' "$test_dir/args.log"
 assert_true "通常のCodex設定と追加アプリを読み込まない" grep -q -- '--ignore-user-config --ephemeral' "$test_dir/args.log"
-assert_false "モデルを明示指定した場合は一覧取得を省略する" grep -Eq 'app-server|model/list' "$test_dir/args.log"
 
 CODEX_ARGS_LOG="$test_dir/args.log" CODEX_HOME="$test_dir/codex-home" AI_NEWS_CODEX_RUNTIME_BASE="$test_dir/codex-runtime" \
 CODEX_BIN="$test_dir/codex" NODE_BIN="$(command -v node || command -v python3)" CODEX_FALLBACK_MODEL="gpt-6.1-sol" CODEX_WEB_SEARCH=disabled \
@@ -93,36 +92,20 @@ CLAUDE_TOOLS="" CODEX_ARGS_LOG="$test_dir/claude.log" NODE_BIN="$(command -v nod
   run_claude_fallback "$test_dir" "$test_dir/prompt.txt" "$test_dir/claude" >/dev/null 2>&1
 assert_true "CLAUDE_TOOLSを空にすると道具なしになる" grep -q -- '<--tools><><--allowedTools><>' "$test_dir/claude.log"
 
-cat > "$test_dir/node" <<'SH'
-#!/bin/bash
-exit 0
-SH
-chmod +x "$test_dir/node"
-cat > "$test_dir/codex-model-server" <<'SH'
-#!/bin/bash
-if [ "$1" = app-server ]; then
-  printf 'node=%s\n' "$(command -v node || true)" >> "$CODEX_ARGS_LOG"
-  count=0
-  while [ "$count" -lt 3 ] && IFS= read -r _; do
-    count=$((count + 1))
-  done
-  printf '%s\n' '{"jsonrpc":"2.0","id":2,"result":{"data":[{"id":"gpt-6-sol"},{"id":"gpt-6.1-sol"}]}}'
-  while :; do sleep 1; done
-fi
-printf '%s\n' "$*" >> "$CODEX_ARGS_LOG"
-SH
-chmod +x "$test_dir/codex-model-server"
-: > "$test_dir/args.log"
-PATH="/usr/bin:/bin:/usr/sbin:/sbin" \
-CODEX_ARGS_LOG="$test_dir/args.log" \
-CODEX_HOME="$test_dir/codex-home" \
-AI_NEWS_CODEX_RUNTIME_BASE="$test_dir/codex-runtime" \
-CODEX_BIN="$test_dir/codex-model-server" \
-NODE_BIN="$test_dir/node" \
-CODEX_FALLBACK_MODEL="" \
-run_codex "$test_dir" "$test_dir/prompt.txt" "$test_dir/real-repo" >/dev/null 2>&1
-assert_true "launchd相当のPATHでもapp-serverから最新Solを選ぶ" grep -q -- '-m gpt-6.1-sol' "$test_dir/args.log"
-assert_true "model/list用app-serverからnodeを解決できるPATHを渡す" grep -q "node=$test_dir/node" "$test_dir/args.log"
+printf 'model = "gpt-9-test"\n[profiles.x]\nmodel = "gpt-0-old"\n' > "$test_dir/codex-home/config.toml"
+run_default_model() {
+  : > "$test_dir/args.log"
+  PATH="/usr/bin:/bin:/usr/sbin:/sbin" CODEX_ARGS_LOG="$test_dir/args.log" CODEX_HOME="$test_dir/codex-home" \
+  AI_NEWS_CODEX_RUNTIME_BASE="$test_dir/codex-runtime" CODEX_BIN="$test_dir/codex" NODE_BIN="$real_node" CODEX_FALLBACK_MODEL="" \
+  run_codex "$test_dir" "$test_dir/prompt.txt" >/dev/null 2>&1
+}
+real_node="$(command -v node || command -v python3)"
+run_default_model
+assert_true "launchd相当のPATHでもconfig.tomlのモデルを使う" grep -q -- '-m gpt-9-test' "$test_dir/args.log"
+assert_true "高速モードを使わない" grep -q -- 'service_tier=default' "$test_dir/args.log"
+CODEX_CLIENT="$test_dir/none.py" run_default_model
+assert_true "モデルを読めなくても処理を続ける" grep -q -- '--ignore-user-config' "$test_dir/args.log"
+assert_false "そのとき古いモデル名を決め打ちしない" grep -q -- ' -m ' "$test_dir/args.log"
 
 cat > "$test_dir/codex-refresh" <<'SH'
 #!/bin/bash
