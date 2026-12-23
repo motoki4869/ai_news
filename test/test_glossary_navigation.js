@@ -8,10 +8,10 @@ const GLOSSARY_HTML = fs.readFileSync(
   'utf8',
 );
 
-test('用語集上部ナビをトレンド、デイリー、AIの中身の順に並べる', () => {
+test('用語集上部ナビをトレンド、デイリー、AI解剖の順に並べる', () => {
   assert.match(
     GLOSSARY_HTML,
-    /<div class="nav-links">\s*<a class="to-news" href="news\.html">トレンド<\/a>\s*<a class="to-daily" href="daily\.html">デイリー<\/a>\s*<a class="to-teardown" href="teardown\.html">AIの中身<\/a>\s*<\/div>/s,
+    /<div class="nav-links">\s*<a class="to-news" href="news\.html">トレンド<\/a>\s*<a class="to-daily" href="daily\.html">デイリー<\/a>\s*<a class="to-teardown" href="teardown\.html">AI解剖<\/a>\s*<\/div>/s,
   );
 });
 

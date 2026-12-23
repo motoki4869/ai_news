@@ -8,9 +8,12 @@ const H = path.join(__dirname, '..', 'history');
 const LEVELS = require(path.join(H, 'teardown-parts.js'));
 const PARTS = LEVELS.flatMap(l => Object.entries(l.parts).map(([k, p]) => [`${l.id}/${k}`, p]));
 
-test('5段階・20部品のすべてに説明と拾う言葉がある', () => {
-  assert.deepEqual(LEVELS.map(l => l.id), ['building', 'rack', 'tray', 'gpu', 'memory']);
-  assert.equal(PARTS.length, 20);
+test('データセンター5段階・人型ロボット4段階の39部品すべてに説明と拾う言葉がある', () => {
+  const ids = topic => LEVELS.filter(l => l.topic === topic).map(l => l.id);
+  assert.deepEqual(ids('データセンター'), ['building', 'rack', 'tray', 'gpu', 'memory']);
+  assert.deepEqual(ids('人型ロボット'), ['robot', 'arm', 'hand', 'drive']);
+  assert.equal(LEVELS.length, 9);
+  assert.equal(PARTS.length, 39);
   for (const [id, p] of PARTS) {
     for (const key of ['n', 'd', 'x']) assert.ok(p[key], `${id}.${key}`);
     assert.ok(p.hit instanceof RegExp, `${id}.hit`);
@@ -19,8 +22,8 @@ test('5段階・20部品のすべてに説明と拾う言葉がある', () => {
   }
 });
 
-test('潜れる部品は、最後の段階を除いて1つずつある', () => {
-  assert.deepEqual(LEVELS.map(l => Object.values(l.parts).filter(p => p.dive).length), [1, 1, 1, 1, 0]);
+test('潜れる部品は、題材ごとに最後の段階を除いて1つずつある', () => {
+  assert.deepEqual(LEVELS.map(l => Object.values(l.parts).filter(p => p.dive).length), [1, 1, 1, 1, 0, 1, 1, 1, 0]);
 });
 
 test('「用語集で見る」を押すと、用語集でその用語が最初に見つかる', () => {
@@ -38,7 +41,8 @@ test('「用語集で見る」を押すと、用語集でその用語が最初�
 });
 
 test('3D模型の部品名が、段階ごとに部品データと一致する', () => {
-  const source = fs.readFileSync(path.join(H, 'teardown-scene.js'), 'utf8');
+  // teardown-scene.js の模型のあとに teardown-robot.js の模型が続く
+  const source = ['teardown-scene.js', 'teardown-robot.js'].map(f => fs.readFileSync(path.join(H, f), 'utf8')).join('\n');
   const models = source.split(/^\(\)=>make\(/m).slice(1);
   assert.equal(models.length, LEVELS.length);
   models.forEach((model, i) => {

@@ -1,4 +1,5 @@
-/* 「AIの中身を分解」(teardown.html) の3D模型と操作。three.js r128 を先に読み込む。
+/* 「AI解剖」(teardown.html) の3D模型と操作。three.js r128 と teardown-robot.js を先に読み込む。
+ * データセンターの模型はこのファイル、人型ロボットの模型は teardown-robot.js にある。
  *
  * createTeardownScene({els, levels, onPick, onLost}) → { go(段階, 部品), select(部品), home() }
  *   els: view / tags / wires / hint / fade / ex の各要素
@@ -91,7 +92,7 @@ const BUILD=[
  box(g,2.2,2.2,2.2,mat(0x2a5fd0,.3,.4),-6,1.5,12);box(g,5.4,2.7,2.3,white,-10,1.9,12);box(g,.1,.8,1.9,black,-4.88,1.9,12);[-12,-10.8,-6].forEach(x=>[-1,1].forEach(s=>cyl(g,.48,.35,black,x,.5,12+s*1.05,'z')));
  person(g,-2.4,10.6,0xe2662e);person(g,-1.4,11,0x2f7be0);person(g,-17.6,5.2,0xe2662e);person(g,17.6,6.4,0xe2662e);
  [[-27,8,1.2],[-28,-3,1.4],[-25,-13,1.3],[-14,-18,1.4],[-2,-20,1.3],[10,-19,1.5],[21,-15,1.3],[28,-6,1.3],[28,6,1.2],[-22,16,1.1],[22,17,1.2]].forEach(a=>tree(g,...a));
-},{r:78,th:.5,ph:.93,t:[0,1,0]}),
+},{r:78,th:.5,ph:.93,t:[0,1,0],ex:.62}),
 
 /* 2 棚（単位10cm） */
 ()=>make((L,g)=>{
@@ -114,7 +115,7 @@ const BUILD=[
  [-.35,.35].forEach(x=>box(psu,.12,20.5,.5,copper,x,11.6,-4.95));
  const pipe=L.mv_('pipe',[5.4,0,-1],[1.2,0,0],[2.5,16,-5.6]);
  [[2.3,blueP],[1.5,redP]].forEach(([x,m],j)=>{cyl(pipe,.27,20.4,m,x,11.6,-5.7);cyl(pipe,.33,.3,steel,x,21.8,-5.7);cyl(pipe,.33,.3,steel,x,1.4,-5.7);tube(pipe,[[x,21.9,-5.7],[x,23.2,-5.7],[x,24,-6.6+j*.4],[x,24,-9]],.27,m);for(let i=0;i<27;i++){cyl(pipe,.1,.5,steel,x,ys(i),-5.3,'z',10);cyl(pipe,.14,.14,black,x,ys(i),-5.08,'z',10)}});
-},{r:52,th:.42,ph:1.24,t:[1.2,11.3,0]}),
+},{r:52,th:.42,ph:1.24,t:[1.2,11.3,0],ex:.8}),
 
 /* 3 トレイ（単位5cm） */
 ()=>make((L,g)=>{
@@ -136,7 +137,7 @@ const BUILD=[
  for(let i=0;i<8;i++){const z=-4.2+i*.42;box(ssd,3,.85,.3,mat(0x3a4150,.8,.35),-6.7,.4,z);inst(ssd,new T.BoxGeometry(2.4,.03,.34),steel,[0,1,2,3].map(k=>[-6.6,.2+k*.16,z]));box(ssd,.1,.75,.32,black,-8.25,.4,z);box(ssd,.03,.08,.08,ledG,-8.32,.68,z)}
  const nic=L.mv_('nic',[-2.6,.3,0],[-.8,0,0],[-6.4,.7,2.6]);
  [.5,1.5,2.5,3.5].forEach(z=>{box(nic,3.2,.07,.85,mat(0x163f6b,.1,.5),-6.6,.12,z);rbox(nic,.8,.16,.6,black,-5.9,.22,z,.04,.02);inst(nic,new T.BoxGeometry(.06,.3,.6),steel,Array.from({length:7},(_,k)=>[-6.2+k*.1,.44,z]));box(nic,1.2,.4,.6,steel,-7.75,.35,z);box(nic,.06,.26,.44,black,-8.36,.35,z);tube(nic,[[-8.3,.35,z],[-9.2,.35,z],[-10.2,.1,z+.3],[-11.2,-.1,z+.2]],.06,mat(0x2ac4d8,0,.4))});
-},{r:33,th:-.5,ph:.88,t:[0,1.2,0]}),
+},{r:33,th:-.5,ph:.88,t:[0,1.2,0],ex:.75}),
 
 /* 4 GPUパッケージ（単位1cm×1.4） */
 ()=>make((L,g)=>{
@@ -154,7 +155,7 @@ const BUILD=[
  [-1.9,1.9].forEach((z,i)=>{box(die,4.6,.3,3.7,mat(0x2a2d3e,.8,.25),0,.59,z);const f=face(die,4.56,3.66,dieTex(12,8,'#7a56d8','#1f9fc0'),0,.745,z,-Math.PI/2,.75,.22);if(i)f.rotation.z=Math.PI;const b=[];for(let a=0;a<30;a++)for(let c=0;c<24;c++)b.push([-2.18+a*.15,.42,z-1.73+c*.15]);inst(die,new T.SphereGeometry(.035,6,5),copper,b)});
  const lay=mat(0x3b4152,.7,.3),gap=mat(0xc98a4e,.9,.35);
  [-1,1].forEach(s=>{const h=L.mv_('hbm',[s*1.7,2.3,0],[s*.4,.5,0],s>0?[3.5,1,2.6]:null);[-2.85,-.95,.95,2.85].forEach(z=>{rbox(h,1.55,.12,1.62,mat(0x2a5fd0,.5,.35),s*3.45,.48,z,.04,.015);inst(h,new T.BoxGeometry(1.42,.03,1.5),lay,Array.from({length:12},(_,i)=>[s*3.45,.57+i*.042,z]));inst(h,new T.BoxGeometry(1.36,.012,1.44),gap,Array.from({length:12},(_,i)=>[s*3.45,.549+i*.042,z]));face(h,1.3,.42,label('HBM','#cfd6e4','#1f232e'),s*3.45,1.052,z,-Math.PI/2,.4,.4)})});
-},{r:31,th:.6,ph:.98,t:[0,1.7,0]}),
+},{r:31,th:.6,ph:.98,t:[0,1.7,0],ex:.8}),
 
 /* 5 HBM */
 ()=>make((L,g)=>{
@@ -167,15 +168,17 @@ const BUILD=[
  for(let a=0;a<15;a++){q.push([-3.5+a*.5,.5,3.72]);q.push([3.72,.5,-3.5+a*.5]);q.push([-3.5+a*.5,.5,0]);q.push([-3.5+a*.5,.5,.4])}
  const cg=new T.CylinderGeometry(.065,.065,1,10);cg.translate(0,.5,0);const im=inst(tsv,cg,copper,q);
  L.hook.push(e=>{const y0=-e+.45,h=.72+(N-1)*(.24+D*e)+.25*e+.08-y0;im.scale.y=h;im.position.y=y0-.5*h;tsv.userData.anchor.y=y0+h*.45});
-},{r:33,th:.65,ph:1.12,t:[0,3.6,0]})
-];
+},{r:33,th:.65,ph:1.12,t:[0,3.6,0],ex:.75})
+].concat(root.buildTeardownRobot({T,V,mat,steel,dark,black,copper,gold,white,blueP,redP,ledG,ledB,add,box,cyl,rbox,tube,inst,tex,face,pcb,label,make}));
 
 /* ===== カメラ ===== */
 const cam={r:1,th:0,ph:1,t:V(0,0,0)},goal={r:1,th:0,ph:1,t:V(0,0,0)};
-const DEF=[.62,.8,.75,.8,.75];let ex=0,exGoal=0,fit=1,dirty=true,trip=0,lv=0,sel=null,want=null,busy=false,cur=null;const scenes=[];
-const fitR=()=>{const a=view.clientWidth/view.clientHeight||1;return cur.cam.r*Math.max(1,1.32/a)};
+let ex=0,exGoal=0,fit=1,dirty=true,trip=0,lv=0,sel=null,want=null,busy=false,cur=null;const scenes=[];
+const fitR=()=>{const a=view.clientWidth/view.clientHeight||1;return cur.cam.r*Math.max(1,1.32/a)*(a<1.32&&cur.cam.tall||1)}; // tall: 縦長の模型は、スマホで上下のボタンにかからないよう引く
 function aim(now){const c=cur.cam;fit=fitR();Object.assign(goal,{r:fit,th:c.th,ph:c.ph});goal.t.set(...c.t);if(now){Object.assign(cam,{r:goal.r,th:goal.th,ph:goal.ph});cam.t.copy(goal.t)}dirty=true;hint()}
-function hint(){const near=goal.r<fit*.55;els.hint.textContent=matchMedia('(pointer:coarse)').matches?(near?'1本指で移動・2本指で回す':'1本指で回す・2本指で拡大・部品を押す'):(near?'ドラッグで移動・右ドラッグで回す':'ドラッグで回す・ホイールで拡大・部品を押す')}
+function hint(){const near=goal.r<fit*.55,old=els.hint.textContent;els.hint.textContent=matchMedia('(pointer:coarse)').matches?(near?'1本指で移動・2本指で回す':'1本指で回す・2本指で拡大・部品を押す'):(near?'ドラッグで移動・右ドラッグで回す':'ドラッグで回す・ホイールで拡大・部品を押す');
+ // 模型に重ならないよう、案内は変わったときだけ数秒出す
+ if(els.hint.textContent!==old){els.hint.classList.remove('show');void els.hint.offsetWidth;els.hint.classList.add('show')}}
 function size(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;const z=goal.r/fit;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();if(cur){fit=fitR();goal.r=cam.r=fit*z}dirty=true}
 function level(i){ // 模型は初めて開くときに組み立てる
  if(cur)S.remove(cur.g);lv=i;sel=null;cur&&paint();cur=scenes[i]||(scenes[i]=BUILD[i]());S.add(cur.g);
@@ -184,12 +187,12 @@ function level(i){ // 模型は初めて開くときに組み立てる
  C.near=r*.01;C.far=r*8;C.updateProjectionMatrix();
  els.tags.innerHTML=Object.entries(levels[i].parts).map(([k,p])=>`<button data-p="${k}" class="${p.dive?'dive':''}">${p.n}</button>`).join('');
  els.wires.innerHTML=Object.keys(levels[i].parts).map(()=>'<g><line/><circle r="3"/></g>').join('');
- ex=calm?DEF[i]:0;exGoal=DEF[i];els.ex.value=DEF[i]*100;aim(true);select(want)}
+ exGoal=cur.cam.ex;ex=calm?exGoal:0;els.ex.value=exGoal*100;aim(true);select(want)}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function go(i,k){ // 途中で別の段階を押されたら、古い移動はやめる。kは着いてから選ぶ部品
  want=k||null;const me=++trip,cut=busy;
  if(cur&&i===lv){busy=false;els.fade.style.transition='opacity .25s';els.fade.style.opacity=0;select(want);if(cut||!want)aim();return}
- const down=cur&&i>lv;busy=true;
+ const down=cur&&levels[i].topic===levels[lv].topic&&i>lv;busy=true;
  if(cur&&!calm){const d=down&&cur.mv.find(o=>levels[lv].parts[o.userData.id]?.dive&&o.userData.anchor);
   if(d){goal.t.copy(d.userData.anchor).add(d.position);goal.r=fit*.12}else goal.r=fit*2;
   els.fade.style.transition='opacity .45s .2s';els.fade.style.opacity=1;dirty=true;await wait(660);if(me!==trip)return}
@@ -231,7 +234,7 @@ els.tags.onclick=e=>{const b=e.target.closest('[data-p]');if(b)pick(b.dataset.p=
 function tags(){const W=view.clientWidth,H=view.clientHeight,bs=[...els.tags.children],ls=[...els.wires.children],a=[];
  bs.forEach((b,i)=>{const o=cur.mv.find(q=>q.userData.id===b.dataset.p&&q.userData.anchor);if(!o)return;const p=o.userData.anchor.clone().add(o.position).project(C),x=(p.x+1)/2*W,y=(1-p.y)/2*H,off=x<-10||x>W+10||y<0||y>H||p.z>1;b.style.visibility=ls[i].style.visibility=off?'hidden':'visible';if(!off)a.push({b,l:ls[i],x,y,w:b.offsetWidth,h:b.offsetHeight})});
  a.sort((p,q)=>p.y-q.y);const done=[];
- a.forEach(q=>{q.X=Math.max(8,Math.min(W-q.w-8,q.x+(q.x>W/2?18:-18-q.w)));q.Y=Math.max(36,q.y-q.h/2-16);for(let n=0;n<8;n++){const c=done.find(d=>q.X<d.X+d.w+6&&d.X<q.X+q.w+6&&q.Y<d.Y+d.h+8&&d.Y<q.Y+q.h+8);if(!c)break;q.Y=c.Y+c.h+9}q.Y=Math.min(q.Y,H-62-q.h);done.push(q);
+ a.forEach(q=>{q.X=Math.max(8,Math.min(W-q.w-8,q.x+(q.x>W/2?18:-18-q.w)));q.Y=Math.max(64,q.y-q.h/2-16);for(let n=0;n<8;n++){const c=done.find(d=>q.X<d.X+d.w+6&&d.X<q.X+q.w+6&&q.Y<d.Y+d.h+8&&d.Y<q.Y+q.h+8);if(!c)break;q.Y=c.Y+c.h+9}q.Y=Math.min(q.Y,H-62-q.h);done.push(q);
   q.b.style.transform=`translate(${q.X}px,${q.Y}px)`;const s=q.l.children;s[0].setAttribute('x1',q.x);s[0].setAttribute('y1',q.y);s[0].setAttribute('x2',Math.max(q.X+8,Math.min(q.X+q.w-8,q.x)));s[0].setAttribute('y2',q.Y+q.h/2);s[1].setAttribute('cx',q.x);s[1].setAttribute('cy',q.y)})}
 
 let last=0;
