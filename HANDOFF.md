@@ -1,22 +1,13 @@
-# HANDOFF (2026-11-05, from Codex)
+# HANDOFF（2026-12-24、Claude Codeから）
 
-## やっていたこと
-日次音声の掛け合いを改善するため、Codexで対話台本を作ってからNotebookLMへ渡す方式に変更。
+## 現在の状態
+進行中の作業はない。毎朝6:30にlaunchdが`scripts/daily_news.sh`を動かす。**Codexが先に動き、失敗・利用上限・未完了のときだけClaudeへ切り替わる。**
 
-## 完了済み
-- 記事だけを隔離作業領域にコピーし、既存のrun_codexで台本を生成する処理を追加。
-- 女性の聞き手→男性の解説役の交互の発言をJSONで受け取り、形式検査後にNotebookLMへ投入する。
-- 生成・形式検査失敗時は音声生成を見送り、記事の直接投入には戻さない。
-- 台本はlogs/audio-scripts/YYYY-MM-DD.mdへローカル保存（Git管理外）。既存音声は再生成しない。
-- 音声関連12テストとtest/test_daily_news.shが通過。実Codexでも11月4日分の全7記事から42発言の台本を生成・検査できた（/private/tmp/ai-news-audio-script-20261104.md）。NotebookLM音声の再生成は行っていない。
-- ユーザーの明示指示で今回はクロスレビューを省略。外部サービスへの差分送信を自動承認審査が拒否した後、ユーザーが省略を選択した。
+## 触るときの注意
+- 6:30の前に、日次の更新対象の未commitの変更や、未pushのcommitを`main`に残さない。残っていると、その日の更新が止まる。
+- `scripts/lib/codex_fallback.sh`は投資・恋活ログへ配る正本。直したら`bash scripts/sync_codex_fallback.sh`で配る（`--check`でずれを確かめる）。
+- 日次データは月別（`history/daily/`）。生成は`scripts/generate_daily_data.py`。
+- 音声は、Codexが作った台本をNotebookLMへ渡して作る。台本が検査に通らない日は音声を見送る。
+- Claude CLIの認証はキーチェーンを読む。サンドボックス内の「未ログイン」表示だけで、再ログインを案内しない。
 
-## 次の一手
-- 次回の日次実行後、保存台本と実際の音声を比較し、質問と回答・声ごとの役割が改善したか確認する。
-- NotebookLMによる言い換えや再構成は防ぎ切れない。役割逆転が続く場合は話者別の音声合成を検討するが、今回の実装範囲には含めていない。
-
-## 注意点
-- 未追跡のeveryday_news/line_message 2.txtは元ファイルと内容が異なるため、そのまま残す。
-- 日次実行はMacのlaunchdで毎朝6:30。電源断で逃した過去日の自動補完は未実装。
-- Codexのコマンド境界はscripts/lib/codex_fallback.shのCODEX_COMMAND_PERMISSIONSを利用。実CLIはサンドボックスの入れ子を避けて通常環境で検証する。
-- Claude CLIの認証はキーチェーンへのアクセスが必要。サンドボックス内の未ログイン表示だけで再ログインを案内しない。
+変更の経緯は`docs/CHANGELOG.md`にある。
