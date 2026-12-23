@@ -1,7 +1,11 @@
 #!/bin/bash
-# 日次ニュース更新でCodex CLIとClaude Codeを起動するための共通ヘルパー。
-# investment・ai_news 両リポジトリに同一内容を複製配置している（意図的に非共有）。
-# 呼び出し元スクリプトから `source` して使うこと。
+# 定時実行でCodex CLIとClaude Codeを起動するための共通ヘルパー。呼び出し元から `source` して使う。
+# 正本は ai_news の scripts/lib/。恋活ログ（koikatu_log）と投資（investment）には
+# ai_news の scripts/sync_codex_fallback.sh で同じ内容を配る。複製は直接直さない（次に配ると上書きされる）。
+#
+# - run_codex          … 作業用コピーの中だけを読み書きできる実行（ai_news・恋活ログ）
+# - run_codex_in_repo  … リポジトリを直接触り、ネットワークも使う実行（投資。J-Quants APIとgit pushが要るため）
+# - CODEX_WEB_SEARCH・CLAUDE_TOOLS … Web検索と道具を絞る（恋活ログの sync_aoi_nightly.sh）
 CODEX_FALLBACK_LIB_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # Codexが起動するコマンドの権限プロファイル（Codex本体の認証・モデル通信・Web検索には効かない）。
@@ -26,17 +30,16 @@ is_codex_limit_reached() {
     <<< "$output"
 }
 
-run_codex() {
-  local repo_dir="$1"
-  local prompt_file="$2"
-  local original_repo_dir="${3:-$repo_dir}"
+# codex・node・モデルを決める。結果は呼び出し元が local で宣言した codex_bin・node_bin・fallback_model に入れる。
+resolve_codex_runtime() {
+  local candidate
   # launchdは.zshrcを読まずPATHが/usr/bin:/bin:/usr/sbin:/sbinに限られるため、
   # codexをPATH頼りで呼ぶと「command not found」(127)になりフォールバックが機能しない。
   # さらにcodexの実体は #!/usr/bin/env node のNodeスクリプトなので、codexのパスを
   # 解決しただけでは `env: node: No such file or directory` (127) で落ちる。
   # そこで codex と node の両方を明示的に解決し、node のあるディレクトリを PATH の
   # 先頭に足してから起動する（codexが内部で起動する子プロセスもnodeを見つけられるように）。
-  local codex_bin="${CODEX_BIN:-}"
+  codex_bin="${CODEX_BIN:-}"
   if [ -z "$codex_bin" ]; then
     # launchdのPATHから見つかるHomebrew版より、モデル一覧が新しいデスクトップ同梱版を優先する。
     for candidate in /Applications/ChatGPT.app/Contents/Resources/codex "$(command -v codex || true)" /opt/homebrew/bin/codex /usr/local/bin/codex; do
@@ -48,7 +51,7 @@ run_codex() {
     return 127
   fi
 
-  local node_bin="${NODE_BIN:-$(command -v node || true)}"
+  node_bin="${NODE_BIN:-$(command -v node || true)}"
   if [ ! -x "$node_bin" ]; then
     for candidate in /opt/homebrew/bin/node /usr/local/bin/node; do
       [ -x "$candidate" ] && node_bin="$candidate" && break
@@ -61,7 +64,7 @@ run_codex() {
 
   # model/listから利用可能なSolモデルを確認し、数値バージョンが最新のものを選ぶ。
   # app-server照会に失敗した場合も日次処理を止めないよう、現アプリで確認済みのモデルへ戻す。
-  local fallback_model="${CODEX_FALLBACK_MODEL:-gpt-6-sol}"
+  fallback_model="${CODEX_FALLBACK_MODEL:-gpt-6-sol}"
   if [ -z "${CODEX_FALLBACK_MODEL:-}" ]; then
     local model_list
     local python_bin="${PYTHON_BIN:-$(command -v python3 || true)}"
@@ -84,6 +87,13 @@ run_codex() {
       echo "CodexのSolモデル一覧を取得できないため、$fallback_model を使用します: $model_list" >&2
     fi
   fi
+}
+
+run_codex() {
+  local repo_dir="$1"
+  local prompt_file="$2"
+  local codex_bin node_bin fallback_model
+  resolve_codex_runtime || return $?
 
   # Codex本体は認証情報を読む必要があるが、Codexが起動するコマンドからは読ませない。
   # 認証用のCODEX_HOMEは作業用コピーの外（HOME配下）に作り、コマンド側は
@@ -125,7 +135,7 @@ run_codex() {
     -c approval_policy=never \
     -c agents.enabled=false \
     -c apps._default.enabled=false \
-    -c web_search=live \
+    -c "web_search=${CODEX_WEB_SEARCH:-live}" \
     -c allow_login_shell=false \
     -c shell_environment_policy.inherit=none \
     -C "$repo_dir" \
@@ -146,6 +156,22 @@ run_codex() {
   fi
   rm -f "$attempt_log"
   return "$status"
+}
+
+# リポジトリを直接触る実行。コマンドからネットワークを使え、本人のCodex設定も読み込む。
+# 他人の書いた文を読ませる処理には使わない（run_codex を使う）。
+run_codex_in_repo() {
+  local repo_dir="$1"
+  local prompt_file="$2"
+  local codex_bin node_bin fallback_model
+  resolve_codex_runtime || return $?
+  echo "Codex実行モデル: $fallback_model" >&2
+  PATH="$(dirname "$node_bin"):$PATH" "$codex_bin" exec --skip-git-repo-check \
+    -m "$fallback_model" \
+    -s workspace-write \
+    -c sandbox_workspace_write.network_access=true \
+    -C "$repo_dir" \
+    "$(cat "$prompt_file")" < /dev/null 2>&1
 }
 
 mark_as_codex_fallback() {
@@ -180,8 +206,8 @@ run_claude_fallback() {
     -u GIT_CONFIG_GLOBAL -u GIT_CONFIG_SYSTEM -u GIT_CREDENTIAL_HELPER \
     PATH="$agent_bin_dir:$(dirname "$node_bin"):$PATH" REPO_DIR="$repo_dir" \
     "$claude_bin" --restricted --strict-mcp-config --no-chrome \
-      --tools Read,Write,Edit,WebSearch \
-      --allowedTools Read,Write,Edit,WebSearch \
+      --tools "${CLAUDE_TOOLS-Read,Write,Edit,WebSearch}" \
+      --allowedTools "${CLAUDE_TOOLS-Read,Write,Edit,WebSearch}" \
       --permission-mode acceptEdits --permission-prompts none \
       -p "$(cat "$prompt_file")"$'\n'"実行日: ${AI_NEWS_DATE:-$(date +%Y-%m-%d)}" 2>&1
 }

@@ -74,6 +74,39 @@ assert_true "最新ニュース用のWeb検索を有効にする" grep -q -- 'we
 assert_true "通常のCodex設定と追加アプリを読み込まない" grep -q -- '--ignore-user-config --ephemeral' "$test_dir/args.log"
 assert_false "モデルを明示指定した場合は一覧取得を省略する" grep -Eq 'app-server|model/list' "$test_dir/args.log"
 
+CODEX_ARGS_LOG="$test_dir/args.log" CODEX_HOME="$test_dir/codex-home" AI_NEWS_CODEX_RUNTIME_BASE="$test_dir/codex-runtime" \
+CODEX_BIN="$test_dir/codex" NODE_BIN="$(command -v node || command -v python3)" CODEX_FALLBACK_MODEL="gpt-6.1-sol" CODEX_WEB_SEARCH=disabled \
+run_codex "$test_dir" "$test_dir/prompt.txt" >/dev/null 2>&1
+assert_true "CODEX_WEB_SEARCHでWeb検索を止められる" grep -q -- 'web_search=disabled' "$test_dir/args.log"
+
+: > "$test_dir/args.log"
+CODEX_ARGS_LOG="$test_dir/args.log" CODEX_BIN="$test_dir/codex" NODE_BIN="$(command -v node || command -v python3)" \
+CODEX_FALLBACK_MODEL="gpt-6.1-sol" run_codex_in_repo "$test_dir" "$test_dir/prompt.txt" >/dev/null 2>&1
+assert_true "run_codex_in_repoは対象リポジトリへの書き込みとネットワークだけを許す" \
+  grep -q -- "-m gpt-6.1-sol -s workspace-write -c sandbox_workspace_write.network_access=true -C $test_dir test prompt" "$test_dir/args.log"
+assert_false "run_codex_in_repoもsandboxを無効にしない" grep -q -- 'danger-full-access' "$test_dir/args.log"
+cat > "$test_dir/codex-fail" <<'SH'
+#!/bin/bash
+exit 7
+SH
+chmod +x "$test_dir/codex-fail"
+CODEX_BIN="$test_dir/codex-fail" NODE_BIN="$(command -v node || command -v python3)" \
+CODEX_FALLBACK_MODEL="gpt-6.1-sol" run_codex_in_repo "$test_dir" "$test_dir/prompt.txt" >/dev/null 2>&1
+assert_eq "run_codex_in_repoはCodexの終了コードを返す" "7" "$?"
+
+cat > "$test_dir/claude" <<'SH'
+#!/bin/bash
+printf '<%s>' "$@" >> "$CODEX_ARGS_LOG"
+SH
+chmod +x "$test_dir/claude"
+CODEX_ARGS_LOG="$test_dir/claude.log" NODE_BIN="$(command -v node || command -v python3)" \
+  run_claude_fallback "$test_dir" "$test_dir/prompt.txt" "$test_dir/claude" >/dev/null 2>&1
+assert_true "Claudeの道具は指定がなければ4つ" grep -q -- '<--tools><Read,Write,Edit,WebSearch>' "$test_dir/claude.log"
+: > "$test_dir/claude.log"
+CLAUDE_TOOLS="" CODEX_ARGS_LOG="$test_dir/claude.log" NODE_BIN="$(command -v node || command -v python3)" \
+  run_claude_fallback "$test_dir" "$test_dir/prompt.txt" "$test_dir/claude" >/dev/null 2>&1
+assert_true "CLAUDE_TOOLSを空にすると道具なしになる" grep -q -- '<--tools><><--allowedTools><>' "$test_dir/claude.log"
+
 cat > "$test_dir/node" <<'SH'
 #!/bin/bash
 exit 0
