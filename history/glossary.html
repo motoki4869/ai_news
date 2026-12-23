@@ -24,6 +24,7 @@
      追加するときは、先に実際の描画ウェイトを数えてから増やすこと。 -->
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Noto+Sans+JP:wght@300;400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script src="analytics.js"></script>
+<link rel="stylesheet" href="base.css">
 <style>
 :root {
   --bg: #05060f;
@@ -44,8 +45,6 @@
   --nav-h: 57px;
   --bar-h: 0px;
 }
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -70,19 +69,6 @@ body {
 
 .content { position: relative; z-index: 2; }
 
-/* ===== Nav ===== */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  /* space-between ではなくロゴ側の margin-right: auto で右寄せする。
-     ページごとに検索ボックスの有無が違っても並びが崩れないため。 */
-  display: flex; align-items: center; gap: 14px;
-  padding: 14px 32px;
-  background: rgba(5, 6, 15, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-}
-
 .nav-logo {
   margin-right: auto;
   font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1.05rem;
@@ -91,18 +77,6 @@ nav {
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
-/* ナビのリンクは「別ページへの遷移」だけを担う。行き先ごとに色を固定したピルで、
-   PCでもスマホでも同じ見た目・同じ並び順で出す。ページ内の移動は .section-bar が受け持つ。
-
-   ただし「並び方が共通」なだけで、リンクの顔ぶれはページごとに違う。
-   全ページに6枚すべてを並べる設計ではなく、関係の近いページだけを置き、
-   遠いページはその近いページを経由して辿らせる:
-     - archive は news の過去ログなので、入口は news からの1本だけにする
-     - generative は index の生成AI期を掘り下げた続きなので、戻り先は index にする
-   ピルが増えるとスマホのナビが2段になり、どれが主役の行き先か分からなくなるため、
-   ここは意図的に絞っている。リンクを足すときは「このページの続きか」で判断する。 */
-.nav-links { display: flex; gap: 10px; align-items: center; }
 
 .nav-links a {
   font-family: 'JetBrains Mono', monospace;
@@ -119,15 +93,6 @@ nav {
   box-shadow: 0 0 14px rgba(var(--pill), 0.4);
 }
 
-/* 行き先ごとの色。全ページで同じ色が同じ行き先を指す。 */
-.to-history  { --pill: 0, 229, 255; }
-.to-gen      { --pill: 255, 46, 230; }
-.to-news     { --pill: 0, 255, 163; }
-.to-daily    { --pill: 255, 181, 71; }
-.to-archive  { --pill: 138, 148, 184; }
-.to-glossary { --pill: 139, 92, 246; }
-.to-teardown { --pill: 255, 138, 76; }
-
 .nav-search {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
@@ -142,7 +107,6 @@ nav {
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 .nav-search:focus { border-color: rgba(139,92,246,0.7); box-shadow: 0 0 14px rgba(139,92,246,0.28); }
-.nav-search::placeholder { color: var(--text-dim); opacity: 0.7; }
 
 /* ===== 目次（ページ内アンカー） =====
    ナビは別ページへの移動だけを担うので、ページ内の移動はこのバーが引き受ける。
@@ -157,12 +121,6 @@ nav {
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
-.section-bar a {
-  position: relative;
-  font-size: 0.79rem; letter-spacing: 0.08em;
-  color: var(--text-dim); text-decoration: none;
-  transition: color 0.25s, text-shadow 0.25s;
-}
 @media (hover: hover) and (pointer: fine) {
   .section-bar a:hover {
     color: var(--violet-soft); text-shadow: 0 0 12px rgba(139, 92, 246, 0.7);
@@ -170,10 +128,6 @@ nav {
 }
 .section-bar a.is-active {
   color: var(--violet-soft); text-shadow: 0 0 12px rgba(139, 92, 246, 0.55);
-}
-.section-bar a.is-unavailable {
-  opacity: 0.3;
-  pointer-events: none;
 }
 .section-bar a.is-active::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -4px;
@@ -223,10 +177,6 @@ nav {
   -webkit-text-fill-color: transparent;
   animation: gradient-shift 6s ease infinite;
 }
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
 
 .hero h2 {
   margin-top: 16px; font-weight: 300;
@@ -273,28 +223,19 @@ nav {
   font-family: 'Orbitron', 'Noto Sans JP', sans-serif;
   font-size: clamp(1.15rem, 3.2vw, 1.6rem); font-weight: 600; letter-spacing: 0.05em;
 }
-
-.section-header .sec-line { flex: 1; height: 1px; min-width: 60px; }
 .sec-count {
   font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
   color: var(--text-dim); letter-spacing: 0.1em;
 }
-
-/* theme colors */
-.t-agent    .sec-no, .t-agent h2    { color: var(--green); }
-.t-agent    .sec-line { background: linear-gradient(90deg, rgba(0,255,163,0.6), transparent); }
 .t-model    .sec-no, .t-model h2    { color: var(--cyan); }
 .t-model    .sec-line { background: linear-gradient(90deg, rgba(0,229,255,0.6), transparent); }
 .t-physical .sec-no, .t-physical h2 { color: var(--violet-soft); }
-.t-physical .sec-line { background: linear-gradient(90deg, rgba(139,92,246,0.6), transparent); }
 .t-infra    .sec-no, .t-infra h2    { color: var(--blue); }
 .t-infra    .sec-line { background: linear-gradient(90deg, rgba(92,157,255,0.6), transparent); }
 .t-biz      .sec-no, .t-biz h2      { color: var(--amber); }
 .t-biz      .sec-line { background: linear-gradient(90deg, rgba(255,181,71,0.6), transparent); }
 .t-gov      .sec-no, .t-gov h2      { color: var(--magenta); }
 .t-gov      .sec-line { background: linear-gradient(90deg, rgba(255,46,230,0.6), transparent); }
-.t-security .sec-no, .t-security h2 { color: var(--coral); }
-.t-security .sec-line { background: linear-gradient(90deg, rgba(255,122,92,0.6), transparent); }
 .t-industry .sec-no, .t-industry h2 { color: var(--green); }
 .t-industry .sec-line { background: linear-gradient(90deg, rgba(0,255,163,0.6), transparent); }
 .t-models   .sec-no, .t-models h2   { color: var(--cyan); }
@@ -379,20 +320,6 @@ mark {
   color: var(--amber); border: 1px solid rgba(255,181,71,0.4); background: rgba(255,181,71,0.05);
 }
 .cta-back a.to-daily:hover { box-shadow: 0 0 26px rgba(255,181,71,0.4); transform: translateY(-2px); }
-.cta-back a.to-news {
-  color: var(--green); border: 1px solid rgba(0,255,163,0.4); background: rgba(0,255,163,0.05);
-}
-.cta-back a.to-news:hover { box-shadow: 0 0 26px rgba(0,255,163,0.4); transform: translateY(-2px); }
-.cta-back a.to-index {
-  color: var(--cyan); border: 1px solid rgba(0,229,255,0.4); background: rgba(0,229,255,0.05);
-}
-.cta-back a.to-index:hover { box-shadow: 0 0 26px rgba(0,229,255,0.4); transform: translateY(-2px); }
-
-footer {
-  border-top: 1px solid var(--border); padding: 34px 24px; text-align: center;
-  color: var(--text-dim); font-size: 0.75rem; letter-spacing: 0.1em;
-  background: rgba(5, 6, 15, 0.8);
-}
 footer .logo {
   font-family: 'Orbitron', sans-serif; font-weight: 800; letter-spacing: 0.2em;
   background: linear-gradient(90deg, var(--violet), var(--cyan));

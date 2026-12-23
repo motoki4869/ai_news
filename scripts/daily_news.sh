@@ -85,11 +85,26 @@ STATUS=1
 
 AGENT_BASE_DIR="${AI_NEWS_AGENT_WORKSPACE:-${TMPDIR:-/private/tmp}/ai-news-agent-workspace}"
 AGENT_REPO_DIR=""
+# 目次（daily-index.js）は全部の月から作るので、月別ファイルも全部の月を受け渡しとcommitの対象にする。
+# 当月だけにすると、過去の月の原稿に未commitの変更があったとき、目次にあるのに開けない日ができる。
+DAILY_MONTH_FILES=()
+while IFS= read -r month; do
+  DAILY_MONTH_FILES+=("history/daily/$month.js")
+done < <(
+  {
+    printf '%s\n' "${AI_NEWS_DATE:0:7}"
+    find "$REPO_DIR/everyday_news" -maxdepth 1 -name '[0-9][0-9][0-9][0-9][0-9][0-9].md' 2>/dev/null \
+      | sed -E 's|.*/([0-9]{4})([0-9]{2})\.md$|\1-\2|'
+    find "$REPO_DIR/history/daily" -maxdepth 1 -name '[0-9][0-9][0-9][0-9]-[0-9][0-9].js' 2>/dev/null \
+      | sed -E 's|.*/(.*)\.js$|\1|'
+  } | sort -u
+)
 DAILY_OUTPUTS=(
   "everyday_news/${AI_NEWS_DATE:0:4}${AI_NEWS_DATE:5:2}.md"
   everyday_news/line_message.txt
   docs/glossary.md
-  history/daily-data.js
+  "${DAILY_MONTH_FILES[@]}"
+  history/daily-index.js
   history/glossary-data.js
 )
 
@@ -159,7 +174,6 @@ prepare_agent_workspace() {
   local path source target base
   local -a required_files=(
     docs/glossary.md
-    history/daily-data.js
     history/glossary-data.js
     scripts/generate_daily_data.py
     scripts/generate_glossary_data.py
@@ -229,6 +243,15 @@ sync_agent_outputs() {
     echo "AI作業用コピーにシンボリックリンクがあるため、本体への同期を中止します" >&2
     return 1
   fi
+  # 原稿のファイル名と日付見出しの月が食い違うと、対象にない月のファイルができる。目次と食い違う前に止める。
+  for source in "$AGENT_REPO_DIR"/history/daily/*.js; do
+    [ -e "$source" ] || continue
+    path="history/daily/${source##*/}"
+    case " ${DAILY_MONTH_FILES[*]} " in
+      *" $path "*) ;;
+      *) echo "原稿のファイル名と日付の月が食い違うため、本体への同期を中止します: $path" >&2; return 1 ;;
+    esac
+  done
   for path in "${DAILY_OUTPUTS[@]}"; do
     source="$AGENT_REPO_DIR/$path"
     target="$REPO_DIR/$path"
@@ -345,7 +368,7 @@ commit_and_push_daily_news() {
     return 1
   fi
 
-  for target in "$news_file" history/daily-data.js docs/glossary.md history/glossary-data.js; do
+  for target in "$news_file" "${DAILY_MONTH_FILES[@]}" history/daily-index.js docs/glossary.md history/glossary-data.js; do
     if [ -e "$REPO_DIR/$target" ] || git -C "$REPO_DIR" ls-files --error-unmatch "$target" >/dev/null 2>&1; then
       targets+=("$target")
     fi

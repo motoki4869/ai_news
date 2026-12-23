@@ -270,11 +270,13 @@ class TestMain(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             src_dir = Path(tmpdir) / "empty_news"
             src_dir.mkdir()
-            out_file = Path(tmpdir) / "output.js"
+            out_file = Path(tmpdir) / "daily" / "2026-08.js"
+            index_file = Path(tmpdir) / "daily-index.js"
+            out_file.parent.mkdir()
             out_file.write_text("old content")
 
             with mock.patch("generate_daily_data.SRC_DIR", src_dir):
-                with mock.patch("generate_daily_data.OUT_FILE", out_file):
+                with mock.patch.multiple("generate_daily_data", INDEX_FILE=index_file, MONTH_DIR=out_file.parent):
                     # stdout/stderr をキャプチャ
                     stdout_buf = io.StringIO()
                     stderr_buf = io.StringIO()
@@ -290,7 +292,9 @@ class TestMain(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             src_dir = Path(tmpdir) / "news"
             src_dir.mkdir()
-            out_file = Path(tmpdir) / "output.js"
+            out_file = Path(tmpdir) / "daily" / "2026-08.js"
+            index_file = Path(tmpdir) / "daily-index.js"
+            out_file.parent.mkdir()
             out_file.write_text("old content")
 
             # 同じ日付を持つ2つのファイルを作成
@@ -304,7 +308,7 @@ class TestMain(unittest.TestCase):
             )
 
             with mock.patch("generate_daily_data.SRC_DIR", src_dir):
-                with mock.patch("generate_daily_data.OUT_FILE", out_file):
+                with mock.patch.multiple("generate_daily_data", INDEX_FILE=index_file, MONTH_DIR=out_file.parent):
                     # stdout/stderr をキャプチャ
                     stdout_buf = io.StringIO()
                     stderr_buf = io.StringIO()
@@ -320,7 +324,8 @@ class TestMain(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             src_dir = Path(tmpdir) / "news"
             src_dir.mkdir()
-            out_file = Path(tmpdir) / "output.js"
+            out_file = Path(tmpdir) / "daily" / "2026-08.js"
+            index_file = Path(tmpdir) / "daily-index.js"
 
             # 同じ日付が2回現れるファイル
             (src_dir / "news.md").write_text(
@@ -332,7 +337,7 @@ class TestMain(unittest.TestCase):
             )
 
             with mock.patch("generate_daily_data.SRC_DIR", src_dir):
-                with mock.patch("generate_daily_data.OUT_FILE", out_file):
+                with mock.patch.multiple("generate_daily_data", INDEX_FILE=index_file, MONTH_DIR=out_file.parent):
                     # stdout/stderr をキャプチャして警告を検証
                     stdout_buf = io.StringIO()
                     stderr_buf = io.StringIO()
@@ -357,9 +362,7 @@ class TestMain(unittest.TestCase):
             self.assertIn("News2", content)
             # 1日分のデータとして扱われていること（JSON内に1つの日付キーがあること）
             import json
-            js_content = content.replace("window.DAILY_NEWS = ", "").strip()
-            if js_content.endswith(";"):
-                js_content = js_content[:-1]
+            js_content = content[content.index("{}, ") + 4:content.rindex(");")]
             data = json.loads(js_content)
             self.assertEqual(len(data), 1)
             self.assertEqual(len(data["2026-08-01"]), 2)
@@ -369,7 +372,8 @@ class TestMain(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             src_dir = Path(tmpdir) / "news"
             src_dir.mkdir()
-            out_file = Path(tmpdir) / "output.js"
+            out_file = Path(tmpdir) / "daily" / "2026-08.js"
+            index_file = Path(tmpdir) / "daily-index.js"
 
             (src_dir / "news.md").write_text(
                 "# 2026年8月 AIニュースまとめ\n"
@@ -381,7 +385,7 @@ class TestMain(unittest.TestCase):
             )
 
             with mock.patch("generate_daily_data.SRC_DIR", src_dir):
-                with mock.patch("generate_daily_data.OUT_FILE", out_file):
+                with mock.patch.multiple("generate_daily_data", INDEX_FILE=index_file, MONTH_DIR=out_file.parent):
                     # stdout/stderr をキャプチャ
                     stdout_buf = io.StringIO()
                     stderr_buf = io.StringIO()
@@ -395,9 +399,7 @@ class TestMain(unittest.TestCase):
             self.assertIn("window.DAILY_NEWS", content)
             # JSON 内容を検証
             import json
-            js_content = content.replace("window.DAILY_NEWS = ", "").strip()
-            if js_content.endswith(";"):
-                js_content = js_content[:-1]
+            js_content = content[content.index("{}, ") + 4:content.rindex(");")]
             data = json.loads(js_content)
             self.assertEqual(len(data), 2)
             self.assertIn("2026-08-01", data)

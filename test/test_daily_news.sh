@@ -506,6 +506,18 @@ if [ "$after_parent_commit" -ne "$((before_parent_commit + 1))" ] \
   cat "$TMP_DIR/output-parent-commit.log" >&2
   exit 1
 fi
+# 目次に載る月は、過去の月も含めてcommit済みでなければならない（なければ、その日を押しても開けない）。
+index_months="$(git -C "$TEST_REPO" show HEAD:history/daily-index.js | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | cut -c1-7 | sort -u)"
+if ! grep -qx '2025-01' <<< "$index_months"; then
+  echo "過去の月の原稿が目次に入っていません" >&2
+  exit 1
+fi
+while IFS= read -r index_month; do
+  if ! git -C "$TEST_REPO" cat-file -e "HEAD:history/daily/$index_month.js"; then
+    echo "目次にある ${index_month} の月別ファイルがcommitされていません" >&2
+    exit 1
+  fi
+done <<< "$index_months"
 if [ "$(git -C "$TEST_REPO" diff --cached --name-only)" != "unrelated.md" ] \
    || ! git -C "$TEST_REPO" diff --quiet HEAD -- "everyday_news/$MONTH.md"; then
   echo "日次commitが通常Gitインデックスの無関係なstaged変更を壊しました" >&2

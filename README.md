@@ -53,9 +53,11 @@ python3 scripts/collect_vercel_analytics.py
 
 - `everyday_news/` — 月別ニュース記録（`line_calendar_bot` が参照）
 - `history/` — 日次ニュースの静的サイト（`daily.html` 等）
+- `history/base.css` — 6ページ（index・generative・news・archive・daily・glossary）の共通CSS。ページごとの上書きは各HTMLの`<style>`に書く
+- `history/daily/YYYY-MM.js`・`history/daily-index.js` — 日次ニュースの月別データと目次（`generate_daily_data.py`が`everyday_news/`から作る）。ページからは`history/daily-loader.js`で必要な月だけ読む
 - `report/` — テーマ別の考察レポート（Markdown、ファイル名は `YYYY-MM-DD_タイトル.md`）
 - `docs/glossary.md` — 用語集の原本。`scripts/generate_glossary_data.py` で `history/glossary-data.js` を生成し `history/glossary.html` が読む。**生成物とHTMLを直接編集せず、必ずこの原本を編集する**
-- `history/teardown.html` — 「AI解剖」の3Dページ。部品の説明とニュースを拾う言葉の原本は `history/teardown-parts.js`、模型は `history/teardown-scene.js`（データセンター）と `history/teardown-robot.js`（人型ロボット）。ニュースはページを開いたときに `daily-data.js` から選ぶので、毎朝の処理には含まれない
+- `history/teardown.html` — 「AI解剖」の3Dページ。部品の説明とニュースを拾う言葉の原本は `history/teardown-parts.js`、模型は `history/teardown-scene.js`（データセンター）と `history/teardown-robot.js`（人型ロボット）。ニュースはページを開いたときに `history/daily/` の全月分から選ぶので、毎朝の処理には含まれない
 - `scripts/` — 収集・生成スクリプト一式
 - `.claude/skills/` — `format-report` / `sync-news-html` スキル
 - `.claude/hooks/line_notify.sh` — Write/EditフックでLINE通知を送るフック

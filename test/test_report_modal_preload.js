@@ -3,14 +3,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const NEWS_HTML = fs.readFileSync(
-  path.join(__dirname, '..', 'history', 'news.html'),
-  'utf8',
-);
-const ARCHIVE_HTML = fs.readFileSync(
-  path.join(__dirname, '..', 'history', 'archive.html'),
-  'utf8',
-);
+// ページのCSSは、共通の base.css とページ内の<style>を合わせたもの。
+const readHistory = file => fs.readFileSync(path.join(__dirname, '..', 'history', file), 'utf8');
+const withBaseCss = file => readHistory(file).replace('<link rel="stylesheet" href="base.css">',
+  () => `<style>${readHistory('base.css')}</style>`);
+const NEWS_HTML = withBaseCss('news.html');
+const ARCHIVE_HTML = withBaseCss('archive.html');
 const REPORT_MODAL_JS = fs.readFileSync(
   path.join(__dirname, '..', 'history', 'report-modal.js'),
   'utf8',

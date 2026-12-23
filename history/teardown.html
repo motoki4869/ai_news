@@ -112,6 +112,7 @@ aside p{margin:0 0 10px}
  <aside id="info" aria-live="polite"></aside>
 </main>
 <script src="teardown-parts.js"></script>
+<script src="daily-loader.js"></script>
 <script src="teardown-news.js"></script>
 <script src="vendor/three.r128.min.js"></script>
 <script src="teardown-robot.js"></script>
@@ -209,14 +210,10 @@ $('home').addEventListener('click', () => scene && scene.home());
 
 /* ===== ニュース。1MBを超えるので、模型を出したあとに読む ===== */
 function loadNews() {
-  const s = document.createElement('script');
-  const done = () => {
-    newsState = window.DAILY_NEWS ? 'ready' : 'error';
+  const loader = DailyLoader.createDailyLoader(DailyLoader.addScript);
+  loader.loadAll().then(() => { newsState = 'ready'; }, () => { newsState = 'error'; }).then(() => {
     if (sel && $('news')) $('news').innerHTML = newsHtml(LEVELS[lv].parts[sel]);
-  };
-  s.src = 'daily-data.js';
-  s.onload = s.onerror = done;
-  document.body.appendChild(s);
+  });
 }
 
 // 3Dを出せない・続けられないときは、説明欄だけで使えるようにする

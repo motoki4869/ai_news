@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""everyday_news/*.md を history/daily-data.js に変換する。
+"""everyday_news/*.md を、月別の history/daily/YYYY-MM.js と目次 history/daily-index.js に変換する。
 
-daily.html のカレンダー＋カード表示用データ。
+daily.html のカレンダー＋カード表示用データ。目次は {日付: 件数} だけで、ページは目次を見て必要な月だけ読む。
 scripts/daily_news_prompt.txt の手順9(commit直前)で毎朝実行される想定。
 形式に合わない行を見つけたら stderr に出して終了コード1で落ち、
-daily-data.js は書き換えない(壊れた形式で項目を黙って取りこぼさないため)。
+どのファイルも書き換えない(壊れた形式で項目を黙って取りこぼさないため)。
 """
 import datetime
 import json
@@ -15,7 +15,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(os.environ.get("AI_NEWS_GENERATION_ROOT", Path(__file__).resolve().parent.parent)).resolve()
 SRC_DIR = REPO_ROOT / "everyday_news"
-OUT_FILE = REPO_ROOT / "history" / "daily-data.js"
+INDEX_FILE = REPO_ROOT / "history" / "daily-index.js"
+MONTH_DIR = REPO_ROOT / "history" / "daily"
 
 DATE_RE = re.compile(r"^##\s+(\d{4}-\d{2}-\d{2})\s*$")
 ITEM_RE = re.compile(r"^-\s+\*\*(.+?)\*\*[:：]\s*(.+)$")
@@ -168,6 +169,31 @@ def parse_daily_markdown(text: str, source: str) -> dict:
     return result
 
 
+def render_month(days: dict) -> str:
+    """1か月分のデータ。どの順に何か月読んでも window.DAILY_NEWS に積み重なる。"""
+    body = json.dumps(days, ensure_ascii=False, indent=2)
+    return f"window.DAILY_NEWS = Object.assign(window.DAILY_NEWS || {{}}, {body});\n"
+
+
+def render_index(data: dict) -> str:
+    counts = {date: len(data[date]) for date in sorted(data)}
+    return "window.DAILY_INDEX = " + json.dumps(counts, indent=2) + ";\n"
+
+
+def write_atomic(path: Path, text: str) -> None:
+    """一時ファイルに書いてから置き換える。中身が同じなら触らない。"""
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_file = path.parent / f".{path.name}.tmp"
+    try:
+        tmp_file.write_text(text, encoding="utf-8")
+        os.replace(str(tmp_file), str(path))
+    finally:
+        if tmp_file.exists():
+            tmp_file.unlink()
+
+
 def main() -> int:
     data: dict = {}
     errors: list = []
@@ -176,7 +202,7 @@ def main() -> int:
     files = sorted(SRC_DIR.glob("*.md"))
     if not files:
         print(f"エラー: {SRC_DIR} に *.md ファイルが見つかりません", file=sys.stderr)
-        print(f"daily-data.js は更新していません。", file=sys.stderr)
+        print("サイト用データは更新していません。", file=sys.stderr)
         return 1
 
     for path in files:
@@ -205,26 +231,24 @@ def main() -> int:
     if errors:
         for err in errors:
             print(err, file=sys.stderr)
-        print("エラーがあるため history/daily-data.js は更新していません。", file=sys.stderr)
+        print("エラーがあるため、サイト用データは更新していません。", file=sys.stderr)
         return 1
 
-    # アトミック書き込み
-    ordered = {date: data[date] for date in sorted(data)}
-    js = "window.DAILY_NEWS = " + json.dumps(ordered, ensure_ascii=False, indent=2) + ";\n"
+    months: dict = {}
+    for date in sorted(data):
+        months.setdefault(date[:7], {})[date] = data[date]
 
-    # 一時ファイルに書き込んで、成功後に置き換える
-    tmp_file = OUT_FILE.parent / f".{OUT_FILE.name}.tmp"
+    # 目次は最後に書く。途中で失敗しても、目次がまだない月を指すことはない。
     try:
-        tmp_file.write_text(js, encoding="utf-8")
-        os.replace(str(tmp_file), str(OUT_FILE))
+        for month, days in months.items():
+            write_atomic(MONTH_DIR / f"{month}.js", render_month(days))
+        write_atomic(INDEX_FILE, render_index(data))
     except Exception as e:
         print(f"エラー: ファイル書き込み失敗: {e}", file=sys.stderr)
-        if tmp_file.exists():
-            tmp_file.unlink()
         return 1
 
-    item_count = sum(len(v) for v in ordered.values())
-    print(f"generated {OUT_FILE} ({len(ordered)} days, {item_count} items)")
+    item_count = sum(len(v) for v in data.values())
+    print(f"generated {MONTH_DIR} ({len(months)} months, {len(data)} days, {item_count} items)")
     return 0
 
 

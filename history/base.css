@@ -1,0 +1,246 @@
+/* 6ページ（index・generative・news・archive・daily・glossary）の共通CSS。各ページは、このあとに書く<style>で上書きする。
+   ここに足すときは、ほかのページで同じクラス名が別の意味で使われていないか確かめる。
+   ページごとに値が違うもの（:rootの色など）は、各ページの<style>に置く。 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===== Nav ===== */
+/* 全ページ共通の構成: [ロゴ] …余白… [別ページへのピル] [検索]
+   space-between だと検索ボックスの有無でリンクの寄せが変わってしまうため、
+   ロゴに margin-right: auto を持たせて常に右端へ揃える。 */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 32px;
+  background: rgba(5, 6, 15, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ナビのリンクは「別ページへの遷移」だけを担う。行き先ごとに色を固定したピルで、
+   PCでもスマホでも同じ見た目・同じ並び順で出す。ページ内の移動はクイックフィルターが受け持つ。
+
+   ただし「並び方が共通」なだけで、リンクの顔ぶれはページごとに違う。
+   全ページに6枚すべてを並べる設計ではなく、関係の近いページだけを置き、
+   遠いページはその近いページを経由して辿らせる:
+     - archive は news の過去ログなので、入口は news からの1本だけにする
+     - generative は index の生成AI期を掘り下げた続きなので、戻り先は index にする
+   ピルが増えるとスマホのナビが2段になり、どれが主役の行き先か分からなくなるため、
+   ここは意図的に絞っている。リンクを足すときは「このページの続きか」で判断する。 */
+.nav-links { display: flex; gap: 10px; align-items: center; }
+
+/* 行き先ごとの色。全ページで同じ色が同じ行き先を指す。 */
+.to-history  { --pill: 0, 229, 255; }
+.to-gen      { --pill: 255, 46, 230; }
+.to-news     { --pill: 0, 255, 163; }
+.to-daily    { --pill: 255, 181, 71; }
+.to-archive  { --pill: 138, 148, 184; }
+.to-glossary { --pill: 139, 92, 246; }
+.nav-search::placeholder { color: var(--text-dim); opacity: 0.7; }
+.section-bar a {
+  position: relative;
+  font-size: 0.79rem; letter-spacing: 0.08em;
+  color: var(--text-dim); text-decoration: none;
+  transition: color 0.25s, text-shadow 0.25s;
+}
+.section-bar a.is-unavailable {
+  opacity: 0.3;
+  pointer-events: none;
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ===== Quick filters ===== */
+.quick-filters {
+  margin-top: 30px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center; align-items: center;
+  max-width: 680px;
+}
+
+.section-header .sec-line { flex: 1; height: 1px; min-width: 60px; }
+
+/* theme colors */
+.t-agent .sec-no, .t-agent h2 { color: var(--green); }
+.t-agent .sec-line { background: linear-gradient(90deg, rgba(0,255,163,0.6), transparent); }
+.t-japan .sec-no, .t-japan h2 { color: var(--amber); }
+.t-japan .sec-line { background: linear-gradient(90deg, rgba(255,181,71,0.6), transparent); }
+.t-physical .sec-no, .t-physical h2 { color: var(--violet); }
+.t-physical .sec-line { background: linear-gradient(90deg, rgba(139,92,246,0.6), transparent); }
+.t-sovereign .sec-no, .t-sovereign h2 { color: var(--blue); }
+.t-sovereign .sec-line { background: linear-gradient(90deg, rgba(92,157,255,0.6), transparent); }
+.t-infra .sec-no, .t-infra h2 { color: var(--cyan); }
+.t-infra .sec-line { background: linear-gradient(90deg, rgba(0,229,255,0.6), transparent); }
+.t-society .sec-no, .t-society h2 { color: var(--magenta); }
+.t-society .sec-line { background: linear-gradient(90deg, rgba(255,46,230,0.6), transparent); }
+.t-security .sec-no, .t-security h2 { color: var(--coral); }
+.t-security .sec-line { background: linear-gradient(90deg, rgba(255,122,92,0.6), transparent); }
+
+/* ===== News cards ===== */
+.news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+.t-agent .kicker { color: var(--green); }
+.t-japan .kicker { color: var(--amber); }
+.t-physical .kicker { color: #b79bff; }
+.t-sovereign .kicker { color: var(--blue); }
+.t-infra .kicker { color: var(--cyan); }
+.t-society .kicker { color: var(--magenta); }
+.t-security .kicker { color: var(--coral); }
+
+.news-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; line-height: 1.55; }
+.news-card p { font-size: 0.83rem; color: var(--text-dim); line-height: 1.75; flex: 1; }
+
+/* 用語集ページへのリンク（term-link.js が本文中の略語を自動的にこのクラスへ差し替える） */
+.gloss-link {
+  color: inherit; text-decoration: underline dotted rgba(139,92,246,0.55);
+  text-underline-offset: 3px;
+}
+.gloss-link:hover, .gloss-link:focus-visible {
+  color: var(--violet); text-decoration-color: var(--violet);
+}
+
+/* ===== Report modal (news-card タップで全文表示) ===== */
+.news-card.tappable { cursor: pointer; }
+.news-card.tappable:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.news-card.tappable .src::after { content: ' · タップで全文 →'; color: var(--green); opacity: 0.75; }
+.report-modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(2, 3, 10, 0.78);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.report-modal-panel {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  max-width: 760px; width: min(92vw, 760px);
+  max-height: 84vh;
+  margin: 6vh auto 0;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+.report-modal-header {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 14px 12px;
+}
+.report-modal-toc-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 34px; padding: 6px 11px;
+  border: 1px solid rgba(0,229,255,0.24); border-radius: 7px;
+  background: rgba(0,229,255,0.05); color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+  cursor: pointer; transition: color .2s, border-color .2s, background .2s;
+}
+.report-modal-toc-toggle:hover, .report-modal-toc-toggle:focus-visible,
+.report-modal-toc-toggle.is-open { color: var(--cyan); border-color: var(--cyan); background: rgba(0,229,255,0.11); }
+.report-modal-toc-toggle[hidden] { display: none; }
+.report-modal-toc-icon { display: grid; gap: 3px; width: 14px; }
+.report-modal-toc-icon i { display: block; height: 1px; background: currentColor; transition: transform .2s, opacity .2s; }
+.report-modal-toc-toggle.is-open .report-modal-toc-icon i:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+.report-modal-toc-toggle.is-open .report-modal-toc-icon i:nth-child(2) { opacity: 0; }
+.report-modal-toc-toggle.is-open .report-modal-toc-icon i:nth-child(3) { transform: translateY(-4px) rotate(-45deg); }
+.report-modal-close {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(5,6,15,0.85);
+  color: var(--text); font-size: 1.1rem; line-height: 1;
+  cursor: pointer;
+}
+.report-modal-close:hover { color: var(--green); border-color: var(--green); }
+.report-modal-body h2 {
+  font-family: 'Orbitron', sans-serif; font-size: 1.15rem;
+  color: var(--green); margin: 20px 0 12px; line-height: 1.5;
+}
+.report-modal-body h2:first-child { margin-top: 0; }
+.report-modal-body h3 { font-size: 1rem; color: var(--cyan); margin: 22px 0 10px; line-height: 1.5; }
+.report-modal-body h4 { font-size: 0.92rem; color: var(--text); margin: 16px 0 8px; }
+.report-modal-body strong { color: var(--text); }
+.report-modal-body ul { margin: 0 0 14px 20px; }
+.report-modal-body hr { border: none; border-top: 1px dashed rgba(255,255,255,0.12); margin: 24px 0; }
+.report-modal-body .rpt-divider { border-top: 1px solid var(--border); margin: 36px 0; }
+.report-modal-body .rpt-missing { color: var(--coral); }
+.report-modal-body .rpt-loading { color: var(--text-dim); text-align: center; padding: 48px 0; }
+.rpt-reading-guide {
+  margin: 0 0 24px; padding: 0 0 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.rpt-reading-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.rpt-guide-label, .rpt-summary-label, .rpt-toc-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--cyan); text-transform: uppercase;
+}
+.rpt-reading-time { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--green); }
+.rpt-summary { padding-bottom: 12px; }
+.rpt-summary-label, .rpt-toc-label { display: block; margin-bottom: 6px; color: var(--text-dim); }
+.rpt-summary-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rpt-summary-list li::before { content: '•'; position: absolute; left: 0; color: var(--green); }
+.report-modal-toc[hidden] { display: none; }
+.report-modal-toc { position: absolute; inset: 0; z-index: 3; display: flex; justify-content: flex-start; background: rgba(2,3,10,0.58); }
+.report-modal-toc-sheet { width: min(80%, 640px); height: 100%; overflow-y: auto; padding: 20px 20px 28px; background: linear-gradient(200deg, rgba(13,18,33,0.98), rgba(8,10,22,0.99)); border-radius: 0 16px 16px 0; box-shadow: 20px 0 50px rgba(0,0,0,0.35); animation: report-toc-in-left .2s ease-out both; }
+@keyframes report-toc-in-left { from { transform: translateX(-20px); opacity: .3; } to { transform: translateX(0); opacity: 1; } }
+.report-modal-toc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); color: var(--cyan); font-size: 0.84rem; }
+.report-modal-toc-head button { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,0.16); border-radius: 50%; background: transparent; color: var(--text-dim); font-size: 1rem; line-height: 1; cursor: pointer; }
+.report-modal-toc-head button:hover, .report-modal-toc-head button:focus-visible { color: var(--green); border-color: var(--green); }
+.report-modal-toc-list { display: grid; gap: 3px; margin: 14px 0 0; padding: 0; list-style: none; }
+.report-modal-toc-list li.rpt-toc-level-h3 { padding-left: 0; }
+.report-modal-toc-list li.rpt-toc-level-h4 { padding-left: 10px; }
+.report-modal-toc-list button { display: block; width: 100%; padding: 5px 0; border: 0; background: none; color: var(--text-dim); font: inherit; font-size: 0.78rem; line-height: 1.55; text-align: left; cursor: pointer; }
+.report-modal-toc-list button::before { content: '› '; color: var(--cyan); }
+.report-modal-toc-list button:hover, .report-modal-toc-list button:focus-visible { color: var(--green); }
+.rpt-section h2, .rpt-section h3, .rpt-section h4 { scroll-margin-top: 14px; }
+.report-modal-body .rpt-formula {
+  color: var(--text);
+  background: rgba(255,255,255,0.04); padding: 18px 14px; border-radius: 8px;
+  margin-bottom: 14px; text-align: center; overflow-x: auto;
+}
+.report-modal-body .rpt-formula .katex { font-size: 1.15em; }
+.cta-back a.to-index {
+  color: var(--cyan);
+  border: 1px solid rgba(0,229,255,0.4);
+  background: rgba(0,229,255,0.05);
+}
+.cta-back a.to-index:hover { box-shadow: 0 0 26px rgba(0,229,255,0.4); transform: translateY(-2px); }
+
+footer {
+  border-top: 1px solid var(--border); padding: 34px 24px; text-align: center;
+  color: var(--text-dim); font-size: 0.75rem; letter-spacing: 0.1em;
+  background: rgba(5, 6, 15, 0.8);
+}
+.cta-back a.to-news {
+  color: var(--green);
+  border: 1px solid rgba(0,255,163,0.4);
+  background: rgba(0,255,163,0.05);
+}
+.cta-back a.to-news:hover { box-shadow: 0 0 26px rgba(0,255,163,0.4); transform: translateY(-2px); }
+.to-teardown { --pill: 255, 138, 76; }
+.to-arena    { --pill: 255, 122, 180; }
+
+/* ===== AI benchmark modal ===== */
+.ai-benchmark-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; }
+.ai-benchmark-modal[hidden] { display: none; }
+.ai-benchmark-backdrop { position: absolute; inset: 0; background: rgba(2, 3, 10, 0.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.ai-benchmark-panel { position: relative; width: min(100%, 520px); padding: 24px; border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 18px; background: linear-gradient(150deg, rgba(16, 24, 52, 0.98), rgba(8, 10, 24, 0.99)); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 229, 255, 0.12); animation: ai-benchmark-in 0.18s ease-out both; }
+@keyframes ai-benchmark-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.ai-benchmark-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.ai-benchmark-kicker { display: block; margin-bottom: 4px; color: var(--magenta); font: 700 0.68rem/1.4 'JetBrains Mono', monospace; letter-spacing: 0.12em; }
+.ai-benchmark-header h2 { color: var(--text); font-size: 1.15rem; line-height: 1.5; }
+.ai-benchmark-close { flex: 0 0 auto; width: 32px; height: 32px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50%; background: transparent; color: var(--text-dim); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.ai-benchmark-close:hover, .ai-benchmark-close:focus-visible { color: var(--green); border-color: var(--green); }
+.ai-benchmark-lead { margin: 16px 0; color: var(--text-dim); font-size: 0.82rem; line-height: 1.7; }
+.ai-benchmark-options { display: grid; gap: 10px; }
+.ai-benchmark-option { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 14px 16px; border: 1px solid rgba(0, 229, 255, 0.2); border-radius: 12px; background: rgba(0, 229, 255, 0.045); color: var(--text); text-decoration: none; transition: border-color 0.2s, background 0.2s, transform 0.2s; }
+.ai-benchmark-option:hover, .ai-benchmark-option:focus-visible { border-color: rgba(0, 229, 255, 0.65); background: rgba(0, 229, 255, 0.1); transform: translateY(-1px); }
+.ai-benchmark-option strong { font-size: 0.92rem; }
+.ai-benchmark-option small { grid-column: 1; color: var(--text-dim); font-size: 0.74rem; line-height: 1.5; }
+.ai-benchmark-option::after { grid-column: 2; grid-row: 1 / span 2; content: '↗'; color: var(--cyan); font-size: 1.1rem; }
+body.ai-benchmark-modal-open { overflow: hidden; }
+
+.typewriter::after {
+  content: '▊';
+  animation: blink 0.9s step-end infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }

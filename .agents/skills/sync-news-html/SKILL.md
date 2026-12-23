@@ -15,7 +15,7 @@ description: report/配下の調査レポート1本をhistory/news.htmlに反映
 - 各 `.news-card` は `data-added="YYYY-MM-DD"`(追加日)と `data-report="ファイル名"`(出典)を持つ。この `data-report` は `history/reports-index.js` の `window.REPORT_INDEX` オブジェクトのキー(拡張子なしファイル名)と一致している必要がある。一致していれば、ユーザーがカードをタップした際に `history/report-modal.js` が自動的に元レポート全文をモーダル表示する(カード側のHTML構造・追加のマークアップは不要)。
 - `history/archive.html` は同じ7テーマ・同じidを持つ「過去ログ」ページ。カード循環時のみ更新する。
 - `history/index.html`(AI HISTORY)と `history/generative.html`(GENERATIVE ERA)は、手書きの自己完結HTMLでできた年表ページ。前者は1950年からのAI全史を5つの時代(`#dawn` `#winter` `#ml` `#dl` `#gen`)で、後者は2020年以降の生成AI史を年別(`#timeline` 配下の `#y2020`〜)・モデル系譜(`#lineage`)・メディア生成(`#media`)・技術革新(`#tech`)で扱う。週次更新の主対象ではないが、「数年後に振り返っても残る節目」が出たときだけ手順13で追記する。
-- `history/daily.html`(AI DAILY LOG)は `everyday_news/*.md` を出典とする別系統のページで、`scripts/generate_daily_data.py` が生成する `history/daily-data.js` だけを読む。このスキルの対象外なので触らない。
+- `history/daily.html`(AI DAILY LOG)は `everyday_news/*.md` を出典とする別系統のページで、`scripts/generate_daily_data.py` が生成する `history/daily/YYYY-MM.js`（月別）と目次 `history/daily-index.js` を読む。このスキルの対象外なので触らない。
 - `history/glossary.html`(AI GLOSSARY)は用語集ページ。原本は `docs/glossary.md` で、`scripts/generate_glossary_data.py` が `history/glossary-data.js` を生成する。**`history/glossary.html` と `history/glossary-data.js` を直接編集してはならない**（前者はレイアウト、後者は生成物）。内容の変更は必ず `docs/glossary.md` に対して行う。
 
 ## 手順

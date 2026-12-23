@@ -36,7 +36,7 @@ test('日次スクリプトはニュースと用語集の原本・生成物をco
   const script = fs.readFileSync(path.join(ROOT, 'scripts', 'daily_news.sh'), 'utf8');
   for (const target of [
     'local news_file="everyday_news/${AI_NEWS_DATE:0:4}${AI_NEWS_DATE:5:2}.md"',
-    'history/daily-data.js',
+    '"${DAILY_MONTH_FILES[@]}" history/daily-index.js',
     'docs/glossary.md',
     'history/glossary-data.js',
   ]) {
@@ -158,7 +158,7 @@ test('Claude版とCodex版の日次プロンプトは検索ツール名とCodex�
 });
 
 test('用語集原本に日次処理で陳腐化する固定メタデータを持たせない', () => {
-  assert.doesNotMatch(GLOSSARY_SOURCE, /history\/daily-data\.js`（\d+日分）/);
+  assert.doesNotMatch(GLOSSARY_SOURCE, /history\/daily\/\*\.js`（\d+日分）/);
   assert.doesNotMatch(GLOSSARY_SOURCE, /- 最終更新: \d{4}-\d{2}-\d{2}/);
 });
 

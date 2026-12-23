@@ -49,7 +49,7 @@
    - 最後に空行を挟んで、締めくくりの一言（今日一日を前向きに送り出す短いメッセージ、絵文字1つ程度）。
    - 用語集欄を含めて全体で3500文字以内に収める。超える場合はニュース本文や用語の説明をさらに短くして調整し、当日分のニュースと追加・更新用語の項目は残す。
 9. 手順8の後、編集結果を確認して実行結果をまとめる。
-   - `history/daily-data.js` と `history/glossary-data.js` の生成は日次スクリプトが `python3 scripts/generate_daily_data.py` と `python3 scripts/generate_glossary_data.py` で行う。AI自身はコマンドを実行しない。
+   - `history/daily/`・`history/daily-index.js` と `history/glossary-data.js` の生成は日次スクリプトが `python3 scripts/generate_daily_data.py` と `python3 scripts/generate_glossary_data.py` で行う。AI自身はコマンドを実行しない。
    - 日次スクリプトが `python3 scripts/validate_daily_news.py --date <実行日> --min-items 5` で当日分の件数を機械検査し、本文が250字未満の記事は 日次スクリプトがLINE通知に書き足す。AIも見出しの重複、重複を除く最低5件、当日の全記事の本文が250字以上であることを確認し、件数が不足なら `SUMMARY: ERROR: 当日分ニュースが最低5件に届かない` を出す。
    - 内容確認で日付見出しの重複などの警告に相当する問題が解消できなければ、`SUMMARY: ERROR: <原因>` を出す。
    - **AI自身はgit add・commit・pushを行わず、日次スクリプトに任せる。** 日次スクリプトが生成物と件数を再検査してからmainへcommit・pushする。ニュースとLINE通知文の編集が完了した場合だけ成功SUMMARYを出す。
