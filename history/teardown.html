@@ -36,9 +36,9 @@ h1 span{margin-left:8px;font:600 12px Orbitron,sans-serif;letter-spacing:.1em;ba
 #links a:hover{text-decoration:underline}
 #steps{display:flex;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
 #steps li{flex:none;display:flex;align-items:center}
-#steps li+li::before{content:"";width:12px;height:1px;background:var(--dim)}
+#steps li+li::before{content:">";content:">" / "";margin:0 4px;font-size:13px;color:var(--dim)}
 #steps button{min-height:44px;padding:0 9px;font-size:14px;color:var(--dim);border-radius:8px;white-space:nowrap}
-#steps button[aria-current]{color:var(--bg);background:var(--cyan);font-weight:700;min-height:32px}
+#steps button[aria-current]{color:var(--bg);background:var(--cyan);font-weight:700;min-height:32px;margin:0 5px}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
 #view{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1b2444,#0a0d1f 60%,#05060f);touch-action:none;user-select:none;-webkit-user-select:none}
 #view canvas{position:absolute;inset:0;display:block}
@@ -89,7 +89,7 @@ aside p{margin:0 0 10px}
  main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58fr) minmax(0,42fr)}
  aside{border-left:0;border-top:1px solid var(--line);padding:16px}
  aside h2{font-size:21px}
- #steps{margin:0;width:100%}#steps button{padding:0 8px;font-size:13px}#steps li+li::before{width:4px}
+ #steps{margin:0;width:100%}#steps button{padding:0 8px;font-size:13px}#steps li+li::before{margin:0 2px}
  #tags button{font-size:13px;padding:2px 9px}
 }
 </style>
