@@ -122,7 +122,7 @@ nav {
    遠いページはその近いページを経由して辿らせる:
      - archive は news の過去ログなので、入口は news からの1本だけにする
      - generative は index の生成AI期を掘り下げた続きなので、戻り先は index にする
-   ピルが増えるとスマホのナビが2段になり、どれが主役の行き先か分からなくなるため、
+   ピルが増えるとスマホでは横スクロールしないと見えず、どれが主役の行き先か分からなくなるため、
    ここは意図的に絞っている。リンクを足すときは「このページの続きか」で判断する。 */
 .nav-links { display: flex; gap: 10px; align-items: center; }
 
@@ -654,8 +654,16 @@ footer .logo {
 @media (max-width: 768px) {
   nav { padding: 10px 14px; gap: 10px; flex-wrap: wrap; row-gap: 8px; }
   .nav-logo { order: 1; margin-right: 0; white-space: nowrap; }
-  .nav-links { gap: 6px; flex-wrap: wrap; order: 3; justify-content: flex-start; width: 100%; }
-  .nav-links a, .nav-links button { font-size: 0.72rem; padding: 4px 10px; }
+  /* 折り返さず1行に固定し、はみ出す分は横スクロールで見せる。左右の余白を打ち消して
+     画面の端まで流し、続きがあることが切れ目で分かるようにする。
+     contain: layout の理由は下の .section-bar と同じ。 */
+  .nav-links {
+    gap: 6px; flex-wrap: nowrap; order: 3; justify-content: flex-start; width: 100%;
+    flex: 0 0 calc(100% + 28px); margin: -4px -14px; padding: 4px 14px;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; contain: layout;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a, .nav-links button { flex: none; font-size: 0.72rem; padding: 4px 10px; }
   /* スマホでも目次を出す。折り返して2段になると固定ヘッダーが高くなりすぎるので、
      1行に固定してはみ出す分は横スクロールで見せる。
      contain: layout がないと、内部の幅が document の scrollWidth に算入されて

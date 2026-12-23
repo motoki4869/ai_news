@@ -8,6 +8,14 @@ const INDEX_HTML = fs.readFileSync(
   'utf8',
 );
 
+test('スマホ幅では上部メニューを1行に保ち、はみ出す分を横スクロールで見せる', () => {
+  const mobile = INDEX_HTML.match(/@media\s*\(max-width:\s*768px\)[\s\S]*?\n  \.nav-links\s*\{([^}]*)\}/)[1];
+  assert.match(mobile, /flex-wrap:\s*nowrap/);
+  assert.match(mobile, /overflow-x:\s*auto/);
+  // ないとページ全体が横に動いてしまう
+  assert.match(mobile, /contain:\s*layout/);
+});
+
 test('スマホ幅ではAI HISTORYのナビリンクを左寄せで等間隔に並べる', () => {
   assert.match(
     INDEX_HTML,
