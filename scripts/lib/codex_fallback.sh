@@ -81,9 +81,10 @@ resolve_codex_runtime() {
 run_codex() {
   local repo_dir="$1"
   local prompt_file="$2"
-  local codex_bin node_bin
+  local codex_bin node_bin prompt
   local -a codex_args
-  [ -s "$prompt_file" ] || { echo "指示文を読めません: $prompt_file" >&2; return 1; }
+  # 起動の前に読み切る。起動の引数の中で読むと、読めなくても空の指示でCodexが動いてしまう
+  prompt="$(cat "$prompt_file")" && [ -n "$prompt" ] || { echo "指示文を読めません: $prompt_file" >&2; return 1; }
   resolve_codex_runtime || return $?
 
   # Codex本体は認証情報を読む必要があるが、Codexが起動するコマンドからは読ませない。
@@ -130,17 +131,20 @@ run_codex() {
     -c allow_login_shell=false \
     -c shell_environment_policy.inherit=none \
     -C "$repo_dir" \
-    "$(cat "$prompt_file")"$'\n'"実行日: ${AI_NEWS_DATE:-$(date +%Y-%m-%d)}" < /dev/null 2>&1 | tee "$attempt_log"
+    "$prompt"$'\n'"実行日: ${AI_NEWS_DATE:-$(date +%Y-%m-%d)}" < /dev/null 2>&1 | tee "$attempt_log"
   local status=${PIPESTATUS[0]}
   # 実行中にこのCodexがトークンを更新した場合だけ元へ戻す。古いrefresh tokenのままだと
   # 通常のCodexがログアウト状態になることがある。元側も実行中に変わっていたら、新しいログインを消さないよう触らない。
   if [ -s "$runtime_codex_home/auth.json" ] \
      && [ "$(cksum < "$runtime_codex_home/auth.json")" != "$initial_auth_sum" ] \
-     && [ "$(cksum < "$auth_source")" = "$initial_auth_sum" ] \
      && "${PYTHON_BIN:-/usr/bin/python3}" -c 'import json,sys; json.load(open(sys.argv[1]))' "$runtime_codex_home/auth.json" 2>/dev/null; then
-    (umask 077 && cp "$runtime_codex_home/auth.json" "$auth_source.ai-news.$$" \
-      && mv -f "$auth_source.ai-news.$$" "$auth_source") \
-      || echo "更新されたCodex認証情報を元の場所へ戻せませんでした" >&2
+    # 時間のかかる準備を先に済ませ、元側が変わっていないことは置き換える直前に確かめる
+    if ! (umask 077 && cp "$runtime_codex_home/auth.json" "$auth_source.ai-news.$$"); then
+      echo "更新されたCodex認証情報を元の場所へ戻せませんでした" >&2
+    elif [ "$(cksum < "$auth_source")" = "$initial_auth_sum" ]; then
+      mv -f "$auth_source.ai-news.$$" "$auth_source" || echo "更新されたCodex認証情報を元の場所へ戻せませんでした" >&2
+    fi
+    rm -f "$auth_source.ai-news.$$"
   fi
   if ! rm -f "$runtime_codex_home/auth.json"; then
     echo "Codex認証情報の一時コピーを削除できませんでした: $runtime_codex_home/auth.json" >&2

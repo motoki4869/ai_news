@@ -71,6 +71,13 @@ assert_true "環境変数で指定したCodexモデルを利用する" grep -q -
 assert_true "Codexのコマンドを専用の権限プロファイルで実行する" grep -q -- '-c default_permissions="ai_news_agent"' "$test_dir/args.log"
 assert_false "Codexのsandboxを無効にしない" grep -q -- 'danger-full-access' "$test_dir/args.log"
 assert_false "指示文がなければ起動しない" run_codex "$test_dir" "$test_dir/none.txt"
+printf 'x\n' > "$test_dir/unreadable.txt"; chmod 000 "$test_dir/unreadable.txt"; : > "$test_dir/unread.log"
+unreadable_case() {
+  CODEX_ARGS_LOG="$test_dir/unread.log" CODEX_HOME="$test_dir/codex-home" AI_NEWS_CODEX_RUNTIME_BASE="$test_dir/codex-runtime" \
+  CODEX_BIN="$test_dir/codex" NODE_BIN="$(command -v node || command -v python3)" CODEX_FALLBACK_MODEL=x run_codex "$test_dir" "$test_dir/unreadable.txt"
+}
+assert_false "指示文を読む権限がなければ失敗にする" unreadable_case
+assert_false "そのときCodexを起動しない" test -s "$test_dir/unread.log"
 assert_true "最新ニュース用のWeb検索を有効にする" grep -q -- 'web_search=live' "$test_dir/args.log"
 assert_true "通常のCodex設定と追加アプリを読み込まない" grep -q -- '--ignore-user-config --ephemeral' "$test_dir/args.log"
 
@@ -133,6 +140,10 @@ run_auth_case source-changed
 assert_true "実行中に元側だけ更新された認証情報を古いコピーで上書きしない" grep -q user-login "$test_dir/codex-home/auth.json"
 run_auth_case both-changed
 assert_true "両方が更新されたら、元側の新しい認証情報を残す" grep -q user-login "$test_dir/codex-home/auth.json"
+printf '#!/bin/bash\n[ "$1" = -c ] || exit 1\nprintf "{\\"token\\":\\"user-login\\"}\\n" > "$FAKE_AUTH_SOURCE"\n' > "$test_dir/slow-python"; chmod +x "$test_dir/slow-python"
+PYTHON_BIN="$test_dir/slow-python" run_auth_case refresh
+assert_true "書き戻しの準備中にログインし直しても、新しい認証情報を残す" grep -q user-login "$test_dir/codex-home/auth.json"
+assert_eq "書き戻しをやめたとき、準備したコピーを残さない" "" "$(find "$test_dir/codex-home" -name 'auth.json.*' -print)"
 assert_eq "実行後に認証情報の一時コピーを残さない" "" "$(find "$test_dir/codex-runtime" -name auth.json -print)"
 assert_eq "作業用コピー内に認証情報を置かない" "" "$(find "$test_dir" -path "$test_dir/codex-home" -prune -o -path "$test_dir/codex-runtime" -prune -o -name auth.json -print)"
 printf '{}\n' > "$test_dir/codex-home/auth.json"
