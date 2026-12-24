@@ -98,7 +98,7 @@ LINE_NOTIFY_DATE="2026-09-02" assert_status \
 
 # 両ランタイムのフックが共有状態を使い、同じ通知を1回に抑えることを確認する。
 mkdir -p "$stub_dir"
-ln -sf /usr/bin/true "$stub_dir/curl"
+printf '#!/bin/sh\nprintf 200\n' > "$stub_dir/curl"; chmod +x "$stub_dir/curl"
 hook_state_dir="$stub_dir/state"
 hook_input='{"tool_name":"Write","tool_input":{"file_path":"/repo/everyday_news/line_message.txt","content":"test message"}}'
 

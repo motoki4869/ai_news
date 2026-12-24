@@ -5,7 +5,7 @@
 
 ## 触るときの注意
 - 6:30の前に、日次の更新対象の未commitの変更や、未pushのcommitを`main`に残さない。残っていると、その日の更新が止まる。
-- `scripts/lib/codex_fallback.sh`は投資・恋活ログへ配る正本。直したら`bash scripts/sync_codex_fallback.sh`で配る（`--check`でずれを確かめる）。
+- `scripts/lib/job_common.sh`（LINE送信など。投資・恋活ログ・ストレージ見張り・マイルート）と`scripts/lib/codex_fallback.sh`（投資・恋活ログ）は、ほかのリポジトリへ配る正本。直したら`bash scripts/sync_codex_fallback.sh`で配る（`--check`でずれを確かめる）。
 - 日次データは月別（`history/daily/`）。生成は`scripts/generate_daily_data.py`。
 - 音声は、Codexが作った台本をNotebookLMへ渡して作る。台本が検査に通らない日は音声を見送る。
 - Claude CLIの認証はキーチェーンを読む。サンドボックス内の「未ログイン」表示だけで、再ログインを案内しない。

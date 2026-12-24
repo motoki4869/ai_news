@@ -38,7 +38,7 @@ class AudioScriptTests(unittest.TestCase):
             (repo / "auth").mkdir()
             (repo / "auth/auth.json").write_text("{}")
             for name in ["generate_audio_script.py", "generate_audio_data.py",
-                         "generate_notebooklm_audio.sh", "lib/codex_fallback.sh"]:
+                         "generate_notebooklm_audio.sh", "lib/codex_fallback.sh", "lib/job_common.sh"]:
                 shutil.copy2(ROOT / "scripts" / name, repo / "scripts" / name)
             (repo / "scripts/notebooklm_audio.env").write_text('NOTEBOOKLM_NOTEBOOK_ID="test-notebook"\n')
             (repo / "everyday_news/202611.md").write_text(

@@ -7,6 +7,11 @@ ai_news の変更履歴。新しい日付を上に追記する。
 
 ## 2026-12-24
 
+### LINE送信などの共通処理を1つにまとめ、送り直しで二重に届かないようにした
+- **変更**: LINE送信・時間の打ち切り・道具なしのClaudeを`scripts/lib/job_common.sh`にまとめ、`sync_codex_fallback.sh`で投資・恋活ログ・ストレージ見張り・マイルートへ配る。LINEは、送り直しても同じ番号（`X-Line-Retry-Key`）を付け、409を「もう届いている」と扱う。トークンはコマンドの引数に出さない。
+- **理由**: 同じ処理が5か所に3系統あり、二重送信を防ぐ番号はストレージ見張りとマイルートにしかなかったため（本人の依頼によるリファクタリング）。
+- **対象**: `scripts/lib/job_common.sh`、`scripts/lib/test_job_common.sh`、`scripts/lib/codex_fallback.sh`、`scripts/sync_codex_fallback.sh`、`.claude/hooks/line_notify.sh`、`.codex/hooks/line_notify.sh`
+
 ### Codexの起動とログイン情報の書き戻しを、より安全にした
 - **変更**: 指示文を起動前に読み切り、読めなければCodexを動かさずに失敗とする。更新されたログイン情報を元へ戻すときは、準備を済ませてから、元側が変わっていないことを置き換えの直前に確かめる。`config.toml`のモデル名が一重引用符でも読めるようにした（共通の`codex_client.py`）。
 - **理由**: Codexのレビューの指摘。読めない指示文のまま動く経路と、書き戻しの準備中にログインし直すと新しいログインを古いもので上書きする経路があった。確認と置き換えの間のごく短い隙間は残る。

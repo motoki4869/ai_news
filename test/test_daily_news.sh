@@ -193,7 +193,7 @@ cat > "$TMP_DIR/curl" <<'EOF'
 printf '%s\n' called >> "$FAKE_CURL_LOG"
 previous=''
 for argument in "$@"; do
-  if [ "$previous" = '-d' ]; then
+  if [ "$previous" = '--data-binary' ]; then
     printf '%s\n' "$argument" >> "$FAKE_CURL_BODY_LOG"
     break
   fi
@@ -202,7 +202,7 @@ done
 if [ "${FAKE_CURL_FAIL:-0}" = 1 ]; then
   exit 1
 fi
-exit 0
+printf 200
 EOF
 chmod +x "$TMP_DIR/curl"
 

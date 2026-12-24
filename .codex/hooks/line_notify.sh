@@ -40,7 +40,7 @@ line_notification_has_current_message "$line_message_file" || exit 0
 claim_line_notification "$f" >/dev/null 2>&1 || exit 0
 msg=$(line_notification_text "$line_message_file")
 
-if ! send_line_broadcast "$script_dir/../../.claude/settings.local.json" "$msg" 8 1; then
+if ! send_line_broadcast "$script_dir/../../.claude/settings.local.json" "$msg" 8 1 >/dev/null; then
   release_line_notification_claim "$f" || true
   exit 1
 fi

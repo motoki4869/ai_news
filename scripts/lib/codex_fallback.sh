@@ -6,6 +6,7 @@
 # - run_codex          … 作業用コピーの中だけを読み書きできる実行
 # - CODEX_WEB_SEARCH・CLAUDE_TOOLS … Web検索と道具を絞る（恋活ログの sync_aoi_nightly.sh）
 CODEX_FALLBACK_LIB_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$CODEX_FALLBACK_LIB_DIR/job_common.sh"
 
 # Codexが起動するコマンドの権限プロファイル（Codex本体の認証・モデル通信・Web検索には効かない）。
 # 読めるのはシステムの最小限と作業用コピー(-C)だけで、本体repo・HOME・認証情報・/tmpは
@@ -16,11 +17,6 @@ CODEX_COMMAND_PERMISSIONS=(
   -c 'default_permissions="ai_news_agent"'
   -c 'permissions={ai_news_agent={filesystem={":minimal"="read", ":slash_tmp"="deny", ":workspace_roots"={"."="write"}}, network={enabled=false}}}'
 )
-
-is_claude_limit_reached() {
-  local output="$1"
-  echo "$output" | grep -qE "You've hit your (weekly|session) limit"
-}
 
 is_codex_limit_reached() {
   local output="$1"
@@ -154,11 +150,6 @@ run_codex() {
   return "$status"
 }
 
-mark_as_codex_fallback() {
-  local msg="$1"
-  echo "⚠️Codex経由 ${msg}"
-}
-
 run_claude_fallback() {
   local repo_dir="$1"
   local prompt_file="$2"
@@ -190,20 +181,4 @@ run_claude_fallback() {
       --allowedTools "${CLAUDE_TOOLS-Read,Write,Edit,WebSearch}" \
       --permission-mode acceptEdits --permission-prompts none \
       -p "$(cat "$prompt_file")"$'\n'"実行日: ${AI_NEWS_DATE:-$(date +%Y-%m-%d)}" 2>&1
-}
-
-send_line_broadcast() {
-  local settings_file="$1"
-  local message="$2"
-  local max_time="${3:-20}"
-  local retry_count="${4:-2}"
-  local token
-  token="${LINE_CHANNEL_ACCESS_TOKEN:-$(jq -r '.env.LINE_CHANNEL_ACCESS_TOKEN // empty' "$settings_file")}"
-  local body
-  body=$(jq -n --arg t "$message" '{messages:[{type:"text",text:$t}]}')
-  curl -fsS --max-time "$max_time" --retry "$retry_count" --retry-delay 1 \
-    -X POST https://api.line.me/v2/bot/message/broadcast \
-    -H "Content-Type: application/json" \
-    -H "Authorization: Bearer $token" \
-    -d "$body" >/dev/null
 }
