@@ -13,6 +13,13 @@ const GLOSSARY_SOURCE = fs.readFileSync(
   'utf8',
 );
 
+// 日次スクリプトは、流れ（daily_news.sh）と役割別の部品（daily/*.sh）に分かれている
+function readDailyScripts() {
+  const parts = fs.readdirSync(path.join(ROOT, 'scripts', 'daily')).filter((f) => f.endsWith('.sh'));
+  return ['daily_news.sh', ...parts.map((f) => path.join('daily', f))]
+    .map((f) => fs.readFileSync(path.join(ROOT, 'scripts', f), 'utf8')).join('\n');
+}
+
 test('日次ニュース更新プロンプトに用語集更新手順が含まれる', () => {
   for (const promptPath of PROMPTS) {
     const prompt = fs.readFileSync(promptPath, 'utf8');
@@ -33,7 +40,7 @@ test('日次ニュース更新プロンプトに用語集更新手順が含ま�
 });
 
 test('日次スクリプトはニュースと用語集の原本・生成物をcommit対象に含める', () => {
-  const script = fs.readFileSync(path.join(ROOT, 'scripts', 'daily_news.sh'), 'utf8');
+  const script = readDailyScripts();
   for (const target of [
     'local news_file="everyday_news/${AI_NEWS_DATE:0:4}${AI_NEWS_DATE:5:2}.md"',
     '"${DAILY_MONTH_FILES[@]}" history/daily-index.js',
@@ -188,7 +195,7 @@ test('日次ニュースは本文の長さの目安を指示し、短い記事�
     assert.match(prompt, /箇条書き解説は原則3個、各2文/, `${path.basename(promptPath)} が箇条書きの数を指示していません`);
     assert.match(prompt, /250字未満の記事は公開はされるが、LINE通知の末尾に/, `${path.basename(promptPath)} が短い記事の扱いを説明していません`);
   }
-  const script = fs.readFileSync(path.join(ROOT, 'scripts', 'daily_news.sh'), 'utf8');
+  const script = readDailyScripts();
   assert.match(script, /AI_NEWS_MIN_BODY_CHARS=250/);
   assert.match(script, /--append-short-body-note "\$AI_NEWS_MIN_BODY_CHARS"/,
     '日次スクリプトが短い記事をLINE通知に書き足していません');
