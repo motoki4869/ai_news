@@ -728,5 +728,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-24.m4a",
     "label": "2026-12-24のAIニュース音声",
     "title": "400台の食器洗いロボとインフラを直すAI"
+  },
+  "2026-12-25": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-25.m4a",
+    "label": "2026-12-25のAIニュース音声",
+    "title": "物理世界に進出したAIとプロンプト攻撃"
   }
 };
