@@ -1602,6 +1602,12 @@ window.GLOSSARY = [
         "q": "その他中国勢 minimax / stepfun 米当局が「蒸留」攻撃を指摘した6社（deepseek、moonshot ai、alibaba、minimax、stepfun、z.ai）に含まれる。"
       },
       {
+        "term": "Ling-3.3-flash",
+        "sub": "<strong>Ant Group</strong>",
+        "desc": "アントグループの研究チームinclusionAIが開発するモデル。2026年12月26日に開発者向け基盤での提供を告知したLing-3.3-flashは、処理単位ごとに総パラメータ5,600億のうち250億を使う。最大100万トークンの文脈を扱い、自社設備で動かせるよう重みをMITライセンスで配布している。",
+        "q": "ant group ling-3.3-flash アントグループの研究チームinclusionaiが開発するモデル。2026年12月26日に開発者向け基盤での提供を告知したling-3.3-flashは、処理単位ごとに総パラメータ5,600億のうち250億を使う。最大100万トークンの文脈を扱い、自社設備で動かせるよう重みをmitライセンスで配布している。"
+      },
+      {
         "term": "Large 4 / 5 Nano / 5 Flash",
         "sub": "<strong>Mistral AI</strong>",
         "desc": "フランス拠点のモデル開発企業で、自社設備や地域内のクラウドで運用できるオープンウェイト型AIを推進する。2026年10月6日に画像と文章を扱うMistral Large 4を試験公開し、約1兆の総パラメータのうち490億を入力ごとに動かすと説明した。日本時間12月18日にはNVIDIAと共同開発したMistral 5 NanoとFlashの重みを試験公開した。NanoはNVIDIAのHopper世代のGPU1基で実行できる。",
