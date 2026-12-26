@@ -738,5 +738,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-26.m4a",
     "label": "2026-12-26のAIニュース音声",
     "title": "脳波からロボットハンドまで動かすAI"
+  },
+  "2026-12-27": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-27.m4a",
+    "label": "2026-12-27のAIニュース音声",
+    "title": "AIアシスタントの混乱とクレカ二重請求"
   }
 };
