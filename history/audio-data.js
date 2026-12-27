@@ -743,5 +743,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-27.m4a",
     "label": "2026-12-27のAIニュース音声",
     "title": "AIアシスタントの混乱とクレカ二重請求"
+  },
+  "2026-12-28": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-28.m4a",
+    "label": "2026-12-28のAIニュース音声",
+    "title": "インフラとロボットを動かすAI"
   }
 };
