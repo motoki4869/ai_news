@@ -748,5 +748,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-28.m4a",
     "label": "2026-12-28のAIニュース音声",
     "title": "インフラとロボットを動かすAI"
+  },
+  "2026-12-29": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-29.m4a",
+    "label": "2026-12-29のAIニュース音声",
+    "title": "巨額AIサーバー密輸と米中規制"
   }
 };
