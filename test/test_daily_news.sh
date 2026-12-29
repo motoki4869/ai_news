@@ -898,4 +898,110 @@ if [ -s "$TMP_DIR/audio-dirty.log" ] \
   exit 1
 fi
 
-echo "SUMMARY: daily_news.shの失敗判定、同日LINE通知claim、commit済み音声再試行、未push commitと音声一覧の保護を確認しました"
+# Gitの一時エラーを注入し、待機時間だけを短縮して本物のcommit・push・通知判定を通す。
+retry_bin="$TMP_DIR/retry-bin"
+mkdir "$retry_bin"
+export TEST_RETRY_REAL_GIT="$(command -v git)"
+export TEST_RETRY_GIT_LOG="$TMP_DIR/retry-git.log" TEST_RETRY_SLEEP_LOG="$TMP_DIR/retry-sleep.log"
+cat > "$retry_bin/git" <<'EOF'
+#!/bin/bash
+if [ "${1:-}" != -C ] || { [ "${3:-}" != add ] && [ -z "${AI_NEWS_VALIDATOR:-}" ]; }; then
+  exec "$TEST_RETRY_REAL_GIT" "$@"
+fi
+step="$3"
+printf '%s\n' "$step" >> "$TEST_RETRY_GIT_LOG"
+case "$TEST_RETRY_MODE:$step" in
+  recover:add|recover:commit|recover:push)
+    if [ "$(grep -xc "$step" "$TEST_RETRY_GIT_LOG")" -gt 1 ]; then
+      exec "$TEST_RETRY_REAL_GIT" "$@"
+    fi
+    ;;
+  completed:commit|completed:push)
+    "$TEST_RETRY_REAL_GIT" "$@" || exit $?
+    ;;
+  exhaust-commit:commit|exhaust-push:push) ;;
+  permanent:commit)
+    echo "fatal: commit rejected by policy" >&2
+    exit 128
+    ;;
+  *) exec "$TEST_RETRY_REAL_GIT" "$@" ;;
+esac
+echo "fatal: mmap failed: Resource deadlock avoided" >&2
+exit 128
+EOF
+cat > "$retry_bin/sleep" <<'EOF'
+#!/bin/bash
+case "$1" in
+  10|30|60) printf '%s\n' "$1" >> "$TEST_RETRY_SLEEP_LOG" ;;
+  *) exec /bin/sleep "$@" ;;
+esac
+EOF
+chmod +x "$retry_bin/git" "$retry_bin/sleep"
+
+for retry_mode in recover completed exhaust-commit exhaust-push permanent; do
+  TEST_REPO="$TMP_DIR/retry-$retry_mode"
+  git --git-dir="$TMP_DIR/origin.git" update-ref refs/heads/main "$SEED_COMMIT"
+  git clone -q --branch main "$TMP_DIR/origin.git" "$TEST_REPO"
+  git -C "$TEST_REPO" config user.name test
+  git -C "$TEST_REPO" config user.email test@example.com
+  printf '%s\n' 'user staged change' > "$TEST_REPO/unrelated.md"
+  git -C "$TEST_REPO" add unrelated.md
+  : > "$TEST_RETRY_GIT_LOG"
+  : > "$TEST_RETRY_SLEEP_LOG"
+  retry_output="$TMP_DIR/output-retry-$retry_mode.log"
+  retry_curl_before="$(wc -l < "$TMP_DIR/curl-body.log")"
+  retry_codex_before="$(wc -l < "$TMP_DIR/codex-calls.log")"
+  retry_status=0
+  PATH="$retry_bin:$PATH" TEST_RETRY_MODE="$retry_mode" \
+    run_daily update-five "$retry_output" 0 "$TMP_DIR/notify-state-retry-$retry_mode" || retry_status=$?
+  retry_head="$(git -C "$TEST_REPO" rev-parse HEAD)"
+  retry_remote="$(git --git-dir="$TMP_DIR/origin.git" rev-parse refs/heads/main)"
+  retry_steps="$(paste -sd ' ' "$TEST_RETRY_GIT_LOG")"
+  retry_sleeps="$(paste -sd ' ' "$TEST_RETRY_SLEEP_LOG")"
+  retry_notice="$(tail -n "+$((retry_curl_before + 1))" "$TMP_DIR/curl-body.log")"
+  if [ "$(git -C "$TEST_REPO" diff --cached --name-only)" != unrelated.md ] \
+     || [ "$(wc -l < "$TMP_DIR/codex-calls.log")" -ne "$((retry_codex_before + 1))" ]; then
+    echo "Git再試行時の無関係なstaged変更の保護またはAI実行回数が不正です: $retry_mode" >&2
+    cat "$retry_output" >&2
+    exit 1
+  fi
+  case "$retry_mode" in
+    recover|completed)
+      expected_steps='add commit push'
+      expected_sleeps=''
+      if [ "$retry_mode" = recover ]; then
+        expected_steps='add add commit commit push push'
+        expected_sleeps='10 30 60'
+      fi
+      if [ "$retry_status" -ne 0 ] || [ "$retry_head" != "$retry_remote" ] \
+         || [ "$(git -C "$TEST_REPO" rev-parse HEAD^)" != "$SEED_COMMIT" ] \
+         || [ "$(grep -c '本日のAI_newsが更新されました' <<< "$retry_notice")" -ne 1 ]; then
+        echo "Git再試行後の公開結果または成功通知が不正です: $retry_mode" >&2
+        cat "$retry_output" >&2
+        exit 1
+      fi
+      ;;
+    *)
+      case "$retry_mode" in
+        exhaust-commit) expected_steps='add commit commit commit commit'; expected_sleeps='10 30 60' ;;
+        exhaust-push) expected_steps='add commit push push push push'; expected_sleeps='10 30 60' ;;
+        permanent) expected_steps='add commit'; expected_sleeps='' ;;
+      esac
+      if [ "$retry_status" -eq 0 ] || [ "$retry_remote" != "$SEED_COMMIT" ] \
+         || ! grep -q '親スクリプトcommitテスト' "$TEST_REPO/everyday_news/$MONTH.md" \
+         || [ "$(grep -c '本日のAIニュース更新に失敗しました' <<< "$retry_notice")" -ne 1 ] \
+         || grep -q 'NotebookLM音声スクリプトがない' "$retry_output"; then
+        echo "Git再試行で復旧できなかった場合の成果物保持または失敗通知が不正です: $retry_mode" >&2
+        cat "$retry_output" >&2
+        exit 1
+      fi
+      ;;
+  esac
+  if [ "$retry_steps" != "$expected_steps" ] || [ "$retry_sleeps" != "$expected_sleeps" ]; then
+    printf 'Git再試行手順が不正です: %s (操作=%s, 待機=%s)\n' "$retry_mode" "$retry_steps" "$retry_sleeps" >&2
+    cat "$retry_output" >&2
+    exit 1
+  fi
+done
+
+echo "SUMMARY: daily_news.shの失敗判定、Git再試行、同日LINE通知claim、commit済み音声再試行、未push commitと音声一覧の保護を確認しました"
