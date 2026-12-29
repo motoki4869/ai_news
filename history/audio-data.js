@@ -753,5 +753,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-29.m4a",
     "label": "2026-12-29のAIニュース音声",
     "title": "巨額AIサーバー密輸と米中規制"
+  },
+  "2026-12-30": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-30.m4a",
+    "label": "2026-12-30のAIニュース音声",
+    "title": "身体を得たAIとロボット技術の覇権争い"
   }
 };
