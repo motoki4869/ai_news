@@ -5,6 +5,13 @@ ai_news の変更履歴。新しい日付を上に追記する。
 
 ---
 
+## 2026-12-29
+
+### 年末のAI調査レポートをニュースと年表に反映
+- **変更**: ニュースに「源内」の利用状況、韓国の全国向けAIなど6件を追加し、各テーマの最古カード計6件を過去ログに移した。レポートは計39本。用語集にはAAIFとAOFを加え、生成AI年表に韓国の「AI for All」開始を追記した。
+- **理由**: エージェントが行政や社会インフラで使われ始めた事例を、元の調査レポートと行き来できるようにするため。
+- **対象**: `report/2026-12-29_2027年AI進化と経営・社会インフラ.md`、`history/news.html`、`history/archive.html`、`history/reports-index.js`、`history/reports/`、`docs/glossary.md`、`history/glossary-data.js`、`history/generative.html`
+
 ## 2026-12-24
 
 ### LINE送信などの共通処理を1つにまとめ、送り直しで二重に届かないようにした

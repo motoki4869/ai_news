@@ -8,6 +8,12 @@ window.GLOSSARY = [
     "id": "sec1",
     "entries": [
       {
+        "term": "<strong>AAIF</strong>",
+        "sub": "Agentic AI Foundation（エージェンティックAI財団）",
+        "desc": "Linux Foundation傘下で、AIエージェントの共通仕様やオープンソース事業を支える財団。Anthropicが提案したMCPに加え、2026年8月にはGoogleが提案したA2Aも加わった。MCPは外部ツールとの接続、A2Aは独立したエージェント間の協調を担う。",
+        "q": "aaif agentic ai foundation（エージェンティックai財団） linux foundation傘下で、aiエージェントの共通仕様やオープンソース事業を支える財団。anthropicが提案したmcpに加え、2026年8月にはgoogleが提案したa2aも加わった。mcpは外部ツールとの接続、a2aは独立したエージェント間の協調を担う。"
+      },
+      {
         "term": "<strong>コードグラフ</strong>",
         "sub": "Code Graph（コードグラフ）",
         "desc": "ソースコードの関数や記号を点、呼び出しや依存の関係を線として整理した索引。Google Cloudが日本時間2026年12月20日に公開したSpannerCGは、開発用AIが変更の影響を受ける箇所をこの索引から探せるようにする。大規模なコードベースを用いた同社試験では、トークン消費が最大50％減った。",
@@ -1267,6 +1273,12 @@ window.GLOSSARY = [
     "theme": "t-security",
     "id": "sec7",
     "entries": [
+      {
+        "term": "<strong>AOF</strong>",
+        "sub": "Agentic Offensive Frameworks（自律型攻撃フレームワーク）",
+        "desc": "AIエージェントでサイバー攻撃の複数の工程を自動化する枠組みの総称。2026年12月18日、ENISAなどはEU域内での悪用と複数の加盟国による事案対応を公表した。防御側では、公開システムの迅速な更新や異常の早期検知が重視される。",
+        "q": "aof agentic offensive frameworks（自律型攻撃フレームワーク） aiエージェントでサイバー攻撃の複数の工程を自動化する枠組みの総称。2026年12月18日、enisaなどはeu域内での悪用と複数の加盟国による事案対応を公表した。防御側では、公開システムの迅速な更新や異常の早期検知が重視される。"
+      },
       {
         "term": "<strong>耐量子暗号（PQC）</strong>",
         "sub": "Post-Quantum Cryptography（ポスト量子暗号）",
