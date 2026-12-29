@@ -850,8 +850,8 @@ window.GLOSSARY = [
       {
         "term": "<strong>DPU</strong>",
         "sub": "Data Processing Unit（データ処理装置）",
-        "desc": "CPUやGPUとは別に、ネットワーク・ストレージ・セキュリティ処理を肩代わりする専用プロセッサー。NVIDIAはBlueFieldシリーズとして提供しており、2026年9月発表のOpen Agent Safety Platformでは、BlueField-4上の「Sentry」がエージェント本体から独立してハードウェア側で挙動を監視し、許可範囲を超えたエージェントをミリ秒単位で隔離する役割を担う。",
-        "q": "dpu data processing unit（データ処理装置） cpuやgpuとは別に、ネットワーク・ストレージ・セキュリティ処理を肩代わりする専用プロセッサー。nvidiaはbluefieldシリーズとして提供しており、2026年9月発表のopen agent safety platformでは、bluefield-4上の「sentry」がエージェント本体から独立してハードウェア側で挙動を監視し、許可範囲を超えたエージェントをミリ秒単位で隔離する役割を担う。"
+        "desc": "CPUやGPUとは別に、ネットワーク・ストレージ・セキュリティ処理を肩代わりする専用プロセッサー。NVIDIAはBlueFieldシリーズとして提供しており、2026年9月発表のOpen Agent Safety Platformでは、BlueField-4上の「Sentry」がエージェント本体から独立してハードウェア側で挙動を監視し、許可範囲を超えたエージェントをミリ秒単位で隔離する役割を担う。 韓国の国民成長基金が200億ウォンの間接投資を承認したMangoBoostは、AIデータセンターのサーバー間転送を担うDPUを開発している。",
+        "q": "dpu data processing unit（データ処理装置） cpuやgpuとは別に、ネットワーク・ストレージ・セキュリティ処理を肩代わりする専用プロセッサー。nvidiaはbluefieldシリーズとして提供しており、2026年9月発表のopen agent safety platformでは、bluefield-4上の「sentry」がエージェント本体から独立してハードウェア側で挙動を監視し、許可範囲を超えたエージェントをミリ秒単位で隔離する役割を担う。 韓国の国民成長基金が200億ウォンの間接投資を承認したmangoboostは、aiデータセンターのサーバー間転送を担うdpuを開発している。"
       }
     ]
   },
