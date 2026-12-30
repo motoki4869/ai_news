@@ -844,8 +844,8 @@ window.GLOSSARY = [
       {
         "term": "<strong>Jalapeño</strong>",
         "sub": "OpenAI（Broadcomと共同開発）",
-        "desc": "OpenAIがBroadcomと共同開発した初の自社製推論専用チップ。SemiAnalysisの公開ベンチマークInferenceXでの測定では電力あたりの処理性能でNVIDIAのBlackwellおよびVera Rubinを上回ったと報告されたが、HBM4を使うJalapeñoと旧世代メモリのBlackwellとの比較は不公平との指摘もあり、まだエンジニアリングサンプル段階にとどまる。巨大チップベンダーへの一方的な依存を減らす動きの一例とされる。",
-        "q": "jalapeño openai（broadcomと共同開発） openaiがbroadcomと共同開発した初の自社製推論専用チップ。semianalysisの公開ベンチマークinferencexでの測定では電力あたりの処理性能でnvidiaのblackwellおよびvera rubinを上回ったと報告されたが、hbm4を使うjalapeñoと旧世代メモリのblackwellとの比較は不公平との指摘もあり、まだエンジニアリングサンプル段階にとどまる。巨大チップベンダーへの一方的な依存を減らす動きの一例とされる。"
+        "desc": "OpenAIがBroadcomと共同開発した初の自社製推論専用チップ。SemiAnalysisの公開ベンチマークInferenceXでの測定では電力あたりの処理性能でNVIDIAのBlackwellおよびVera Rubinを上回ったと報告されたが、HBM4を使うJalapeñoと旧世代メモリのBlackwellとの比較は不公平との指摘もあり、まだエンジニアリングサンプル段階にとどまる。巨大チップベンダーへの一方的な依存を減らす動きの一例とされる。日本時間2026年12月30日には、Oracleがこのチップを購入するため、Broadcomから最大157億ドルを借り入れると報じられた。",
+        "q": "jalapeño openai（broadcomと共同開発） openaiがbroadcomと共同開発した初の自社製推論専用チップ。semianalysisの公開ベンチマークinferencexでの測定では電力あたりの処理性能でnvidiaのblackwellおよびvera rubinを上回ったと報告されたが、hbm4を使うjalapeñoと旧世代メモリのblackwellとの比較は不公平との指摘もあり、まだエンジニアリングサンプル段階にとどまる。巨大チップベンダーへの一方的な依存を減らす動きの一例とされる。日本時間2026年12月30日には、oracleがこのチップを購入するため、broadcomから最大157億ドルを借り入れると報じられた。"
       },
       {
         "term": "<strong>DPU</strong>",
@@ -861,6 +861,12 @@ window.GLOSSARY = [
     "theme": "t-biz",
     "id": "sec5",
     "entries": [
+      {
+        "term": "<strong>8-K</strong>",
+        "sub": "Form 8-K（フォーム・エイトケー / 臨時報告書）",
+        "desc": "米国の上場企業が、投資家に影響する重要な出来事を米証券取引委員会に速やかに届け出る書類。サイバー攻撃の被害を重要と判断した場合の報告項目もある。日本時間2026年12月30日、Alphabetはこの書類でGemini 4 HydrogenとCarbonのコードが盗まれたことを公表した。",
+        "q": "8-k form 8-k（フォーム・エイトケー / 臨時報告書） 米国の上場企業が、投資家に影響する重要な出来事を米証券取引委員会に速やかに届け出る書類。サイバー攻撃の被害を重要と判断した場合の報告項目もある。日本時間2026年12月30日、alphabetはこの書類でgemini 4 hydrogenとcarbonのコードが盗まれたことを公表した。"
+      },
       {
         "term": "<strong>LookML</strong>",
         "sub": "Looker Modeling Language（ルッカー・エムエル）",
