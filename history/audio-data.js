@@ -758,5 +758,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-30.m4a",
     "label": "2026-12-30のAIニュース音声",
     "title": "身体を得たAIとロボット技術の覇権争い"
+  },
+  "2026-12-31": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-31.m4a",
+    "label": "2026-12-31のAIニュース音声",
+    "title": "グーグルAI設計図盗難と物理世界への進出"
   }
 };
