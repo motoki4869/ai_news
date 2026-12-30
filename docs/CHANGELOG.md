@@ -5,6 +5,13 @@ ai_news の変更履歴。新しい日付を上に追記する。
 
 ---
 
+## 2026-12-31
+
+### 定期実行が、iCloudに追い出されたファイルも読めるようにした
+- **変更**: launchdの設定に`MaterializeDatalessFiles`を足し、中身がiCloudにしかないファイルを、読むときに取り寄せるようにした。12月30日に朝のニュースの公開が止まったのも同じエラー。再試行はそのまま残す。
+- **理由**: launchdのジョブは既定では取り寄せず、`Resource deadlock avoided`で失敗する。12月31日にマイルートの臨時ダイヤの取り込みがこれで止まり、使い捨てのジョブで設定の有無を比べて確かめた。
+- **対象**: `scripts/com.motoki.ainews.analytics.plist`、`~/Library/LaunchAgents/com.motoki.ainews.daily.plist`（リポジトリの外）
+
 ## 2026-12-30
 
 ### 朝のニュース公開でGitの一時読み込みエラーを再試行
