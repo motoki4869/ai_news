@@ -763,5 +763,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2026-12-31.m4a",
     "label": "2026-12-31のAIニュース音声",
     "title": "グーグルAI設計図盗難と物理世界への進出"
+  },
+  "2027-01-01": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2027-01-01.m4a",
+    "label": "2027-01-01のAIニュース音声",
+    "title": "カンボジア詐欺拠点からのAI脱出劇"
   }
 };
