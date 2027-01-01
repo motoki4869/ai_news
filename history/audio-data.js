@@ -768,5 +768,10 @@ window.DAILY_AUDIO = {
     "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2027-01-01.m4a",
     "label": "2027-01-01のAIニュース音声",
     "title": "カンボジア詐欺拠点からのAI脱出劇"
+  },
+  "2027-01-02": {
+    "src": "https://github.com/motoki4869/ai_news/releases/download/audio/2027-01-02.m4a",
+    "label": "2027-01-02のAIニュース音声",
+    "title": "肉体と巨大電力を得たAIと各国の規制"
   }
 };
